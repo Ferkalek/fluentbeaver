@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="uk"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<meta content="mobile_tab" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght,GRAD@300..800,-200..150&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#006e2d",
+            "primary": "#006b2c",
+            "surface-container-low": "#f0f3ff",
+            "secondary": "#006e2f",
+            "inverse-on-surface": "#ecf1ff",
+            "surface-dim": "#cfdaf2",
+            "on-tertiary-fixed-variant": "#005323",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#005321",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#00210a",
+            "on-secondary-container": "#007432",
+            "on-error": "#ffffff",
+            "tertiary-container": "#1e8642",
+            "outline": "#6e7b6c",
+            "surface-variant": "#d8e3fb",
+            "on-background": "#111c2d",
+            "tertiary-fixed-dim": "#79db8d",
+            "inverse-surface": "#263143",
+            "on-primary-fixed": "#002109",
+            "inverse-primary": "#62df7d",
+            "on-primary-fixed-variant": "#005320",
+            "tertiary-fixed": "#95f8a7",
+            "surface-container-high": "#dee8ff",
+            "outline-variant": "#bdcaba",
+            "on-secondary": "#ffffff",
+            "surface-container": "#e7eeff",
+            "primary-container": "#00873a",
+            "on-primary": "#ffffff",
+            "secondary-fixed": "#6bff8f",
+            "surface-container-highest": "#d8e3fb",
+            "tertiary": "#006b2f",
+            "secondary-container": "#6bff8f",
+            "on-surface": "#111c2d",
+            "background": "#f9f9ff",
+            "surface-bright": "#f9f9ff",
+            "on-tertiary-container": "#f7fff3",
+            "on-primary-container": "#f7fff2",
+            "error": "#ba1a1a",
+            "primary-fixed": "#7ffc97",
+            "surface": "#f9f9ff",
+            "primary-fixed-dim": "#62df7d",
+            "on-secondary-fixed": "#002109",
+            "on-surface-variant": "#3e4a3d",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#4ae176"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin-desktop": "2rem",
+            "margin": "1rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "gutter-desktop": "1.5rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Roboto Flex"],
+            "label-md": ["Roboto Flex"],
+            "phonetic-notation": ["Roboto Flex"],
+            "display-lg-mobile": ["Roboto Flex"],
+            "body-sm": ["Roboto Flex"],
+            "label-lg": ["Roboto Flex"],
+            "headline-lg": ["Roboto Flex"],
+            "headline-sm": ["Roboto Flex"],
+            "body-md": ["Roboto Flex"],
+            "body-lg": ["Roboto Flex"],
+            "label-sm": ["Roboto Flex"],
+            "display-lg": ["Roboto Flex"]
+          },
+          "fontSize": {
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "phonetic-notation": ["15px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "300" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen">
+<!-- Clean Minimalist Header -->
+<header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary font-bold text-lg">B</div><span class="font-headline-md text-headline-md text-on-surface tracking-tight">FluentBeaver</span></div></div></header>
+<main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface px-margin">
+<div class="flex flex-col w-full pb-8">
+<!-- Title & Workflow Description -->
+<div class="mb-space-md pt-2">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">Створення колоди та імпорт</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Вкажіть назву нової колоди та посилання на Google Таблицю для автоматичного завантаження слів.
+        </p>
+</div>
+<!-- Main Input Form Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-outline-variant/30 flex flex-col gap-space-md mb-space-lg">
+<!-- Field 1: Deck Name -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5" for="deck-title-input">
+<span class="material-symbols-outlined text-primary text-[20px]">style</span>
+<span>Назва нової колоди</span>
+</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/40 rounded-lg px-3.5 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline/70 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all" id="deck-title-input" placeholder="Наприклад: IT &amp; Tech Vocabulary або Business English" type="text" value="IT &amp; Tech Vocabulary">
+</div>
+<!-- Field 2: Google Sheet URL -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5" for="sheet-url-input">
+<span class="material-symbols-outlined text-primary text-[20px]">table_chart</span>
+<span>Посилання на Google Таблицю</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-[20px] pointer-events-none">link</span>
+<input class="w-full pl-10 pr-3.5 py-3 bg-surface-container-low border border-outline-variant/40 rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline/70 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all" id="sheet-url-input" placeholder="https://docs.google.com/spreadsheets/d/..." type="url" value="https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZj2xAg/edit">
+</div>
+<!-- Helper Note -->
+<div class="flex items-start gap-1.5 text-on-surface-variant font-label-md text-label-md mt-0.5 bg-surface-container-low/60 rounded-lg p-2 border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary text-[16px] flex-shrink-0 mt-0.5">info</span>
+<span class="leading-snug">Таблиця повинна містити два стовпчики: оригінал та переклад. Доступ має бути відкритий за посиланням.</span>
+</div><div class="flex items-start gap-2.5 bg-error-container text-on-error-container border border-error/30 rounded-lg p-space-sm mt-0.5" role="alert"><span class="material-symbols-outlined text-error text-[20px] flex-shrink-0 mt-0.5">error</span><div class="flex-1 flex flex-col gap-0.5 min-w-0"><div class="flex items-center justify-between gap-1"><span class="font-label-lg text-label-lg font-semibold text-error">Помилка завантаження таблиці</span><button type="button" class="text-error hover:opacity-75 transition-all" aria-label="Закрити" onclick="this.closest('[role=alert]').remove()"><span class="material-symbols-outlined text-[18px]">close</span></button></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">Не вдалося отримати доступ до Google Таблиці. Перевірте посилання або відкрийте доступ для перегляду.</p></div></div>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full h-12 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] hover:bg-primary-container transition-all" id="btn-load-words" onclick="handleLoadWords()" type="button">
+<span class="material-symbols-outlined text-[20px]">cloud_download</span>
+<span>Завантажити слова в колоду</span>
+</button>
+</div>
+<!-- Preview / Recognition Block -->
+<div class="flex flex-col gap-space-sm mb-space-lg" id="preview-block">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Попередній перегляд</span>
+<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-label-md text-label-md font-bold" id="badge-count">Розпізнано: 24 слова</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-outline-variant/30 flex flex-col gap-space-sm">
+<!-- Detected summary tag -->
+<div class="flex items-center justify-between pb-2 border-b border-surface-container">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-label-lg text-label-lg text-on-surface truncate font-medium" id="preview-deck-name">Колода: IT &amp; Tech Vocabulary</span>
+</div>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Стовпчики A → B</span>
+</div>
+<!-- Compact preview of first few pairs -->
+<div class="flex flex-col divide-y divide-surface-container">
+<div class="flex items-center justify-between py-2 px-1">
+<span class="font-body-md text-body-md font-semibold text-on-surface">latency</span>
+<span class="text-outline text-sm">→</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-right">затримка відгуку</span>
+</div>
+<div class="flex items-center justify-between py-2 px-1">
+<span class="font-body-md text-body-md font-semibold text-on-surface">scalability</span>
+<span class="text-outline text-sm">→</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-right">масштабованість</span>
+</div>
+<div class="flex items-center justify-between py-2 px-1">
+<span class="font-body-md text-body-md font-semibold text-on-surface">bottleneck</span>
+<span class="text-outline text-sm">→</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-right">вузьке місце</span>
+</div>
+</div>
+<div class="pt-1">
+<span class="text-xs text-outline font-label-sm block text-center mb-space-sm">...та ще 21 слово готово до імпорту</span>
+<!-- Confirm & Open Deck Button -->
+<button class="w-full h-12 rounded-lg bg-surface-container-high text-primary hover:bg-primary hover:text-on-primary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98]" onclick="confirmAndOpenDeck()" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+<span>Підтвердити та відкрити колоду</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Notification Banner -->
+<div class="fixed bottom-20 left-4 right-4 z-50 hidden transition-all duration-300" id="save-toast">
+<div class="bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-lg flex items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">task_alt</span>
+<span class="font-body-sm text-body-sm">Колоду створено, 24 слова успішно додано!</span>
+</div>
+<a class="px-2.5 py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold flex-shrink-0" data-path="practice-session" href="#">
+        Вчити
+      </a>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl border-t border-surface-container-high" data-active-classes="text-primary font-semibold bg-surface-container-high/60">
+<div class="flex justify-around items-center h-16 px-space-xs">
+<a class="flex flex-col items-center justify-center min-w-[64px] h-12 rounded-xl text-on-surface-variant hover:text-on-surface transition-all gap-0.5 px-2" data-path="decks" href="#">
+<span class="material-symbols-outlined text-[22px]">view_carousel</span>
+<span class="font-label-md text-label-md tracking-tight leading-none">Колоди</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[64px] h-12 rounded-xl text-on-surface-variant hover:text-on-surface transition-all gap-0.5 px-2" data-path="practice-session" href="#">
+<span class="material-symbols-outlined text-[22px]">school</span>
+<span class="font-label-md text-label-md tracking-tight leading-none">Тренажер</span>
+</a>
+<a class="flex flex-col items-center justify-center min-w-[64px] h-12 rounded-xl text-on-surface-variant hover:text-on-surface transition-all gap-0.5 px-2" data-path="add-word" href="#">
+<span class="material-symbols-outlined text-[22px]">add_circle</span>
+<span class="font-label-md text-label-md tracking-tight leading-none">Додати</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center min-w-[64px] h-12 rounded-xl transition-all gap-0.5 px-2 text-primary font-semibold bg-surface-container-high/60" data-path="import-sources" href="#">
+<span class="material-symbols-outlined text-[22px]">cloud_download</span>
+<span class="font-label-md text-label-md tracking-tight leading-none">Імпорт</span>
+</a>
+</div>
+</nav>
+<script>
+    function handleLoadWords() {
+      const titleInput = document.getElementById('deck-title-input');
+      const urlInput = document.getElementById('sheet-url-input');
+      const previewDeckName = document.getElementById('preview-deck-name');
+      const previewBlock = document.getElementById('preview-block');
+
+      const title = titleInput.value.trim() || 'Нова колода';
+      if (previewDeckName) {
+        previewDeckName.textContent = `Колода: ${title}`;
+      }
+
+      previewBlock.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function confirmAndOpenDeck() {
+      const toast = document.getElementById('save-toast');
+      if (toast) {
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 4000);
+      }
+    }
+  </script>
+
+
+
+
+
+
+</body></html>

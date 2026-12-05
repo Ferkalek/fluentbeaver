@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+ui_kit/
+*.tsbuildinfo
+.DS_Store
+
+AGENTS.md
+DESIGN.md
+README.md
+
+next-env.d.ts
+
+package-lock.json

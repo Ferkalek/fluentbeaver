@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-container-lowest": "#ffffff",
+          "surface-tint": "#006e2d",
+          "primary": "#006b2c",
+          "surface-container-low": "#f0f3ff",
+          "secondary": "#006e2f",
+          "inverse-on-surface": "#ecf1ff",
+          "surface-dim": "#cfdaf2",
+          "on-tertiary-fixed-variant": "#005323",
+          "on-error-container": "#93000a",
+          "on-secondary-fixed-variant": "#005321",
+          "on-tertiary": "#ffffff",
+          "on-tertiary-fixed": "#00210a",
+          "on-secondary-container": "#007432",
+          "on-error": "#ffffff",
+          "tertiary-container": "#1e8642",
+          "outline": "#6e7b6c",
+          "surface-variant": "#d8e3fb",
+          "on-background": "#111c2d",
+          "tertiary-fixed-dim": "#79db8d",
+          "inverse-surface": "#263143",
+          "on-primary-fixed": "#002109",
+          "inverse-primary": "#62df7d",
+          "on-primary-fixed-variant": "#005320",
+          "tertiary-fixed": "#95f8a7",
+          "surface-container-high": "#dee8ff",
+          "outline-variant": "#bdcaba",
+          "on-secondary": "#ffffff",
+          "surface-container": "#e7eeff",
+          "primary-container": "#00873a",
+          "on-primary": "#ffffff",
+          "secondary-fixed": "#6bff8f",
+          "surface-container-highest": "#d8e3fb",
+          "tertiary": "#006b2f",
+          "secondary-container": "#6bff8f",
+          "on-surface": "#111c2d",
+          "background": "#f9f9ff",
+          "surface-bright": "#f9f9ff",
+          "on-tertiary-container": "#f7fff3",
+          "on-primary-container": "#f7fff2",
+          "error": "#ba1a1a",
+          "primary-fixed": "#7ffc97",
+          "surface": "#f9f9ff",
+          "primary-fixed-dim": "#62df7d",
+          "on-secondary-fixed": "#002109",
+          "on-surface-variant": "#3e4a3d",
+          "error-container": "#ffdad6",
+          "secondary-fixed-dim": "#4ae176"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "margin-desktop": "2rem",
+          "margin": "1rem",
+          "space-xl": "2.5rem",
+          "space-xs": "0.25rem",
+          "gutter-desktop": "1.5rem",
+          "gutter": "1rem",
+          "space-sm": "0.5rem"
+        },
+        "fontFamily": {
+          "sans": ["Roboto", "sans-serif"],
+          "headline-md": ["Roboto", "sans-serif"],
+          "label-md": ["Roboto", "sans-serif"],
+          "body-sm": ["Roboto", "sans-serif"],
+          "label-lg": ["Roboto", "sans-serif"],
+          "headline-lg": ["Roboto", "sans-serif"],
+          "headline-sm": ["Roboto", "sans-serif"],
+          "body-md": ["Roboto", "sans-serif"],
+          "body-lg": ["Roboto", "sans-serif"],
+          "label-sm": ["Roboto", "sans-serif"],
+          "display-lg": ["Roboto", "sans-serif"]
+        }
+      }
+    }
+  }</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;font-family:'Roboto',sans-serif;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-sans text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary font-bold text-lg">B</div><span class="text-xl font-bold tracking-tight text-on-surface font-sans">FluentBeaver</span></div></div></header><main class="flex-1 flex flex-col relative w-full pt-20 pb-24 bg-surface px-margin"><div class="flex flex-col w-full pb-8">
+<!-- Page Title -->
+<section class="w-full mb-space-md"><div class="bg-surface-container-lowest rounded-2xl p-space-md border border-surface-container-high/60 shadow-sm"><h1 class="text-[22px] font-bold tracking-tight text-on-surface leading-tight mb-2">Вивчайте іноземні слова та фрази зі своїх списків</h1><p class="font-body-sm text-[14px] text-on-surface-variant leading-relaxed mb-4">Персоналізований інструмент для ефективного тренування власної лексики, імпортованої з ваших таблиць та списків.</p><div class="flex flex-col gap-2.5"><div class="flex items-start gap-3 p-2.5 rounded-xl bg-surface-container-low"><div class="w-6 h-6 rounded-full bg-primary text-on-primary font-bold text-[12px] flex items-center justify-center flex-shrink-0 mt-0.5">1</div><p class="font-body-sm text-[13px] text-on-surface leading-snug">Створюйте колоди та імпортуйте списки слів через посилання на Google Таблиці.</p></div><div class="flex items-start gap-3 p-2.5 rounded-xl bg-surface-container-low"><div class="w-6 h-6 rounded-full bg-primary text-on-primary font-bold text-[12px] flex items-center justify-center flex-shrink-0 mt-0.5">2</div><p class="font-body-sm text-[13px] text-on-surface leading-snug">Додавайте окремі слова або фрази вручну в будь-який момент.</p></div><div class="flex items-start gap-3 p-2.5 rounded-xl bg-surface-container-low"><div class="w-6 h-6 rounded-full bg-primary text-on-primary font-bold text-[12px] flex items-center justify-center flex-shrink-0 mt-0.5">3</div><p class="font-body-sm text-[13px] text-on-surface leading-snug">Тренуйте пам'ять за допомогою карток та оцінки знань.</p></div></div></div></section>
+<!-- Action: Create Deck Primary CTA Button -->
+<section class="w-full mb-space-md">
+<button class="w-full min-h-[52px] bg-primary text-on-primary rounded-xl px-space-md py-3 flex items-center justify-between shadow-md active:translate-y-0.5 hover:bg-primary-container transition-all" id="open-create-deck-modal">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[24px]">add_circle</span>
+<span class="font-label-lg text-label-lg font-bold">Створити новий розділ / колоду</span>
+</div>
+
+</button>
+</section>
+<!-- Search & Segmented Category Filter -->
+
+<!-- Deck List Container -->
+<section class="flex flex-col gap-space-sm w-full" id="decks-container">
+<!-- Card 1: IT & Tech Vocabulary -->
+<article class="deck-item bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-surface-container-high/40 flex items-center justify-between gap-space-md transition-all" data-status="in-progress" data-title="it &amp; tech vocabulary">
+<div class="min-w-0 flex-1">
+<h3 class="font-headline-md text-[18px] font-bold text-on-surface truncate">IT &amp; Tech Vocabulary</h3>
+<p class="font-body-sm text-[14px] text-on-surface-variant mt-1">142 слова</p>
+</div>
+<a class="flex-shrink-0 min-h-[42px] px-space-md bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg font-semibold flex items-center gap-1.5 shadow-sm active:translate-y-0.5 transition-all" data-path="practice-session" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">play_arrow</span>
+<span>Почати вчити</span>
+</a>
+</article>
+<!-- Card 2: Подорожі та Аеропорт -->
+<article class="deck-item bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-surface-container-high/40 flex items-center justify-between gap-space-md transition-all hidden" data-status="mastered" data-title="подорожі та аеропорт">
+<div class="min-w-0 flex-1">
+<h3 class="font-headline-md text-[18px] font-bold text-on-surface truncate">Подорожі та Аеропорт</h3>
+<p class="font-body-sm text-[14px] text-on-surface-variant mt-1">85 слів</p>
+</div>
+<a class="flex-shrink-0 min-h-[42px] px-space-md bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg font-semibold flex items-center gap-1.5 shadow-sm active:translate-y-0.5 transition-all" data-path="practice-session" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">play_arrow</span>
+<span>Почати вчити</span>
+</a>
+</article>
+<!-- Card 3: Business Negotiations & Idioms -->
+<article class="deck-item bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-surface-container-high/40 flex items-center justify-between gap-space-md transition-all" data-status="in-progress" data-title="business negotiations &amp; idioms">
+<div class="min-w-0 flex-1">
+<h3 class="font-headline-md text-[18px] font-bold text-on-surface truncate">Business Negotiations</h3>
+<p class="font-body-sm text-[14px] text-on-surface-variant mt-1">64 фрази</p>
+</div>
+<a class="flex-shrink-0 min-h-[42px] px-space-md bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg font-semibold flex items-center gap-1.5 shadow-sm active:translate-y-0.5 transition-all" data-path="practice-session" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">play_arrow</span>
+<span>Почати вчити</span>
+</a>
+</article>
+<!-- Card 4: Daily Slang & Phrasal Verbs -->
+<article class="deck-item bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-surface-container-high/40 flex items-center justify-between gap-space-md transition-all" data-status="in-progress" data-title="daily slang &amp; phrasal verbs">
+<div class="min-w-0 flex-1">
+<h3 class="font-headline-md text-[18px] font-bold text-on-surface truncate">Daily Slang &amp; Phrasal Verbs</h3>
+<p class="font-body-sm text-[14px] text-on-surface-variant mt-1">110 слів</p>
+</div>
+<a class="flex-shrink-0 min-h-[42px] px-space-md bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg font-semibold flex items-center gap-1.5 shadow-sm active:translate-y-0.5 transition-all" data-path="practice-session" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">play_arrow</span>
+<span>Почати вчити</span>
+</a>
+</article>
+</section>
+<!-- Empty State (Shown when search/filter has no match) -->
+<div class="flex-col items-center justify-center text-center py-space-xl bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-surface-container-high/40 hidden" id="no-decks-state">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-outline mb-space-sm">
+<span class="material-symbols-outlined text-[32px]">folder_off</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Колод не знайдено</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 max-w-[260px]">Спробуйте змінити пошуковий запит або створіть новий розділ.</p>
+</div>
+<!-- Modal: Quick Create Deck / Section Drawer -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center transition-opacity hidden" id="create-modal-backdrop">
+
+</div>
+</div>
+<script>
+  (function initDecksController() {
+    const modalBackdrop = document.getElementById('create-modal-backdrop');
+    const openModalBtn = document.getElementById('open-create-deck-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const cancelModalBtn = document.getElementById('cancel-modal-btn');
+    const searchInput = document.getElementById('deck-search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const deckItems = document.querySelectorAll('.deck-item');
+    const noDecksState = document.getElementById('no-decks-state');
+
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    function openModal() {
+      modalBackdrop.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      const input = document.getElementById('new-deck-title');
+      if (input) setTimeout(() => input.focus(), 100);
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    if (openModalBtn) openModalBtn.addEventListener('click', openModal);
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+    if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
+
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    function applyFilters() {
+      let visibleCount = 0;
+      deckItems.forEach(item => {
+        const status = item.getAttribute('data-status');
+        const title = item.getAttribute('data-title').toLowerCase();
+
+        const matchesFilter = (currentFilter === 'all') || 
+                              (currentFilter === 'in-progress' && status === 'in-progress') ||
+                              (currentFilter === 'mastered' && status === 'mastered') ||
+                              (currentFilter === 'new' && status === 'new');
+
+        const matchesSearch = title.includes(searchQuery.trim().toLowerCase());
+
+        if (matchesFilter && matchesSearch) {
+          item.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      if (visibleCount === 0) {
+        noDecksState.classList.remove('hidden');
+        noDecksState.classList.add('flex');
+      } else {
+        noDecksState.classList.add('hidden');
+        noDecksState.classList.remove('flex');
+      }
+    }
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => {
+          t.classList.remove('bg-primary', 'text-on-primary', 'font-semibold');
+          t.classList.add('bg-surface-container-high', 'text-on-surface-variant', 'font-medium');
+        });
+
+        tab.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'font-medium');
+        tab.classList.add('bg-primary', 'text-on-primary', 'font-semibold');
+
+        currentFilter = tab.getAttribute('data-filter');
+        applyFilters();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        if (searchQuery.length > 0) {
+          clearSearchBtn.classList.remove('hidden');
+        } else {
+          clearSearchBtn.classList.add('hidden');
+        }
+        applyFilters();
+      });
+    }
+
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        applyFilters();
+        searchInput.focus();
+      });
+    }
+
+    const createForm = document.getElementById('create-deck-form');
+    if (createForm) {
+      createForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const titleInput = document.getElementById('new-deck-title');
+        if (!titleInput.value.trim()) return;
+        closeModal();
+        titleInput.value = '';
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl border-t border-surface-container-high/60 shadow-[0_-4px_16px_rgba(0,107,44,0.06)]" data-active-classes="text-primary font-semibold bg-surface-container-high"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center min-w-[64px] h-12 rounded-xl transition-all gap-0.5 px-2 text-primary font-semibold bg-surface-container-low" data-path="decks" href="#"><span class="material-symbols-outlined text-[22px]">view_carousel</span><span class="font-label-md text-label-md tracking-tight leading-none">Колоди</span></a><a class="flex flex-col items-center justify-center min-w-[64px] h-12 rounded-xl text-on-surface-variant hover:text-primary transition-all gap-0.5 px-2 font-medium" data-path="practice-session" href="#"><span class="material-symbols-outlined text-[22px]">school</span><span class="font-label-md text-label-md tracking-tight leading-none">Тренажер</span></a><a class="flex flex-col items-center justify-center min-w-[64px] h-12 rounded-xl text-on-surface-variant hover:text-primary transition-all gap-0.5 px-2 font-medium" data-path="add-word" href="#"><span class="material-symbols-outlined text-[22px]">add_circle</span><span class="font-label-md text-label-md tracking-tight leading-none">Додати</span></a><a class="flex flex-col items-center justify-center min-w-[64px] h-12 rounded-xl text-on-surface-variant hover:text-primary transition-all gap-0.5 px-2 font-medium" data-path="import-sources" href="#"><span class="material-symbols-outlined text-[22px]">cloud_download</span><span class="font-label-md text-label-md tracking-tight leading-none">Імпорт</span></a></div></nav>
+
+
+
+</body></html>
