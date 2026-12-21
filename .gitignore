@@ -52,3 +52,5 @@ ui_kit/
 *.pfx
 .npmrc
 secrets/
+
+opencode.json
