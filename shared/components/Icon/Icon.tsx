@@ -1,5 +1,27 @@
-import { AlignLeft, ArrowRight, BookText, Calendar, Check, ChevronLeft, Copy, Download, Pencil, Plus, Search, Sparkles, Trash2, Upload, Wifi, X } from 'lucide-react';
+import {
+  AlignLeft,
+  ArrowRight,
+  BookText,
+  Calendar,
+  Check,
+  ChevronLeft,
+  Copy,
+  Download,
+  Pencil,
+  Plus,
+  Search,
+  Sparkles,
+  Trash2,
+  Upload,
+  Wifi,
+  X,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+
+type IconProps = {
+  name: string;
+  size?: number;
+};
 
 const icons: Record<string, LucideIcon> = {
   plus: Plus,
@@ -20,7 +42,9 @@ const icons: Record<string, LucideIcon> = {
   text: AlignLeft,
 };
 
-export function Icon({ name, size = 20 }: { name: string; size?: number }) {
+export type IconName = keyof typeof icons;
+
+export function Icon({ name, size = 20 }: IconProps) {
   const Glyph = icons[name] ?? icons.book;
-  return <Glyph aria-hidden="true" size={size} strokeWidth={1.7} />;
+  return <Glyph aria-hidden='true' size={size} strokeWidth={1.7} />;
 }

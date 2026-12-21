@@ -1,9 +1,16 @@
 import type { FormEvent } from 'react';
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
-import modalStyles from '@/shared/components/Modal/Modal.module.scss';
 import { Modal } from '@/shared/components/Modal/Modal';
 import type { Word } from '@/lib/types';
+import { FormLabel } from '../form/FormLabel/FormLabel';
+import { FormInput } from '../form/FormInput/FormInput';
+import { FormTextarea } from '../form/FormTextarea/FormTextarea';
+import { FormError } from '../form/FormError/FormError';
+import { FormTabs } from '../form/FormTabs/FormTabs';
+import { FormHint } from '../form/FormHint/FormHint';
+import { FormDivider } from '../form/FormDivider/FormDivider';
+import { FormActions } from '../form/FormActions/FormActions';
 import styles from './CreateDeckModal.module.scss';
 
 type CreateDeckModalProps = {
@@ -55,13 +62,10 @@ export function CreateDeckModal({
 }: CreateDeckModalProps) {
   return (
     <Modal titleId={titleId} eyebrow='НОВИЙ РОЗДІЛ' title='Створити колоду' onClose={onClose}>
-      <form onSubmit={onCreateDeck} className={modalStyles.modalForm}>
-        <label className={modalStyles.fieldLabel} htmlFor={deckNameId}>
-          Назва колоди
-        </label>
-        <input
+      <form onSubmit={onCreateDeck}>
+        <FormLabel htmlFor={deckNameId}>Назва колоди</FormLabel>
+        <FormInput
           id={deckNameId}
-          className={modalStyles.textInput}
           autoFocus
           placeholder='Наприклад, English for travel'
           value={deckName}
@@ -69,38 +73,24 @@ export function CreateDeckModal({
           required
           maxLength={70}
         />
-        <div className={styles.formDivider}>
-          <span>ДОДАТИ СЛОВА</span>
-        </div>
-        <div className={styles.importTabs} role='group' aria-label='Спосіб додавання слів'>
-          <button
-            type='button'
-            className={styles.importTab}
-            aria-pressed={importMethod === 'google'}
-            onClick={() => onSelectImportMethod('google')}
-          >
-            <Icon name='upload' size={16} />
-            Google Таблиця
-          </button>
-          <button
-            type='button'
-            className={styles.importTab}
-            aria-pressed={importMethod === 'text'}
-            onClick={() => onSelectImportMethod('text')}
-          >
-            <Icon name='text' size={16} />
-            Вставити текст
-          </button>
-        </div>
+        <FormDivider text='ДОДАТИ СЛОВА' />
+        <FormTabs
+          ariaLabel='Спосіб додавання слів'
+          value={importMethod}
+          onChange={onSelectImportMethod}
+          tabs={[
+            { value: 'google', label: 'Google Таблиця', icon: 'upload' },
+            { value: 'text', label: 'Вставити текст', icon: 'text' },
+          ]}
+        />
         {importMethod === 'google' ? (
           <>
-            <label className={modalStyles.fieldLabel} htmlFor={sheetUrlId}>
+            <FormLabel htmlFor={sheetUrlId}>
               Посилання на таблицю <span className={styles.optional}>необов’язково</span>
-            </label>
+            </FormLabel>
             <div className={styles.importField}>
-              <input
+              <FormInput
                 id={sheetUrlId}
-                className={modalStyles.textInput}
                 type='url'
                 placeholder='https://docs.google.com/spreadsheets/d/…'
                 value={sheetUrl}
@@ -117,24 +107,19 @@ export function CreateDeckModal({
                 {loadingImport ? 'Завантаження…' : 'Завантажити'}
               </Button>
             </div>
-            <p className={modalStyles.fieldHelp}>
+            <FormHint>
               Потрібен доступ «Усі, хто має посилання — читач». Перші два стовпці: слово та
               переклад. Третій і четвертий: рівень та дата.
-            </p>
-            {importError && (
-              <p className={styles.inlineError} role='alert'>
-                {importError}
-              </p>
-            )}
+            </FormHint>
+            {importError && <FormError className={styles.inlineError}>{importError}</FormError>}
           </>
         ) : (
           <>
-            <label className={modalStyles.fieldLabel} htmlFor={vocabularyTextId}>
+            <FormLabel htmlFor={vocabularyTextId}>
               Слова й переклади <span className={styles.optional}>по одному запису на рядок</span>
-            </label>
-            <textarea
+            </FormLabel>
+            <FormTextarea
               id={vocabularyTextId}
-              className={`${modalStyles.textInput} ${styles.vocabularyTextarea}`}
               placeholder={
                 'to figure out — з’ясувати\nserendipity: щаслива випадковість\nkeep going; продовжувати'
               }
@@ -142,10 +127,10 @@ export function CreateDeckModal({
               onChange={(event) => onVocabularyTextChange(event.target.value)}
               aria-describedby={vocabularyHelpId}
             />
-            <p id={vocabularyHelpId} className={modalStyles.fieldHelp}>
+            <FormHint id={vocabularyHelpId}>
               Розділяй слово й переклад тире, довгим тире, двокрапкою, крапкою з комою або кількома
               пробілами.
-            </p>
+            </FormHint>
             <div className={styles.textImportActions}>
               <Button
                 type='button'
@@ -158,9 +143,7 @@ export function CreateDeckModal({
               </Button>
             </div>
             {textImportError && (
-              <p className={`${styles.inlineError} ${styles.textImportError}`} role='alert'>
-                {textImportError}
-              </p>
+              <FormError className={styles.textImportError}>{textImportError}</FormError>
             )}
           </>
         )}
@@ -184,7 +167,7 @@ export function CreateDeckModal({
             </span>
           </div>
         )}
-        <div className={modalStyles.modalActions}>
+        <FormActions>
           <Button type='button' variant='outline' onClick={onClose}>
             Скасувати
           </Button>
@@ -192,7 +175,7 @@ export function CreateDeckModal({
             Створити колоду
             <Icon name='arrow' size={17} />
           </Button>
-        </div>
+        </FormActions>
       </form>
     </Modal>
   );

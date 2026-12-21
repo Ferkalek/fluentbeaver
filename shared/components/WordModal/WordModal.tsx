@@ -1,9 +1,13 @@
 import type { FormEvent } from 'react';
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
-import modalStyles from '@/shared/components/Modal/Modal.module.scss';
 import { Modal } from '@/shared/components/Modal/Modal';
 import styles from './WordModal.module.scss';
+import { FormLabel } from '../form/FormLabel/FormLabel';
+import { FormInput } from '../form/FormInput/FormInput';
+import { FormHint } from '../form/FormHint/FormHint';
+import { FormError } from '../form/FormError/FormError';
+import { FormActions } from '../form/FormActions/FormActions';
 
 type WordModalProps = {
   titleId: string;
@@ -43,13 +47,10 @@ export function WordModal({
       title={editing ? 'Редагувати слово' : 'Нове слово'}
       onClose={onClose}
     >
-      <form noValidate onSubmit={onSave} className={modalStyles.modalForm}>
-        <label className={modalStyles.fieldLabel} htmlFor={wordFrontId}>
-          Іноземне слово або фраза
-        </label>
-        <input
+      <form noValidate onSubmit={onSave}>
+        <FormLabel htmlFor={wordFrontId}>Іноземне слово або фраза</FormLabel>
+        <FormInput
           id={wordFrontId}
-          className={modalStyles.textInput}
           autoFocus
           placeholder='Наприклад, to figure out'
           value={wordFront}
@@ -59,17 +60,12 @@ export function WordModal({
           required
           maxLength={160}
         />
-        {wordErrors.front && (
-          <p className={styles.fieldError} id={wordFrontErrorId} role='alert'>
-            {wordErrors.front}
-          </p>
-        )}
-        <label className={`${modalStyles.fieldLabel} ${styles.fieldLabelGap}`} htmlFor={wordBackId}>
+        {wordErrors.front && <FormError id={wordFrontErrorId}>{wordErrors.front}</FormError>}
+        <FormLabel className={styles.fieldLabelGap} htmlFor={wordBackId}>
           Переклад українською
-        </label>
-        <input
+        </FormLabel>
+        <FormInput
           id={wordBackId}
-          className={modalStyles.textInput}
           placeholder='Наприклад, з’ясувати'
           value={wordBack}
           onChange={(event) => onBackChange(event.target.value)}
@@ -78,15 +74,9 @@ export function WordModal({
           required
           maxLength={240}
         />
-        {wordErrors.back && (
-          <p className={styles.fieldError} id={wordBackErrorId} role='alert'>
-            {wordErrors.back}
-          </p>
-        )}
-        <p className={modalStyles.fieldHelp}>
-          Статус знання та дата повторення оновлюватимуться під час навчання.
-        </p>
-        <div className={modalStyles.modalActions}>
+        {wordErrors.back && <FormError id={wordBackErrorId}>{wordErrors.back}</FormError>}
+        <FormHint>Статус знання та дата повторення оновлюватимуться під час навчання.</FormHint>
+        <FormActions>
           <Button type='button' variant='outline' onClick={onClose}>
             Скасувати
           </Button>
@@ -94,7 +84,7 @@ export function WordModal({
             {editing ? 'Зберегти зміни' : 'Додати слово'}
             <Icon name={editing ? 'check' : 'plus'} size={17} />
           </Button>
-        </div>
+        </FormActions>
       </form>
     </Modal>
   );
