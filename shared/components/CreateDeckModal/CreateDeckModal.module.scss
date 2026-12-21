@@ -1,0 +1,171 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.formDivider {
+  height: 1px;
+  background: v.$line-soft;
+  position: relative;
+  margin: 24px 0 20px;
+}
+
+.formDivider span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  padding: 0 10px;
+  background: #fff;
+  color: #89968b;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+}
+
+.optional {
+  color: #849087;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.importField {
+  display: flex;
+  gap: 8px;
+}
+
+.importField input {
+  min-width: 0;
+}
+
+.importButton {
+  min-height: 46px;
+  padding: 0 14px;
+  font-size: 11px;
+}
+
+.inlineError {
+  font-size: 11px;
+  color: #a34031;
+  background: #fff4f1;
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin: 10px 0 0;
+}
+
+.importPreview {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid #dcebdd;
+  background: #f5faf5;
+  border-radius: 10px;
+  padding: 11px;
+  margin-top: 13px;
+}
+
+.previewCheck {
+  color: #3d9554;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e5f2e6;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.importPreview strong,
+.importPreview small {
+  display: block;
+}
+
+.importPreview strong {
+  font-size: 11px;
+  color: #376343;
+}
+
+.importPreview small {
+  font-size: 10px;
+  color: #75847a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 390px;
+  margin-top: 2px;
+}
+
+.importTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 4px;
+  margin: 0 0 16px;
+  border: 1px solid v.$line-soft;
+  border-radius: 11px;
+  background: #f5f8f5;
+}
+
+.importTab {
+  min-height: 39px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: v.$ink-secondary;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.importTab[aria-pressed='true'] {
+  border-color: #e1e9e2;
+  background: #fff;
+  color: v.$green;
+  box-shadow: 0 1px 2px rgba(20, 50, 27, 0.04);
+}
+
+.vocabularyTextarea {
+  height: auto;
+  min-height: 148px;
+  padding: 12px 13px;
+  resize: vertical;
+  line-height: 1.55;
+  font-family: inherit;
+}
+
+.textImportActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.textImportActions button {
+  min-height: 40px;
+  font-size: 11px;
+}
+
+.textImportError {
+  white-space: pre-line;
+}
+
+@include m.mobile {
+  .importField {
+    flex-direction: column;
+  }
+
+  .importButton {
+    align-self: flex-end;
+  }
+
+  .importPreview small {
+    max-width: calc(100vw - 95px);
+  }
+
+  .formDivider {
+    margin: 22px 0 18px;
+  }
+}

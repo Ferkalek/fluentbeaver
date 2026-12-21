@@ -1,0 +1,59 @@
+'use client';
+
+import { useDeckDetail } from './hooks/useDeckDetail';
+import { useWordModal } from './hooks/useWordModal';
+
+import { WordModal } from '@/shared/components/WordModal/WordModal';
+
+import DeckHeader from './components/DeckHeader/DeckHeader';
+import WordList from './components/WordList/WordList';
+
+const DeckDetailScreen = () => {
+  const { deck, ready, goBack, beginStudySession, removeWord } = useDeckDetail();
+
+  const wordModal = useWordModal({ deck });
+
+  if (!ready || !deck) return null;
+
+  return (
+    <>
+      <section>
+        <DeckHeader
+          deckName={deck.name}
+          wordCount={deck.words.length}
+          canBeginStudy={deck.words.length > 0}
+          onBack={goBack}
+          onAddWord={wordModal.openAddWord}
+          onBeginStudy={beginStudySession}
+        />
+
+        <WordList
+          words={deck.words}
+          onEdit={wordModal.openEditWord}
+          onDelete={removeWord}
+          onAddWord={wordModal.openAddWord}
+        />
+      </section>
+
+      {wordModal.modal && (
+        <WordModal
+          titleId={wordModal.modalTitleId}
+          wordFrontId={wordModal.wordFrontId}
+          wordFrontErrorId={wordModal.wordFrontErrorId}
+          wordBackId={wordModal.wordBackId}
+          wordBackErrorId={wordModal.wordBackErrorId}
+          editing={wordModal.modal === 'edit-word'}
+          wordFront={wordModal.wordFront}
+          wordBack={wordModal.wordBack}
+          wordErrors={wordModal.wordErrors}
+          onFrontChange={wordModal.changeWordFront}
+          onBackChange={wordModal.changeWordBack}
+          onSave={wordModal.saveWord}
+          onClose={wordModal.closeModal}
+        />
+      )}
+    </>
+  );
+};
+
+export default DeckDetailScreen;

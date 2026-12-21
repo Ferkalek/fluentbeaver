@@ -1,0 +1,43 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.pageFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 34px;
+  color: #8b968d;
+  font-size: 9px;
+  letter-spacing: 0.11em;
+  font-weight: 600;
+}
+
+.mainFooter {
+  max-width: v.$content;
+  margin: 0 auto;
+  padding: 25px v.$gutter calc(28px + env(safe-area-inset-bottom));
+  width: 100%;
+}
+
+.footerDot {
+  color: #59a36a;
+}
+
+.footerHeart {
+  font-size: 13px;
+  color: #73a77d;
+  margin-left: 5px;
+  vertical-align: -1px;
+}
+
+@include m.mobile {
+  .pageFooter {
+    font-size: 8px;
+    letter-spacing: 0.07em;
+    padding-top: 25px;
+  }
+
+  .mainFooter {
+    padding: 24px 17px calc(24px + env(safe-area-inset-bottom));
+  }
+}

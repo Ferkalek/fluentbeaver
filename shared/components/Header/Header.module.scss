@@ -1,0 +1,137 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.topbar {
+  height: calc(74px + env(safe-area-inset-top));
+  background: v.$surface;
+  border-bottom: 1px solid v.$line-soft;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  isolation: isolate;
+  padding-top: env(safe-area-inset-top);
+}
+
+.topbarInner {
+  height: 100%;
+  max-width: v.$content;
+  margin: auto;
+  padding: 0 v.$gutter;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.brandMark {
+  height: 36px;
+  width: 36px;
+  border-radius: 12px;
+  background: v.$green;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+}
+
+.brandName {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.055em;
+}
+
+.brandPeriod {
+  color: v.$green-bright;
+}
+
+.topbarActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: v.$ink-muted;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.connectionDot {
+  width: 7px;
+  height: 7px;
+  background: #31a45a;
+  border-radius: 100%;
+}
+
+.isOnline .connectionDot {
+  background: #31a45a;
+}
+
+.isOffline .connectionDot {
+  background: #d38741;
+}
+
+@include m.tablet {
+  .topbarInner {
+    padding: 0 23px;
+  }
+}
+
+@include m.mobile {
+  .topbar {
+    height: calc(62px + env(safe-area-inset-top));
+  }
+
+  .topbarInner {
+    padding: 0 17px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brandMark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 19px;
+  }
+
+  .brandName {
+    font-size: 18px;
+  }
+
+  .topbarActions {
+    gap: 10px;
+  }
+
+  .connection {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .connectionDot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .installButton {
+    min-height: 37px;
+    padding: 0 11px;
+    font-size: 11px;
+  }
+}

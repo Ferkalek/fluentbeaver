@@ -1,0 +1,135 @@
+@use './variables' as v;
+@use './mixins' as m;
+
+:root {
+  --canvas: #{v.$canvas};
+  --surface: #{v.$surface};
+  --surface-soft: #{v.$surface-soft};
+  --surface-muted: #{v.$surface-muted};
+  --ink: #{v.$ink};
+  --ink-secondary: #{v.$ink-secondary};
+  --ink-muted: #{v.$ink-muted};
+  --line: #{v.$line};
+  --line-soft: #{v.$line-soft};
+  --green: #{v.$green};
+  --green-dark: #{v.$green-dark};
+  --green-bright: #{v.$green-bright};
+  --green-pale: #{v.$green-pale};
+  --orange: #{v.$orange};
+  --radius: #{v.$radius};
+  --radius-lg: #{v.$radius-lg};
+  --content: #{v.$content};
+  --font: #{v.$font};
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--canvas);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: v.$font;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #168447;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed !important;
+  opacity: 0.5;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #52735b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin: 0 0 16px;
+}
+
+.section-eyebrow {
+  font-size: 9px;
+  margin-bottom: 5px;
+  letter-spacing: 0.15em;
+}
+
+.icon-button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: #758379;
+  cursor: pointer;
+  flex: none;
+}
+
+.icon-button:hover {
+  background: v.$surface-soft;
+  color: v.$green;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #607267;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.back-link:hover {
+  color: v.$green;
+}
+
+.empty-mark {
+  height: 49px;
+  width: 49px;
+  border: 1px solid #dce9dd;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: #edf5ee;
+  color: #4f805a;
+}
+
+@include m.reduced-motion {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
