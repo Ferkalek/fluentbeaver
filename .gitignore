@@ -1,14 +1,56 @@
+
+# Dependencies and package caches
 node_modules/
+.pnpm-store/
+.yarn/
+.npm/
+
+# Next.js and build output
 .next/
 out/
-ui_kit/
+dist/
+build/
+.turbo/
+.vite/
+.cache/
+.swc/
+.vercel/
 *.tsbuildinfo
-.DS_Store
 
-AGENTS.md
-DESIGN.md
-README.md
-
+# Generated Next.js types
 next-env.d.ts
 
-package-lock.json
+# Test output
+coverage/
+
+# Logs and temporary files
+logs/
+tmp/
+temp/
+*.log
+npm-debug.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# IDE metadata
+.idea/
+.vscode/
+*.swp
+*~
+
+# Generated UI exports
+ui_kit/
+
+# Secrets and credentials
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+secrets/
+
+opencode.json

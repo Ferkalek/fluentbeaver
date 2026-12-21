@@ -1,0 +1,59 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.appShell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mainContent {
+  width: 100%;
+  max-width: v.$content;
+  flex: 1;
+  padding: 0 v.$gutter 30px;
+  margin: 0 auto;
+}
+
+.loadingCover {
+  position: fixed;
+  inset: 0;
+  background: v.$canvas;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+}
+
+.loadingMark {
+  width: 42px;
+  height: 42px;
+  background: v.$green;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 22px;
+  animation: breathe 1s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  to {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+}
+
+@include m.tablet {
+  .mainContent {
+    padding-left: 23px;
+    padding-right: 23px;
+  }
+}
+
+@include m.mobile {
+  .mainContent {
+    padding: 0 17px 22px;
+  }
+}

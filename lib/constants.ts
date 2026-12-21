@@ -1,0 +1,8 @@
+export const STORAGE_KEY = 'fluentbeaver-data-v1';
+export const SHELL_CACHE_NAME = 'fluentbeaver-shell-v1';
+export const STUDY_QUEUE_LIMIT = 20;
+export const LEARNED_LEVEL = 3;
+export const REVIEW_WAIT_DAYS = { 1: 0, 2: 1, 3: 3 } as const;
+export const DAY_MS = 86400000;
+export const FETCH_TIMEOUT_MS = 12000;
+export const SHEET_HOSTS: readonly string[] = ['docs.google.com', 'drive.google.com'];

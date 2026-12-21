@@ -1,0 +1,94 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.optional {
+  color: #849087;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.importField {
+  display: flex;
+  gap: 8px;
+}
+
+.importField input {
+  min-width: 0;
+}
+
+.importButton {
+  min-height: 46px;
+  padding: 0 14px;
+  font-size: 11px;
+}
+
+.importPreview {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid #dcebdd;
+  background: #f5faf5;
+  border-radius: 10px;
+  padding: 11px;
+  margin-top: 13px;
+
+  & strong,
+  & small {
+    display: block;
+  }
+
+  & strong {
+    font-size: 11px;
+    color: #376343;
+  }
+
+  & small {
+    font-size: 10px;
+    color: #75847a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 390px;
+    margin-top: 2px;
+  }
+}
+
+.previewCheck {
+  color: #3d9554;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e5f2e6;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.textImportActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+
+  & button {
+    min-height: 40px;
+    font-size: 11px;
+  }
+
+  .textImportError {
+    white-space: pre-line;
+  }
+}
+
+@include m.mobile {
+  .importField {
+    flex-direction: column;
+  }
+
+  .importButton {
+    align-self: flex-end;
+  }
+
+  .importPreview small {
+    max-width: calc(100vw - 95px);
+  }
+}
