@@ -4,23 +4,33 @@
 .modalBackdrop {
   position: fixed;
   z-index: 10;
-  inset: 0;
+  top: var(--modal-viewport-top, 0px);
+  left: var(--modal-viewport-left, 0px);
+  width: var(--modal-viewport-width, 100%);
+  height: var(--modal-viewport-height, 100dvh);
   background: rgba(20, 35, 25, 0.35);
   display: grid;
   place-items: center;
-  padding: 18px;
+  padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
   backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 
   form {
     display: flex;
     flex-direction: column;
+    flex: 1;
+    min-height: 0;
   }
 }
 
 .modalCard {
   width: min(100%, 520px);
   max-height: min(90vh, 760px);
-  overflow: auto;
+  max-height: min(90dvh, 760px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   border: 1px solid #e2e9e2;
   border-radius: 20px;
   background: v.$surface;
@@ -42,6 +52,7 @@
 }
 
 .modalHeading {
+  flex: none;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -68,7 +79,7 @@
 
   .modalCard {
     width: 100%;
-    max-height: 92dvh;
+    max-height: 92%;
     border-radius: 20px 20px 0 0;
     padding: 24px 19px calc(17px + env(safe-area-inset-bottom));
     animation: sheet-in 0.18s ease-out;

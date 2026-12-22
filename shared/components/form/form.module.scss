@@ -70,7 +70,6 @@
   }
 }
 
-
 .selectWrap {
   position: relative;
   display: block;
@@ -90,11 +89,17 @@
   appearance: none;
   cursor: pointer;
   transition: border-color 0.15s;
+  -webkit-tap-highlight-color: transparent;
 
-  &:focus {
+  &:focus,
+  &:focus-visible,
+  &:active {
     border-color: v.$focus;
     outline: 2px solid v.$focus-ring !important;
     outline-offset: 0;
+    background-color: v.$surface;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   &[aria-invalid='true'] {
@@ -190,7 +195,16 @@
   }
 }
 
+.formBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
 .formActions {
+  flex: none;
   display: flex;
   justify-content: flex-end;
   gap: 8px;
@@ -214,5 +228,13 @@
     button {
       flex: 1;
     }
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .formInput,
+  .formSelect,
+  .formTextarea {
+    font-size: 16px;
   }
 }
