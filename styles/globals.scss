@@ -116,3 +116,17 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: v.$surface;
+  color: v.$ink;
+  opacity: 1;
+  -webkit-text-fill-color: v.$ink;
+}
+
+select:focus {
+  outline: none;
+  box-shadow: none;
+}

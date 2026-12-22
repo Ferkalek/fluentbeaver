@@ -87,9 +87,7 @@ export function CreateDeckModal() {
 
       setDecks((current) =>
         current.map((deck) =>
-          deck.id === selectedDeck.id
-            ? { ...deck, words: [...deck.words, ...previewWords] }
-            : deck,
+          deck.id === selectedDeck.id ? { ...deck, words: [...deck.words, ...previewWords] } : deck,
         ),
       );
 
@@ -162,9 +160,7 @@ export function CreateDeckModal() {
           </>
         ) : (
           <>
-            <FormLabel htmlFor={deckNameId}>
-              {hasDecks ? 'Нова колода' : 'Назва колоди'}
-            </FormLabel>
+            <FormLabel htmlFor={deckNameId}>{hasDecks ? 'Нова колода' : 'Назва колоди'}</FormLabel>
             <div className={styles.destinationRow}>
               <div className={styles.destinationField}>
                 <FormInput
@@ -235,9 +231,27 @@ export function CreateDeckModal() {
           </>
         ) : (
           <>
-            <FormLabel htmlFor={vocabularyTextId}>
-              Слова й переклади <span className={styles.optional}>по одному запису на рядок</span>
-            </FormLabel>
+            <div className={styles.textareaHeader}>
+              <FormLabel htmlFor={vocabularyTextId}>
+                Слова й переклади
+                <span className={styles.optional}>по одному запису на рядок</span>
+              </FormLabel>
+
+              {vocabularyText && (
+                <button
+                  type='button'
+                  className={styles.clearButton}
+                  onClick={() => {
+                    changeVocabularyText('');
+                    clearImportError();
+                  }}
+                  aria-label='Очистити текст'
+                >
+                  <Icon name='close' size={14} />
+                  Очистити
+                </button>
+              )}
+            </div>
             <FormTextarea
               id={vocabularyTextId}
               placeholder={
