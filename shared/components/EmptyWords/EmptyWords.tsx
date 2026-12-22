@@ -20,7 +20,7 @@ const EmptyWords = ({ onAddWord }: EmptyWordsProps) => {
 
       <Button variant='primary' onClick={onAddWord}>
         <Icon name='plus' size={17} />
-        Додати слово
+        Додати словa
       </Button>
     </div>
   );

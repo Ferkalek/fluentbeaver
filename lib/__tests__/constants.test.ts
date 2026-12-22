@@ -7,14 +7,12 @@ import {
   SHEET_HOSTS,
   SHELL_CACHE_NAME,
   STORAGE_KEY,
-  STUDY_QUEUE_LIMIT,
 } from '../constants';
 
 describe('constants', () => {
   it('keeps runtime values unchanged', () => {
     expect(STORAGE_KEY).toBe('fluentbeaver-data-v1');
     expect(SHELL_CACHE_NAME).toBe('fluentbeaver-shell-v1');
-    expect(STUDY_QUEUE_LIMIT).toBe(20);
     expect(LEARNED_LEVEL).toBe(3);
     expect(REVIEW_WAIT_DAYS).toEqual({ 1: 0, 2: 1, 3: 3 });
     expect(DAY_MS).toBe(86400000);

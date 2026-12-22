@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useApp } from '@/shared/components/AppShell/AppProvider';
+import { setWordHidden } from '@/lib/study';
 
 export function useDeckDetail() {
   const { id } = useParams<{ id: string }>();
@@ -39,6 +40,21 @@ export function useDeckDetail() {
     );
   }
 
+  function toggleWordHidden(wordId: string) {
+    if (!deck) return;
+
+    setDecks((current) =>
+      current.map((item) => {
+        if (item.id !== deck.id) return item;
+
+        const word = item.words.find((entry) => entry.id === wordId);
+        if (!word) return item;
+
+        return { ...item, words: setWordHidden(item.words, wordId, !word.hidden) };
+      }),
+    );
+  }
+
   function renameDeck(name: string) {
     if (!deck) return;
 
@@ -57,6 +73,7 @@ export function useDeckDetail() {
     goBack,
     beginStudySession,
     removeWord,
+    toggleWordHidden,
     renameDeck,
   };
 }

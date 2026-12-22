@@ -49,7 +49,7 @@ describe('STORAGE_KEY', () => {
 describe('parseDecks', () => {
   it('parses valid decks without renaming or dropping fields', () => {
     const decks = [
-      deck({ words: [word({ level: 3, lastSeen: '2026-02-03T04:05:06.000Z' })] }),
+      deck({ words: [word({ level: 3, lastSeen: '2026-02-03T04:05:06.000Z', hidden: true })] }),
       deck({
         id: 'd2',
         name: 'No source',
@@ -122,6 +122,7 @@ describe('parseDecks', () => {
     ['string level', { id: 'w1', front: 'a', back: 'b', level: '3', lastSeen: null }],
     ['missing lastSeen', { id: 'w1', front: 'a', back: 'b', level: null }],
     ['non-string lastSeen', { id: 'w1', front: 'a', back: 'b', level: null, lastSeen: 123 }],
+    ['non-boolean hidden', { id: 'w1', front: 'a', back: 'b', level: null, lastSeen: null, hidden: 'yes' }],
   ])('rejects word with %s', (_name, badWord) => {
     const badDeck = { ...validDeckRecord, words: [badWord] };
     expect(parseDecks(JSON.stringify([badDeck]))).toEqual([]);

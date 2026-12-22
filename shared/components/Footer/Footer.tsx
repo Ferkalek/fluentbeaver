@@ -54,7 +54,7 @@ const Footer = () => {
           </button>
 
           <button type='button' className={styles.navItem} onClick={openAdd}>
-            <Icon name='add' size={22} />
+            <Icon name='plus' size={22} />
             <span>Додати</span>
           </button>
         </nav>

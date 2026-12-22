@@ -18,19 +18,18 @@
 
 .nav {
   height: v.$bottom-nav-height;
-  max-width: v.$content;
+  max-width: 600px;
   margin: 0 auto;
   padding: 0 v.$gutter;
   display: flex;
   align-items: center;
   justify-content: space-around;
-  gap: 8px;
+  gap: 10px;
 }
 
 .navItem {
-  min-width: 64px;
+  flex: 1;
   height: 48px;
-  padding: 0 14px;
   border: 0;
   border-radius: 12px;
   background: transparent;

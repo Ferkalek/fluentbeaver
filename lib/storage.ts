@@ -22,7 +22,8 @@ function isWord(value: unknown): value is Word {
     && typeof value.front === 'string'
     && typeof value.back === 'string'
     && (value.level === null || isReviewLevel(value.level))
-    && (value.lastSeen === null || typeof value.lastSeen === 'string');
+    && (value.lastSeen === null || typeof value.lastSeen === 'string')
+    && (value.hidden === undefined || typeof value.hidden === 'boolean');
 }
 
 function isDeck(value: unknown): value is Deck {

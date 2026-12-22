@@ -16,7 +16,13 @@ import { startStudy } from '@/lib/study';
 import { loadDecks, saveDecks } from '@/lib/storage';
 import type { Deck } from '@/lib/types';
 
-export type StudySession = { deckId: string; queue: string[]; index: number };
+export type StudySession = {
+  deckId: string;
+  queue: string[];
+  index: number;
+  reviewedIds: string[];
+  includeHidden: boolean;
+};
 
 export type CreateDeckOptions = {
   deckId?: string;
@@ -210,7 +216,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const deck = decks.find((item) => item.id === deckId);
     if (!deck?.words.length) return false;
     const { queue, words } = startStudy(deck.words, Date.now());
-    setStudySession({ deckId: deck.id, queue, index: 0 });
+    if (!queue.length) return false;
+    setStudySession({
+      deckId: deck.id,
+      queue,
+      index: 0,
+      reviewedIds: [],
+      includeHidden: false,
+    });
     setDecks((current) => current.map((item) => (item.id === deck.id ? { ...item, words } : item)));
     return true;
   }

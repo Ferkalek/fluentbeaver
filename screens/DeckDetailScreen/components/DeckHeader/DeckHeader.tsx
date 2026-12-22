@@ -126,11 +126,11 @@ const DeckHeader = ({
         <div className={styles.detailActions}>
           <Button variant='outline' onClick={onAddWord}>
             <Icon name='plus' size={18} />
-            Додати слово
+            Додати словa
           </Button>
 
           <Button variant='primary' disabled={!canBeginStudy} onClick={onBeginStudy}>
-            <Icon name='book' size={18} />
+            <Icon name='trainer' size={18} />
             Почати навчання
           </Button>
         </div>

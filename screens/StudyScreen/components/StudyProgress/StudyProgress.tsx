@@ -6,7 +6,7 @@ type StudyProgressProps = {
 };
 
 const StudyProgress = ({ current, total }: StudyProgressProps) => {
-  const progress = (Math.min(current, total) / total) * 100;
+  const progress = total > 0 ? (Math.min(current + 1, total) / total) * 100 : 0;
 
   return (
     <div className={styles.studyProgress}>

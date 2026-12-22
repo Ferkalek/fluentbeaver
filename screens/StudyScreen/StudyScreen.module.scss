@@ -50,6 +50,38 @@
   transition: width 0.2s;
 }
 
+.hiddenToggle {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin: -8px 0 12px;
+  padding: 0 11px;
+  border: 1px solid v.$line;
+  border-radius: 999px;
+  background: v.$surface;
+  color: v.$ink-secondary;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.hiddenToggle:hover {
+  background: v.$surface-soft;
+  border-color: #c8d8ca;
+  color: v.$ink;
+}
+
+.flashcardWrap {
+  position: relative;
+  margin-bottom: 20px;
+}
+
 .flashcard {
   min-height: 330px;
   border: 1px solid v.$line;
@@ -58,8 +90,9 @@
   padding: 30px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   flex-direction: column;
+  gap: 10px;
   cursor: pointer;
   transition:
     background 0.2s,
@@ -67,12 +100,38 @@
   width: 100%;
 }
 
+.flashcardHide {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: v.$surface;
+  color: v.$ink-muted;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.flashcardHide:hover {
+  background: v.$surface-soft;
+  border-color: #c8d8ca;
+  color: v.$ink;
+}
+
 .flashcard:hover {
   border-color: #b9d1be;
 }
 
 .flashcard.isRevealed {
-  background: v.$surface-soft;
+  background: v.$surface;
   border-color: #c9dfcc;
 }
 
@@ -81,6 +140,13 @@
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.16em;
+}
+
+.flashcardBody {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .flashcard strong {
@@ -99,7 +165,6 @@
 }
 
 .flashcardTip {
-  margin-top: auto;
   color: #839087;
   font-size: 11px;
 }
@@ -116,22 +181,43 @@
   font-size: 13px;
 }
 
+.studyControls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.studyAction {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
 .revealButton {
   align-self: center;
   min-height: 48px;
-  margin-top: 21px;
   padding: 0 22px;
+  margin: 0 auto;
+}
+
+.navButton {
+  width: 46px;
+  min-height: 46px;
+  padding: 0;
+  border-radius: 12px;
+}
+
+.ratingTip {
+  margin-top: 0;
+  text-align: center;
+  font-size: 12px;
+  color: v.$ink-secondary;
 }
 
 .ratingArea {
+  width: 100%;
   text-align: center;
-  margin-top: 22px;
-}
-
-.ratingArea > p {
-  font-size: 12px;
-  color: v.$ink-secondary;
-  margin: 0 0 11px;
 }
 
 .ratingButtons {
@@ -141,7 +227,7 @@
 }
 
 .ratingButton {
-  height: 63px;
+  height: 44px;
   border: 1px solid v.$line;
   border-radius: 12px;
   background: v.$surface;
@@ -229,9 +315,20 @@
     margin: 28px 0 17px;
   }
 
+  .flashcardWrap {
+    margin-bottom: 20px;
+  }
+
   .flashcard {
     min-height: min(45vh, 340px);
     padding: 24px 20px;
+  }
+
+  .flashcardHide {
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
   }
 
   .flashcard strong {
@@ -246,12 +343,23 @@
     font-size: 10px;
   }
 
-  .ratingButtons {
+  .studyControls {
     gap: 7px;
   }
 
-  .ratingButton {
-    height: 61px;
+  .navButton {
+    width: 40px;
+    min-height: 44px;
+  }
+
+  .revealButton {
+    min-height: 44px;
+    padding: 0 15px;
+    font-size: 12px;
+  }
+
+  .ratingButtons {
+    gap: 7px;
   }
 
   .ratingButton span {

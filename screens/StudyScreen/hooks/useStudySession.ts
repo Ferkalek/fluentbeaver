@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 
 import { useApp } from '@/shared/components/AppShell/AppProvider';
-import { applyRating } from '@/lib/study';
+import { applyRating, markWordSeen, setWordHidden } from '@/lib/study';
 
 type RatingLevel = 1 | 2 | 3;
 
@@ -41,7 +41,6 @@ export function useStudySession() {
   function rateWord(level: RatingLevel, onRated?: () => void) {
     if (!deck || !session || !currentWord) return;
 
-    const nextIndex = session.index + 1;
     const now = Date.now();
 
     setDecks((current) =>
@@ -49,8 +48,97 @@ export function useStudySession() {
         item.id === deck.id
           ? {
               ...item,
-              words: applyRating(item.words, currentWord.id, session.queue[nextIndex], level, now),
+              words: applyRating(item.words, currentWord.id, level, now),
             }
+          : item,
+      ),
+    );
+
+    setStudySession((current) => {
+      if (!current || current.deckId !== deck.id) return current;
+
+      const reviewedIds = current.reviewedIds.includes(currentWord.id)
+        ? current.reviewedIds
+        : [...current.reviewedIds, currentWord.id];
+      let nextIndex = current.index + 1;
+
+      if (nextIndex >= current.queue.length) {
+        const firstUnreviewed = current.queue.findIndex((wordId) => !reviewedIds.includes(wordId));
+        nextIndex = firstUnreviewed === -1 ? current.queue.length : firstUnreviewed;
+      }
+
+      return { ...current, index: nextIndex, reviewedIds };
+    });
+
+    onRated?.();
+  }
+
+  function toggleCurrentWordHidden() {
+    if (!deck || !currentWord) return;
+
+    setDecks((current) =>
+      current.map((item) =>
+        item.id === deck.id
+          ? {
+              ...item,
+              words: setWordHidden(item.words, currentWord.id, !currentWord.hidden),
+            }
+          : item,
+      ),
+    );
+  }
+
+  function toggleHiddenCards() {
+    if (!deck || !session) return;
+
+    const includeHidden = !session.includeHidden;
+    const hiddenIds = deck.words
+      .filter((word) => word.hidden)
+      .map((word) => word.id);
+
+    setStudySession((current) => {
+      if (!current || current.deckId !== deck.id) return current;
+
+      if (includeHidden) {
+        const queue = [...current.queue];
+
+        hiddenIds.forEach((wordId) => {
+          if (!queue.includes(wordId)) queue.push(wordId);
+        });
+
+        return { ...current, includeHidden: true, queue };
+      }
+
+      const currentWordId = current.queue[current.index];
+      const queue = current.queue.filter((wordId) => !hiddenIds.includes(wordId));
+      const index =
+        currentWordId && !hiddenIds.includes(currentWordId)
+          ? queue.indexOf(currentWordId)
+          : Math.min(current.index, Math.max(queue.length - 1, 0));
+
+      return {
+        ...current,
+        includeHidden: false,
+        queue,
+        index: Math.max(index, 0),
+        reviewedIds: current.reviewedIds.filter((wordId) => !hiddenIds.includes(wordId)),
+      };
+    });
+  }
+
+  function goToAdjacentWord(offset: -1 | 1, onNavigate?: () => void) {
+    if (!deck || !session) return;
+
+    const nextIndex = session.index + offset;
+    if (nextIndex < 0 || nextIndex >= session.queue.length) return;
+
+    const currentWordId = session.queue[session.index];
+    const now = Date.now();
+
+    setDecks((current) =>
+      current.map((item) =>
+        item.id === deck.id
+          ? { ...item, words: markWordSeen(item.words, currentWordId, now) }
           : item,
       ),
     );
@@ -59,7 +147,15 @@ export function useStudySession() {
       current && current.deckId === deck.id ? { ...current, index: nextIndex } : current,
     );
 
-    onRated?.();
+    onNavigate?.();
+  }
+
+  function goToPreviousWord(onNavigate?: () => void) {
+    goToAdjacentWord(-1, onNavigate);
+  }
+
+  function goToNextWord(onNavigate?: () => void) {
+    goToAdjacentWord(1, onNavigate);
   }
 
   function repeatStudy(onRestart?: () => void) {
@@ -76,18 +172,17 @@ export function useStudySession() {
     router.push(`/decks/${encodeURIComponent(deck.id)}`);
   }
 
-  function goToLibrary() {
-    router.push('/');
-  }
-
   return {
     deck,
     session,
     currentWord,
     ready,
     rateWord,
+    toggleCurrentWordHidden,
+    toggleHiddenCards,
+    goToPreviousWord,
+    goToNextWord,
     repeatStudy,
     goToDeck,
-    goToLibrary,
   };
 }
