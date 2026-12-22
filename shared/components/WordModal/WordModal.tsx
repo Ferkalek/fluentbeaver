@@ -8,7 +8,6 @@ import { FormInput } from '../form/FormInput/FormInput';
 import { FormHint } from '../form/FormHint/FormHint';
 import { FormError } from '../form/FormError/FormError';
 import { FormActions } from '../form/FormActions/FormActions';
-import { FormBody } from '../form/FormBody/FormBody';
 
 type WordModalProps = {
   titleId: string;
@@ -49,36 +48,34 @@ export function WordModal({
       onClose={onClose}
     >
       <form noValidate onSubmit={onSave}>
-        <FormBody>
-          <FormLabel htmlFor={wordFrontId}>Іноземне слово або фраза</FormLabel>
-          <FormInput
-            id={wordFrontId}
-            autoFocus
-            placeholder='Наприклад, to figure out'
-            value={wordFront}
-            onChange={(event) => onFrontChange(event.target.value)}
-            aria-invalid={Boolean(wordErrors.front)}
-            aria-describedby={wordErrors.front ? wordFrontErrorId : undefined}
-            required
-            maxLength={160}
-          />
-          {wordErrors.front && <FormError id={wordFrontErrorId}>{wordErrors.front}</FormError>}
-          <FormLabel className={styles.fieldLabelGap} htmlFor={wordBackId}>
-            Переклад українською
-          </FormLabel>
-          <FormInput
-            id={wordBackId}
-            placeholder='Наприклад, з’ясувати'
-            value={wordBack}
-            onChange={(event) => onBackChange(event.target.value)}
-            aria-invalid={Boolean(wordErrors.back)}
-            aria-describedby={wordErrors.back ? wordBackErrorId : undefined}
-            required
-            maxLength={240}
-          />
-          {wordErrors.back && <FormError id={wordBackErrorId}>{wordErrors.back}</FormError>}
-          <FormHint>Статус знання та дата повторення оновлюватимуться під час навчання.</FormHint>
-        </FormBody>
+        <FormLabel htmlFor={wordFrontId}>Іноземне слово або фраза</FormLabel>
+        <FormInput
+          id={wordFrontId}
+          autoFocus
+          placeholder='Наприклад, to figure out'
+          value={wordFront}
+          onChange={(event) => onFrontChange(event.target.value)}
+          aria-invalid={Boolean(wordErrors.front)}
+          aria-describedby={wordErrors.front ? wordFrontErrorId : undefined}
+          required
+          maxLength={160}
+        />
+        {wordErrors.front && <FormError id={wordFrontErrorId}>{wordErrors.front}</FormError>}
+        <FormLabel className={styles.fieldLabelGap} htmlFor={wordBackId}>
+          Переклад українською
+        </FormLabel>
+        <FormInput
+          id={wordBackId}
+          placeholder='Наприклад, з’ясувати'
+          value={wordBack}
+          onChange={(event) => onBackChange(event.target.value)}
+          aria-invalid={Boolean(wordErrors.back)}
+          aria-describedby={wordErrors.back ? wordBackErrorId : undefined}
+          required
+          maxLength={240}
+        />
+        {wordErrors.back && <FormError id={wordBackErrorId}>{wordErrors.back}</FormError>}
+        <FormHint>Статус знання та дата повторення оновлюватимуться під час навчання.</FormHint>
         <FormActions>
           <Button type='button' variant='outline' onClick={onClose}>
             Скасувати

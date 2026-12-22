@@ -17,7 +17,6 @@ import { FormTabs } from '../form/FormTabs/FormTabs';
 import { FormHint } from '../form/FormHint/FormHint';
 import { FormDivider } from '../form/FormDivider/FormDivider';
 import { FormActions } from '../form/FormActions/FormActions';
-import { FormBody } from '../form/FormBody/FormBody';
 import { useDeckImport } from './useDeckImport';
 import styles from './CreateDeckModal.module.scss';
 
@@ -130,7 +129,6 @@ export function CreateDeckModal() {
       onClose={handleClose}
     >
       <form onSubmit={handleSubmit}>
-        <FormBody>
         {addingToExisting ? (
           <>
             <FormLabel htmlFor={deckSelectId}>Куди додати слова?</FormLabel>
@@ -302,7 +300,6 @@ export function CreateDeckModal() {
             </span>
           </div>
         )}
-        </FormBody>
         <FormActions>
           <Button type='button' variant='outline' onClick={handleClose}>
             Скасувати

@@ -107,20 +107,42 @@ export function AppProvider({ children }: { children: ReactNode }) {
     window.addEventListener('beforeinstallprompt', installChange);
     window.addEventListener('appinstalled', installedChange);
     let active = true;
+    let registration: ServiceWorkerRegistration | null = null;
+    let updateInterval: number | undefined;
     const onControllerChange = () => {
-      if (!active || !reloading.current) return;
-      reloading.current = false;
-      window.location.reload();
+      if (!active) return;
+      if (reloading.current) {
+        reloading.current = false;
+        window.location.reload();
+        return;
+      }
+
+      setWaitingRegistration(null);
+    };
+    const checkForUpdate = () => {
+      if (!registration) return;
+      registration
+        .update()
+        .then(() => {
+          if (active && registration?.waiting) {
+            setWaitingRegistration(registration);
+          }
+        })
+        .catch(() => undefined);
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') checkForUpdate();
     };
     if ('serviceWorker' in navigator) {
       if (process.env.NODE_ENV === 'production') {
         navigator.serviceWorker.addEventListener('controllerchange', onControllerChange);
         navigator.serviceWorker
           .register('/sw.js')
-          .then((registration) => {
+          .then((registered) => {
             if (!active) return;
+            registration = registered;
             const markWaiting = () => {
-              if (registration.waiting && navigator.serviceWorker.controller) {
+              if (registration?.waiting) {
                 setWaitingRegistration(registration);
               }
             };
@@ -130,7 +152,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
                 if (
                   active &&
                   worker.state === 'installed' &&
-                  navigator.serviceWorker.controller
+                  registration?.waiting === worker
                 ) {
                   setWaitingRegistration(registration);
                 }
@@ -140,9 +162,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
             };
             markWaiting();
             watchInstalling(registration.installing);
-            registration.addEventListener('updatefound', () => {
-              watchInstalling(registration.installing);
+            registered.addEventListener('updatefound', () => {
+              watchInstalling(registered.installing);
             });
+            checkForUpdate();
+            window.addEventListener('focus', checkForUpdate);
+            window.addEventListener('online', checkForUpdate);
+            document.addEventListener('visibilitychange', onVisibilityChange);
+            updateInterval = window.setInterval(checkForUpdate, 60_000);
           })
           .catch(() => undefined);
       } else {
@@ -165,6 +192,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       active = false;
       window.removeEventListener('beforeinstallprompt', installChange);
       window.removeEventListener('appinstalled', installedChange);
+      window.removeEventListener('focus', checkForUpdate);
+      window.removeEventListener('online', checkForUpdate);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (updateInterval !== undefined) window.clearInterval(updateInterval);
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.removeEventListener('controllerchange', onControllerChange);
       }
