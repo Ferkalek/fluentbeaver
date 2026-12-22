@@ -195,16 +195,7 @@
   }
 }
 
-.formBody {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-}
-
 .formActions {
-  flex: none;
   display: flex;
   justify-content: flex-end;
   gap: 8px;

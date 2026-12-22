@@ -804,4 +804,16 @@
     min-height: 245px;
     padding: 25px 18px;
   }
+
+  .searchBox input,
+  .deckTitleInput {
+    font-size: 16px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .searchBox input,
+  .deckTitleInput {
+    font-size: 16px;
+  }
 }

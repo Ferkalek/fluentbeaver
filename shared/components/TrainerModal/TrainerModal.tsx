@@ -8,7 +8,6 @@ import EmptyWords from '@/shared/components/EmptyWords/EmptyWords';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { Modal } from '@/shared/components/Modal/Modal';
 import { FormActions } from '@/shared/components/form/FormActions/FormActions';
-import { FormBody } from '@/shared/components/form/FormBody/FormBody';
 import { FormHint } from '@/shared/components/form/FormHint/FormHint';
 import { FormLabel } from '@/shared/components/form/FormLabel/FormLabel';
 import { FormSelect } from '@/shared/components/form/FormSelect/FormSelect';
@@ -60,21 +59,19 @@ export function TrainerModal({ onClose }: TrainerModalProps) {
     <Modal titleId={titleId} eyebrow='НАВЧАННЯ' title='Тренажер' onClose={onClose}>
       {selectedDeck ? (
         <form onSubmit={startTraining}>
-          <FormBody>
-            <FormLabel htmlFor={selectId}>Оберіть колоду</FormLabel>
-            <FormSelect
-              id={selectId}
-              value={selectedDeck.id}
-              onChange={(event) => setSelectedDeckId(event.target.value)}
-            >
-              {decksWithWords.map((deck) => (
-                <option key={deck.id} value={deck.id}>
-                  {deck.name}
-                </option>
-              ))}
-            </FormSelect>
-            <FormHint>У списку лише колоди, у яких уже є слова.</FormHint>
-          </FormBody>
+          <FormLabel htmlFor={selectId}>Оберіть колоду</FormLabel>
+          <FormSelect
+            id={selectId}
+            value={selectedDeck.id}
+            onChange={(event) => setSelectedDeckId(event.target.value)}
+          >
+            {decksWithWords.map((deck) => (
+              <option key={deck.id} value={deck.id}>
+                {deck.name}
+              </option>
+            ))}
+          </FormSelect>
+          <FormHint>У списку лише колоди, у яких уже є слова.</FormHint>
           <FormActions>
             <Button type='button' variant='outline' onClick={onClose}>
               Скасувати
