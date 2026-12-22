@@ -1,5 +1,6 @@
 'use client';
 
+import { useApp } from '@/shared/components/AppShell/AppProvider';
 import { useDeckDetail } from './hooks/useDeckDetail';
 import { useWordModal } from './hooks/useWordModal';
 
@@ -9,8 +10,9 @@ import DeckHeader from './components/DeckHeader/DeckHeader';
 import WordList from './components/WordList/WordList';
 
 const DeckDetailScreen = () => {
-  const { deck, ready, goBack, beginStudySession, removeWord } = useDeckDetail();
+  const { deck, ready, goBack, beginStudySession, removeWord, renameDeck } = useDeckDetail();
 
+  const { openCreateDeck } = useApp();
   const wordModal = useWordModal({ deck });
 
   if (!ready || !deck) return null;
@@ -23,15 +25,16 @@ const DeckDetailScreen = () => {
           wordCount={deck.words.length}
           canBeginStudy={deck.words.length > 0}
           onBack={goBack}
-          onAddWord={wordModal.openAddWord}
+          onAddWord={() => openCreateDeck({ deckId: deck.id })}
           onBeginStudy={beginStudySession}
+          onRename={renameDeck}
         />
 
         <WordList
           words={deck.words}
           onEdit={wordModal.openEditWord}
           onDelete={removeWord}
-          onAddWord={wordModal.openAddWord}
+          onAddWord={() => openCreateDeck({ deckId: deck.id })}
         />
       </section>
 

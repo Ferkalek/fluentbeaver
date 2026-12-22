@@ -1,0 +1,19 @@
+@use '@/styles/variables' as v;
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: v.$ink-secondary;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+
+  &:hover {
+    color: v.$green;
+  }
+}

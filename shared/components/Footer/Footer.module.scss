@@ -1,43 +1,81 @@
 @use '@/styles/variables' as v;
 @use '@/styles/mixins' as m;
 
-.pageFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 34px;
-  color: #8b968d;
-  font-size: 9px;
-  letter-spacing: 0.11em;
-  font-weight: 600;
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid v.$line-soft;
+  box-shadow: 0 -4px 16px v.$shadow-subtle;
 }
 
-.mainFooter {
+.nav {
+  height: v.$bottom-nav-height;
   max-width: v.$content;
   margin: 0 auto;
-  padding: 25px v.$gutter calc(28px + env(safe-area-inset-bottom));
-  width: 100%;
+  padding: 0 v.$gutter;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 8px;
 }
 
-.footerDot {
-  color: #59a36a;
+.navItem {
+  min-width: 64px;
+  height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: v.$green;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease;
 }
 
-.footerHeart {
-  font-size: 13px;
-  color: #73a77d;
-  margin-left: 5px;
-  vertical-align: -1px;
+.navItem:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.active,
+.navItem:hover:not(:disabled),
+.navItem:active:not(:disabled) {
+  color: v.$ink;
+  background: v.$green-pale;
 }
 
 @include m.mobile {
-  .pageFooter {
-    font-size: 8px;
-    letter-spacing: 0.07em;
-    padding-top: 25px;
+  .nav {
+    padding: 0 v.$gutter-mobile;
   }
 
-  .mainFooter {
-    padding: 24px 17px calc(24px + env(safe-area-inset-bottom));
+  .navItem {
+    flex: 1;
+    max-width: 132px;
+    padding: 0 8px;
+  }
+}
+
+@include m.reduced-motion {
+  .navItem {
+    transition: none;
   }
 }

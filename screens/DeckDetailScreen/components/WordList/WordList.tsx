@@ -1,6 +1,6 @@
 import type { Word } from '@/lib/types';
 import WordRow from '../WordRow/WordRow';
-import EmptyWords from '../EmptyWords/EmptyWords';
+import EmptyWords from '@/shared/components/EmptyWords/EmptyWords';
 import styles from '../../DeckDetailScreen.module.scss';
 
 type WordListProps = {

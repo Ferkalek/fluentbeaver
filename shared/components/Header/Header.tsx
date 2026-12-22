@@ -1,3 +1,5 @@
+'use client';
+
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
 import styles from './Header.module.scss';
@@ -6,7 +8,26 @@ import { useApp } from '../AppShell/AppProvider';
 
 const Header = () => {
   const router = useRouter();
-  const { online, installed, installPrompt, installApp } = useApp();
+  const {
+    online,
+    ready,
+    installed,
+    installPrompt,
+    installApp,
+    updateAvailable,
+    updateApp,
+    openInstallInstructions,
+  } = useApp();
+  const showInstallButton = ready && !installed;
+
+  async function handleInstall() {
+    if (installPrompt) {
+      await installApp();
+      return;
+    }
+
+    openInstallInstructions();
+  }
 
   return (
     <header className={styles.topbar}>
@@ -28,8 +49,14 @@ const Header = () => {
               {online ? 'Збережено на пристрої' : 'Офлайн режим'}
             </span>
           ) : null}
-          {installPrompt && (
-            <Button variant='soft' className={styles.installButton} onClick={installApp}>
+          {updateAvailable && (
+            <Button variant='soft' className={styles.headerButton} onClick={updateApp}>
+              <Icon name='refresh' size={17} />
+              Оновити
+            </Button>
+          )}
+          {showInstallButton && (
+            <Button variant='soft' className={styles.headerButton} onClick={handleInstall}>
               <Icon name='install' size={17} />
               Встановити
             </Button>

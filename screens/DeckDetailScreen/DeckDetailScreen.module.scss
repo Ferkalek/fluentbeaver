@@ -12,7 +12,12 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  padding: 35px 0 25px;
+  padding: 25px 0 25px;
+}
+
+.detailHeadingCopy {
+  min-width: 0;
+  flex: 1;
 }
 
 .detailHeading h1 {
@@ -21,6 +26,61 @@
   letter-spacing: -0.05em;
   margin: 0;
   font-weight: 640;
+  min-width: 0;
+}
+
+.detailTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.detailTitleInput {
+  flex: 1;
+  min-width: 0;
+  max-width: 520px;
+  padding: 0 0 3px;
+  border: 0;
+  border-bottom: 1px solid v.$line;
+  border-radius: 0;
+  background: transparent;
+  color: v.$ink;
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+  font-weight: 640;
+  transition: border-color 0.15s;
+
+  &:focus {
+    border-bottom-color: v.$green;
+    outline: none !important;
+  }
+}
+
+.titleEditButton,
+.titleDoneButton,
+.titleCloseButton {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  opacity: 0.6;
+}
+
+.titleEditButton:hover {
+  background: v.$green-pale;
+  color: v.$green;
+}
+
+.titleDoneButton:hover {
+  background: v.$green-pale;
+  opacity: 1;
+}
+
+.titleCloseButton:hover {
+  background: v.$red-background;
+  color: v.$red;
+  opacity: 1;
 }
 
 .detailSubtitle {
@@ -39,7 +99,7 @@
 }
 
 .wordListCard {
-  background: #fff;
+  background: v.$surface;
   border: 1px solid v.$line;
   border-radius: v.$radius;
   overflow: hidden;
@@ -56,9 +116,9 @@
 .wordListHead {
   min-height: 45px;
   padding: 0 20px;
-  background: #f8faf8;
+  background: v.$surface-muted;
   border-bottom: 1px solid v.$line-soft;
-  color: #829087;
+  color: v.$ink-muted;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -82,7 +142,7 @@
 }
 
 .wordBack {
-  color: #5d6e62;
+  color: v.$ink-secondary;
   overflow-wrap: anywhere;
 }
 
@@ -92,10 +152,10 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid #e1e8e1;
+  border: 1px solid v.$line;
   border-radius: 999px;
   padding: 4px 8px;
-  color: #77847a;
+  color: v.$ink-muted;
   font-size: 10px;
   white-space: nowrap;
 }
@@ -103,50 +163,51 @@
 .levelPill i {
   height: 6px;
   width: 6px;
-  background: #a6b0a7;
+  background: v.$level-dot-muted;
   border-radius: 50%;
 }
 
 .level1 {
-  color: #9e5836;
-  border-color: #edddd1;
-  background: #fff9f5;
+  color: v.$red;
+  border-color: rgba(v.$red, 0.25);
+  background: rgba(v.$red, 0.1);
 }
 
 .level1 i {
-  background: #cb8155;
+  background: rgba(v.$red, 0.5);
 }
 
 .level2 {
-  color: #8b702c;
-  border-color: #eee6c9;
-  background: #fffdf4;
+  color: v.$orange;
+  border-color: rgba(v.$orange, 0.25);
+  background: rgba(v.$orange, 0.1);
 }
 
 .level2 i {
-  background: #d2af4c;
+  background: rgba(v.$orange, 0.5);
 }
 
 .level3 {
-  color: #357544;
-  border-color: #d9ebdc;
-  background: #f5fbf5;
+  color: v.$green;
+  border-color: rgba(v.$green, 0.25);
+  background: rgba(v.$green, 0.1);
+  background: v.$surface-soft;
 }
 
 .level3 i {
-  background: #49a45f;
+  background: rgba(v.$green, 0.5);
 }
 
 .wordDate {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #77847a;
+  color: v.$ink-muted;
   font-size: 10px;
 }
 
 .wordDate svg {
-  color: #91a096;
+  color: rgba(v.$ink-muted, 0.8);
 }
 
 .wordActions {
@@ -159,46 +220,17 @@
 
 .wordEdit,
 .wordDelete {
-  color: #87938a;
+  color: v.$ink-muted;
 }
 
 .wordEdit:hover {
-  background: #edf5ee;
+  background: v.$green-pale;
   color: v.$green;
 }
 
 .wordDelete:hover {
-  background: #fff0ed;
-  color: #b24c36;
-}
-
-.emptyWords {
-  padding: 48px 20px 51px;
-  text-align: center;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-}
-
-.emptyWords h3 {
-  margin: 14px 0 2px;
-  font-size: 16px;
-  letter-spacing: -0.025em;
-}
-
-.emptyWords p {
-  margin: 0 0 17px;
-  color: v.$ink-muted;
-  font-size: 12px;
-  max-width: 340px;
-}
-
-.emptyWords p {
-  margin-bottom: 18px;
-}
-
-.emptyWords button {
-  min-height: 42px;
+  background: v.$red-background;
+  color: v.$red;
 }
 
 @include m.tablet {
@@ -223,7 +255,8 @@
     padding: 28px 0 19px;
   }
 
-  .detailHeading h1 {
+  .detailHeading h1,
+  .detailTitleInput {
     font-size: 31px;
   }
 
@@ -251,7 +284,7 @@
   }
 
   .wordRow {
-    background: #fff;
+    background: v.$surface;
     border: 1px solid v.$line !important;
     border-radius: 12px;
     grid-template-columns: minmax(0, 1fr) auto 44px;
@@ -293,12 +326,5 @@
 
   .wordDate {
     display: none !important;
-  }
-
-  .emptyWords {
-    background: #fff;
-    border: 1px dashed #d2dfd3;
-    border-radius: 14px;
-    padding: 37px 16px;
   }
 }

@@ -76,6 +76,10 @@ export function useStudySession() {
     router.push(`/decks/${encodeURIComponent(deck.id)}`);
   }
 
+  function goToLibrary() {
+    router.push('/');
+  }
+
   return {
     deck,
     session,
@@ -84,5 +88,6 @@ export function useStudySession() {
     rateWord,
     repeatStudy,
     goToDeck,
+    goToLibrary,
   };
 }

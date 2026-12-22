@@ -1,0 +1,18 @@
+@use '@/styles/variables' as v;
+
+.instructions {
+  margin: 0;
+  color: v.$ink-secondary;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.appleLink {
+  margin: 12px 0 0;
+  font-size: 13px;
+
+  a {
+    color: v.$green;
+    font-weight: 600;
+  }
+}

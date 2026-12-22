@@ -5,22 +5,61 @@ $surface-muted: #f1f5f2;
 $ink: #17271e;
 $ink-secondary: #526258;
 $ink-muted: #75847a;
+$ink-subtle: #849087;
 $line: #e1e9e2;
 $line-soft: #edf2ed;
 $green: #08783a;
 $green-dark: #06652f;
 $green-bright: #22a653;
+$focus: #398c50;
 $green-pale: #e5f4e9;
-$orange: #c06c28;
+$orange: #d38741;
+$orange-light: #d2af4c;
+$red: #a34031;
+$red-background: #fff4f1;
+$red-border: #b94a3b;
+$purple-light: #e9e9f1;
+$blue-light: #e8eef5;
 
 $radius: 14px;
 $radius-lg: 20px;
 $content: 1120px;
-$font: 'Roboto Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font:
+  'Roboto Flex',
+  -apple-system,
+  BlinkMacSystemFont,
+  'Segoe UI',
+  sans-serif;
 
 $gutter: 30px;
 $gutter-tablet: 23px;
 $gutter-mobile: 17px;
 
+$bottom-nav-height: 64px;
+
 $breakpoint-tablet: 850px;
 $breakpoint-mobile: 600px;
+
+// Form states
+
+// Form backgrounds
+$input-border: #dce5dd;
+$tabs-background: #f5f8f5;
+
+// Focus
+$focus: #398c50;
+$focus-ring: rgba(58, 145, 78, 0.12);
+
+// Tab active state
+$tab-border-active: #e1e9e2;
+
+// Secondary text
+$placeholder: #98a39a;
+$hint: #78867b;
+$divider-label: #89968b;
+
+// Shadows
+$shadow-subtle: rgba(20, 50, 27, 0.04);
+
+$line-dashed: #d2dfd3;
+$level-dot-muted: #a6b0a7;

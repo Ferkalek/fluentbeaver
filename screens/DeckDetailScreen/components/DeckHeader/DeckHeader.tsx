@@ -1,3 +1,5 @@
+import { useState, type KeyboardEvent } from 'react';
+import { BackLink } from '@/shared/components/BackLink/BackLink';
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
 import styles from '../../DeckDetailScreen.module.scss';
@@ -9,6 +11,7 @@ type DeckHeaderProps = {
   onBack: () => void;
   onAddWord: () => void;
   onBeginStudy: () => void;
+  onRename: (name: string) => void;
 };
 
 const DeckHeader = ({
@@ -18,18 +21,105 @@ const DeckHeader = ({
   onBack,
   onAddWord,
   onBeginStudy,
+  onRename,
 }: DeckHeaderProps) => {
+  const [editing, setEditing] = useState(false);
+  const [draftName, setDraftName] = useState(deckName);
+
+  function startEditing() {
+    setDraftName(deckName);
+    setEditing(true);
+  }
+
+  function cancelEditing() {
+    setDraftName(deckName);
+    setEditing(false);
+  }
+
+  function saveName() {
+    const name = draftName.trim();
+    if (!name) return;
+
+    if (name !== deckName) {
+      onRename(name);
+    }
+
+    setDraftName(name);
+    setEditing(false);
+  }
+
+  function handleTitleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      saveName();
+    }
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      cancelEditing();
+    }
+  }
+
   return (
     <>
-      <button type='button' className='back-link' onClick={onBack}>
-        <Icon name='back' size={18} />
-        Усі колоди
-      </button>
+      <BackLink onClick={onBack} />
 
       <div className={styles.detailHeading}>
-        <div>
+        <div className={styles.detailHeadingCopy}>
           <p className='eyebrow section-eyebrow'>КОЛОДА</p>
-          <h1>{deckName}</h1>
+
+          <div className={styles.detailTitleRow}>
+            {editing ? (
+              <>
+                <input
+                  className={styles.detailTitleInput}
+                  value={draftName}
+                  onChange={(event) => setDraftName(event.target.value)}
+                  onKeyDown={handleTitleKeyDown}
+                  onFocus={(event) => event.currentTarget.select()}
+                  autoFocus
+                  aria-label='Назва колоди'
+                  maxLength={70}
+                />
+
+                <button
+                  type='button'
+                  className={`icon-button ${styles.titleDoneButton}`}
+                  aria-label='Зберегти назву'
+                  title='Зберегти'
+                  disabled={!draftName.trim()}
+                  onClick={saveName}
+                >
+                  <Icon name='check' size={18} />
+                </button>
+
+                <button
+                  type='button'
+                  className={`icon-button ${styles.titleCloseButton}`}
+                  aria-label='Скасувати редагування'
+                  title='Скасувати'
+                  onClick={cancelEditing}
+                >
+                  <Icon name='close' size={18} />
+                </button>
+              </>
+            ) : (
+              <>
+                <h1>{deckName}</h1>
+
+                <button
+                  type='button'
+                  className={`icon-button ${styles.titleEditButton}`}
+                  aria-label={`Редагувати назву колоди ${deckName}`}
+                  title='Редагувати назву'
+                  onClick={startEditing}
+                >
+                  <Icon name='pencil' size={17} />
+                </button>
+              </>
+            )}
+          </div>
+
           <p className={styles.detailSubtitle}>{wordCount} слів і фраз у цій колоді</p>
         </div>
 

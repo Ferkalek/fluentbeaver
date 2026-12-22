@@ -39,7 +39,7 @@
   background: v.$green;
   display: grid;
   place-items: center;
-  color: #fff;
+  color: v.$surface;
   font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.08em;
@@ -73,16 +73,16 @@
 .connectionDot {
   width: 7px;
   height: 7px;
-  background: #31a45a;
+  background: v.$green-bright;
   border-radius: 100%;
 }
 
 .isOnline .connectionDot {
-  background: #31a45a;
+  background: v.$green-bright;
 }
 
 .isOffline .connectionDot {
-  background: #d38741;
+  background: v.$orange;
 }
 
 @include m.tablet {
@@ -129,7 +129,7 @@
     height: 8px;
   }
 
-  .installButton {
+  .headerButton {
     min-height: 37px;
     padding: 0 11px;
     font-size: 11px;

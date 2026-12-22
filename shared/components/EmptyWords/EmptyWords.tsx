@@ -1,6 +1,7 @@
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
-import styles from '../../DeckDetailScreen.module.scss';
+
+import styles from './EmptyWords.module.scss';
 
 type EmptyWordsProps = {
   onAddWord: () => void;
