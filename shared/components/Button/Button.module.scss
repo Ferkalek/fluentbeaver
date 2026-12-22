@@ -27,7 +27,7 @@
 
 .primary {
   background: v.$green;
-  color: white;
+  color: v.$surface;
 }
 
 .primary:hover {
@@ -35,7 +35,7 @@
 }
 
 .outline {
-  background: #fff;
+  background: v.$surface;
   color: v.$ink;
   border-color: #dbe5dc;
 }

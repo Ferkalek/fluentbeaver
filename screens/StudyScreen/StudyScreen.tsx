@@ -1,5 +1,6 @@
 'use client';
 
+import { BackLink } from '@/shared/components/BackLink/BackLink';
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
 
@@ -14,42 +15,41 @@ import StudyFinished from './components/StudyFinished/StudyFinished';
 import styles from './StudyScreen.module.scss';
 
 const StudyScreen = () => {
-  const { deck, session, currentWord, ready, rateWord, repeatStudy, goToDeck } = useStudySession();
+  const { deck, session, currentWord, ready, rateWord, repeatStudy, goToDeck, goToLibrary } =
+    useStudySession();
 
   const { revealed, revealAnswer, toggleAnswer, resetCard } = useStudyCard();
 
   if (!ready || !deck || !session) return null;
 
   return (
-    <section className={styles.studyScreen}>
-      <button className='back-link' onClick={goToDeck}>
-        <Icon name='back' size={18} />
-        {deck.name}
-      </button>
+    <>
+      <BackLink onClick={goToLibrary} />
+      <section className={styles.studyScreen}>
+        <StudyProgress current={session.index} total={session.queue.length} />
 
-      <StudyProgress current={session.index} total={session.queue.length} />
+        {currentWord ? (
+          <>
+            <Flashcard word={currentWord} revealed={revealed} onToggle={toggleAnswer} />
 
-      {currentWord ? (
-        <>
-          <Flashcard word={currentWord} revealed={revealed} onToggle={toggleAnswer} />
-
-          {revealed ? (
-            <RatingArea onRate={(level) => rateWord(level, resetCard)} />
-          ) : (
-            <Button variant='primary' className={styles.revealButton} onClick={revealAnswer}>
-              Показати переклад
-              <Icon name='arrow' size={18} />
-            </Button>
-          )}
-        </>
-      ) : (
-        <StudyFinished
-          wordCount={session.queue.length}
-          onBack={goToDeck}
-          onRepeat={() => repeatStudy(resetCard)}
-        />
-      )}
-    </section>
+            {revealed ? (
+              <RatingArea onRate={(level) => rateWord(level, resetCard)} />
+            ) : (
+              <Button variant='primary' className={styles.revealButton} onClick={revealAnswer}>
+                Показати переклад
+                <Icon name='arrow' size={18} />
+              </Button>
+            )}
+          </>
+        ) : (
+          <StudyFinished
+            wordCount={session.queue.length}
+            onBack={goToDeck}
+            onRepeat={() => repeatStudy(resetCard)}
+          />
+        )}
+      </section>
+    </>
   );
 };
 

@@ -12,7 +12,7 @@
   width: 100%;
   max-width: v.$content;
   flex: 1;
-  padding: 0 v.$gutter 30px;
+  padding: 0 v.$gutter calc(30px + v.$bottom-nav-height + env(safe-area-inset-bottom, 0px));
   margin: 0 auto;
 }
 
@@ -54,6 +54,6 @@
 
 @include m.mobile {
   .mainContent {
-    padding: 0 17px 22px;
+    padding: 0 17px calc(22px + v.$bottom-nav-height + env(safe-area-inset-bottom, 0px));
   }
 }

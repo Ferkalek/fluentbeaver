@@ -16,6 +16,7 @@ type DeckLibraryProps = {
   onCreateDeck: () => void;
   onOpenDeck: (deckId: string) => void;
   onRemoveDeck: (deckId: string) => void;
+  onRenameDeck: (deckId: string, name: string) => void;
 };
 
 const DeckLibrary = ({
@@ -26,6 +27,7 @@ const DeckLibrary = ({
   onCreateDeck,
   onOpenDeck,
   onRemoveDeck,
+  onRenameDeck,
 }: DeckLibraryProps) => {
   return (
     <section className={styles.librarySection}>
@@ -68,6 +70,7 @@ const DeckLibrary = ({
               index={index}
               onOpen={onOpenDeck}
               onDelete={onRemoveDeck}
+              onRename={onRenameDeck}
             />
           ))}
         </div>

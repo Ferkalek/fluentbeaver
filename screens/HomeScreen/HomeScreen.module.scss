@@ -17,7 +17,7 @@
 .eyebrowDot {
   height: 7px;
   width: 7px;
-  background: #45ab64;
+  background: v.$green-bright;
   border-radius: 50%;
 }
 
@@ -58,7 +58,7 @@
 
 .artOrbit {
   position: absolute;
-  border: 1px solid #dcebdd;
+  border: 1px solid v.$line;
   border-radius: 50%;
   transform: rotate(-25deg);
 }
@@ -71,7 +71,7 @@
 .orbitTwo {
   width: 280px;
   height: 145px;
-  border-color: #e4eee5;
+  border-color: v.$line-soft;
   transform: rotate(25deg);
 }
 
@@ -79,8 +79,8 @@
   width: 213px;
   height: 154px;
   border-radius: 15px;
-  border: 1px solid #e3ebe3;
-  background: #fff;
+  border: 1px solid v.$line;
+  background: v.$surface;
   position: absolute;
   display: flex;
   flex-direction: column;
@@ -90,7 +90,7 @@
 
 .backCard {
   transform: translate(31px, -17px) rotate(8deg);
-  background: #eff7ef;
+  background: v.$surface-soft;
 }
 
 .frontCard {
@@ -99,7 +99,7 @@
 }
 
 .artCardLabel {
-  color: #78907b;
+  color: v.$ink-muted;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -113,24 +113,24 @@
 
 .artPhonetic {
   font-size: 11px;
-  color: #77857a;
+  color: v.$ink-muted;
   margin-top: 1px;
 }
 
 .artDivider {
-  border-top: 1px solid #d9e8db;
+  border-top: 1px solid v.$line;
   margin: 10px 0;
 }
 
 .artTranslation {
   font-size: 15px;
   font-weight: 550;
-  color: #365b3e;
+  color: v.$green-dark;
 }
 
 .artHint {
   margin-top: auto;
-  color: #7a8a7e;
+  color: v.$ink-muted;
   font-size: 10px;
 }
 
@@ -144,7 +144,7 @@
   right: 9%;
   top: 20%;
   font-size: 22px;
-  color: #4ea569;
+  color: v.$green-bright;
   transform: rotate(15deg);
 }
 
@@ -167,13 +167,13 @@
   place-items: center;
   height: 32px;
   width: 32px;
-  background: #eff4ef;
+  background: v.$surface-muted;
   border-radius: 10px;
-  color: #627567;
+  color: v.$ink-secondary;
 }
 
 .statIconGreen {
-  background: #e8f4e9;
+  background: v.$green-pale;
   color: v.$green;
 }
 
@@ -204,7 +204,7 @@
 }
 
 .statNote svg {
-  color: #729879;
+  color: v.$green-bright;
 }
 
 .librarySection {
@@ -215,7 +215,8 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 19px;
+  margin-bottom: 20px;
+  gap: 20px;
 }
 
 .sectionHeading h2 {
@@ -232,8 +233,8 @@
 .countBadge {
   font-size: 11px;
   font-weight: 600;
-  color: #5e7463;
-  background: #eaf1ea;
+  color: v.$ink-secondary;
+  background: v.$surface-soft;
   padding: 2px 8px;
   border-radius: 999px;
   letter-spacing: 0;
@@ -242,6 +243,9 @@
 .libraryTools {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-grow: 1;
+  min-width: 0;
   gap: 10px;
 }
 
@@ -250,12 +254,20 @@
   align-items: center;
   gap: 8px;
   height: 42px;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: 180px;
   width: 180px;
   padding: 0 12px;
   border: 1px solid v.$line;
-  background: #fff;
+  background: v.$surface;
   border-radius: 999px;
-  color: #7b887e;
+  color: v.$ink-muted;
+  transition: flex-grow 0.24s ease;
+}
+
+.searchBox:focus-within {
+  flex-grow: 1;
 }
 
 .searchBox input {
@@ -269,7 +281,7 @@
 }
 
 .searchBox input::placeholder {
-  color: #87938a;
+  color: v.$ink-muted;
 }
 
 .deckGrid {
@@ -281,7 +293,7 @@
 .deckCard {
   min-width: 0;
   overflow: hidden;
-  background: #fff;
+  background: v.$surface;
   border: 1px solid v.$line;
   border-radius: v.$radius;
   transition:
@@ -290,7 +302,7 @@
 }
 
 .deckCard:hover {
-  border-color: #cbd9ce;
+  border-color: rgba(v.$ink-muted, 0.25);
   transform: translateY(-2px);
 }
 
@@ -303,19 +315,27 @@
   display: block;
   text-align: left;
   cursor: pointer;
-  background: #e8f2e7;
+  background: v.$green-pale;
 }
 
 .cover1 {
-  background: #e6eeea;
+  background: rgba(v.$green, 0.1);
 }
 
 .cover2 {
-  background: #f1eee5;
+  background: rgba(v.$ink-muted, 0.1);
 }
 
 .cover3 {
-  background: #e9e9f1;
+  background: v.$purple-light;
+}
+
+.cover4 {
+  background: v.$blue-light;
+}
+
+.cover5 {
+  background: rgba(v.$red, 0.1);
 }
 
 .coverIcon {
@@ -329,19 +349,7 @@
   border-radius: 12px;
   display: grid;
   place-items: center;
-  color: #477550;
-}
-
-.cover1 .coverIcon {
-  color: #526f66;
-}
-
-.cover2 .coverIcon {
-  color: #8c754a;
-}
-
-.cover3 .coverIcon {
-  color: #686a8d;
+  color: v.$green;
 }
 
 .coverDecoration {
@@ -355,20 +363,6 @@
   color: rgba(44, 100, 55, 0.14);
 }
 
-.cover1 .coverDecoration {
-  color: rgba(57, 105, 82, 0.15);
-}
-
-.cover2 .coverDecoration {
-  color: rgba(141, 112, 61, 0.15);
-}
-
-.cover3 .coverDecoration {
-  color: rgba(81, 85, 138, 0.14);
-  font-size: 65px;
-  bottom: 2px;
-}
-
 .coverOpen {
   position: absolute;
   right: 13px;
@@ -379,7 +373,7 @@
   display: grid;
   place-items: center;
   background: rgba(255, 255, 255, 0.6);
-  color: #58725d;
+  color: v.$ink-secondary;
   opacity: 0;
   transition: opacity 0.15s;
 }
@@ -400,6 +394,7 @@
 }
 
 .deckTitle {
+  flex: 1;
   padding: 0;
   border: 0;
   background: transparent;
@@ -418,22 +413,69 @@
   color: v.$green;
 }
 
-.deleteButton {
+.deckTitleInput {
+  flex: 1;
+  min-width: 0;
+  height: 25px;
+  padding: 0 0 3px;
+  border: 0;
+  border-bottom: 1px solid v.$line;
+  border-radius: 0;
+  background: transparent;
+  color: v.$ink;
+  font-size: 14px;
+  font-weight: 630;
+  letter-spacing: -0.02em;
+  transition: border-color 0.15s;
+
+  &:focus {
+    border-bottom-color: v.$green;
+    outline: none !important;
+  }
+}
+
+.deckCardActions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+.editButton,
+.deleteButton,
+.doneButton,
+.closeButton {
   width: 31px;
   height: 31px;
   opacity: 0.6;
 }
 
+.editButton:hover {
+  background: v.$green-pale;
+  color: v.$green;
+}
+
 .deleteButton:hover {
-  background: #fff0ed;
-  color: #b24c36;
+  background: v.$red-background;
+  color: v.$red;
+}
+
+.doneButton:hover {
+  background: v.$green-pale;
+  opacity: 1;
+}
+
+.closeButton:hover {
+  background: v.$red-background;
+  color: v.$red;
+  opacity: 1;
 }
 
 .deckMeta {
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #758279;
+  color: v.$ink-muted;
   font-size: 10px;
   margin-top: 6px;
 }
@@ -446,20 +488,20 @@
 
 .metaDivider {
   height: 12px;
-  border-left: 1px solid #dfe7df;
+  border-left: 1px solid v.$line;
 }
 
 .progressLine {
   height: 4px;
   border-radius: 99px;
-  background: #edf2ed;
+  background: v.$line-soft;
   margin-top: 16px;
   overflow: hidden;
 }
 
 .progressLine > span {
   height: 100%;
-  background: #48a764;
+  background: v.$green-bright;
   border-radius: 99px;
   display: block;
 }
@@ -467,20 +509,20 @@
 .progressCaption {
   display: flex;
   justify-content: space-between;
-  color: #869188;
+  color: v.$ink-muted;
   font-size: 9px;
   margin-top: 5px;
 }
 
 .progressCaption span:last-child {
-  color: #527d5c;
+  color: v.$green-dark;
   font-weight: 600;
 }
 
 .emptyLibrary {
   min-height: 275px;
   background: rgba(255, 255, 255, 0.56);
-  border: 1px dashed #d2dfd3;
+  border: 1px dashed v.$line-dashed;
   border-radius: v.$radius-lg;
   display: flex;
   align-items: center;
@@ -641,6 +683,8 @@
   }
 
   .searchBox {
+    position: relative;
+    flex-basis: 37px;
     width: 37px;
     height: 39px;
     padding: 0;
@@ -650,22 +694,31 @@
   }
 
   .searchBox input {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
   }
 
   .searchBox:focus-within {
-    position: absolute;
-    left: 17px;
-    right: 125px;
-    width: auto;
-    z-index: 2;
-    background: white;
-    border-color: #dbe5dc;
+    flex-grow: 1;
+    justify-content: flex-start;
+    background: v.$surface;
+    border-color: v.$line;
     padding: 0 10px;
   }
 
   .searchBox:focus-within input {
-    display: block;
+    position: static;
+    width: 100%;
+    height: auto;
+    opacity: 1;
+    overflow: visible;
+    pointer-events: auto;
   }
 
   .deckGrid {
@@ -715,11 +768,15 @@
     min-width: 0;
   }
 
-  .deckTitle {
+  .deckTitle,
+  .deckTitleInput {
     font-size: 13px;
   }
 
-  .deleteButton {
+  .editButton,
+  .deleteButton,
+  .doneButton,
+  .closeButton {
     opacity: 1;
   }
 

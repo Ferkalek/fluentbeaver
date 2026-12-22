@@ -1,3 +1,4 @@
+import { useState, type KeyboardEvent } from 'react';
 import { Deck } from '@/lib/types';
 import { isLearned } from '@/lib/study';
 
@@ -10,23 +11,67 @@ type DeckCardProps = {
   index: number;
   onOpen: (deckId: string) => void;
   onDelete: (deckId: string) => void;
+  onRename: (deckId: string, name: string) => void;
 };
 
-const DeckCard = ({ deck, index, onOpen, onDelete }: DeckCardProps) => {
+const coverVariants = [
+  '',
+  styles.cover1,
+  styles.cover2,
+  styles.cover3,
+  styles.cover4,
+  styles.cover5,
+];
+
+const decorations = ['Aa', '語', '01', '✳', 'Ω', '∞', '∑', 'λ', 'π'];
+
+const DeckCard = ({ deck, index, onOpen, onDelete, onRename }: DeckCardProps) => {
+  const [editing, setEditing] = useState(false);
+  const [draftTitle, setDraftTitle] = useState(deck.name);
+
+  const wordCount = deck.words.length;
   const known = deck.words.filter((word) => isLearned(word.level)).length;
+  const progress = wordCount ? Math.round((known / wordCount) * 100) : 0;
 
-  const progress = deck.words.length ? Math.round((known / deck.words.length) * 100) : 0;
+  const coverClass = [styles.deckCover, coverVariants[index % coverVariants.length]]
+    .filter(Boolean)
+    .join(' ');
 
-  const coverClasses = [
-    styles.deckCover,
-    `${styles.deckCover} ${styles.cover1}`,
-    `${styles.deckCover} ${styles.cover2}`,
-    `${styles.deckCover} ${styles.cover3}`,
-  ];
+  const decoration = decorations[index % decorations.length];
 
-  const coverClass = coverClasses[index % 4];
+  function startEditing() {
+    setDraftTitle(deck.name);
+    setEditing(true);
+  }
 
-  const decorations = ['Aa', '語', '01', '✳'];
+  function cancelEditing() {
+    setDraftTitle(deck.name);
+    setEditing(false);
+  }
+
+  function saveTitle() {
+    const name = draftTitle.trim();
+    if (!name) return;
+
+    if (name !== deck.name) {
+      onRename(deck.id, name);
+    }
+
+    setDraftTitle(name);
+    setEditing(false);
+  }
+
+  function handleTitleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      saveTitle();
+    }
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      cancelEditing();
+    }
+  }
 
   return (
     <article className={styles.deckCard}>
@@ -43,29 +88,82 @@ const DeckCard = ({ deck, index, onOpen, onDelete }: DeckCardProps) => {
           <Icon name='arrow' size={17} />
         </span>
 
-        <span className={styles.coverDecoration}>{decorations[index % 4]}</span>
+        <span className={styles.coverDecoration}>{decoration}</span>
       </button>
 
       <div className={styles.deckCardBody}>
         <div className={styles.deckCardTop}>
-          <button className={styles.deckTitle} onClick={() => onOpen(deck.id)}>
-            {deck.name}
-          </button>
+          {editing ? (
+            <input
+              className={styles.deckTitleInput}
+              value={draftTitle}
+              onChange={(event) => setDraftTitle(event.target.value)}
+              onKeyDown={handleTitleKeyDown}
+              onFocus={(event) => event.currentTarget.select()}
+              autoFocus
+              aria-label='Назва колоди'
+              maxLength={70}
+            />
+          ) : (
+            <button className={styles.deckTitle} onClick={() => onOpen(deck.id)}>
+              {deck.name}
+            </button>
+          )}
 
-          <button
-            className={`icon-button ${styles.deleteButton}`}
-            aria-label={`Видалити колоду ${deck.name}`}
-            title='Видалити колоду'
-            onClick={() => onDelete(deck.id)}
-          >
-            <Icon name='trash' size={17} />
-          </button>
+          <div className={styles.deckCardActions}>
+            {editing ? (
+              <>
+                <button
+                  type='button'
+                  className={`icon-button ${styles.doneButton}`}
+                  aria-label='Зберегти назву'
+                  title='Зберегти'
+                  disabled={!draftTitle.trim()}
+                  onClick={saveTitle}
+                >
+                  <Icon name='check' size={17} />
+                </button>
+
+                <button
+                  type='button'
+                  className={`icon-button ${styles.closeButton}`}
+                  aria-label='Скасувати редагування'
+                  title='Скасувати'
+                  onClick={cancelEditing}
+                >
+                  <Icon name='close' size={17} />
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type='button'
+                  className={`icon-button ${styles.editButton}`}
+                  aria-label={`Редагувати назву колоди ${deck.name}`}
+                  title='Редагувати назву'
+                  onClick={startEditing}
+                >
+                  <Icon name='pencil' size={16} />
+                </button>
+
+                <button
+                  type='button'
+                  className={`icon-button ${styles.deleteButton}`}
+                  aria-label={`Видалити колоду ${deck.name}`}
+                  title='Видалити колоду'
+                  onClick={() => onDelete(deck.id)}
+                >
+                  <Icon name='trash' size={17} />
+                </button>
+              </>
+            )}
+          </div>
         </div>
 
         <div className={styles.deckMeta}>
           <span>
             <Icon name='cards' size={15} />
-            {deck.words.length} {deck.words.length === 1 ? 'слово' : 'слів'}
+            {wordCount} {wordCount === 1 ? 'слово' : 'слів'}
           </span>
 
           <span className={styles.metaDivider} />

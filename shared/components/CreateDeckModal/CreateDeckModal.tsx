@@ -1,83 +1,203 @@
-import type { FormEvent } from 'react';
+'use client';
+
+import { useEffect, useId, useState, type FormEvent } from 'react';
+import { useRouter } from 'next/navigation';
+import { useApp } from '@/shared/components/AppShell/AppProvider';
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { Modal } from '@/shared/components/Modal/Modal';
-import type { Word } from '@/lib/types';
+import { newId } from '@/lib/ids';
+import type { Deck } from '@/lib/types';
 import { FormLabel } from '../form/FormLabel/FormLabel';
 import { FormInput } from '../form/FormInput/FormInput';
+import { FormSelect } from '../form/FormSelect/FormSelect';
 import { FormTextarea } from '../form/FormTextarea/FormTextarea';
 import { FormError } from '../form/FormError/FormError';
 import { FormTabs } from '../form/FormTabs/FormTabs';
 import { FormHint } from '../form/FormHint/FormHint';
 import { FormDivider } from '../form/FormDivider/FormDivider';
 import { FormActions } from '../form/FormActions/FormActions';
+import { useDeckImport } from './useDeckImport';
 import styles from './CreateDeckModal.module.scss';
 
-type CreateDeckModalProps = {
-  titleId: string;
-  deckNameId: string;
-  sheetUrlId: string;
-  vocabularyTextId: string;
-  vocabularyHelpId: string;
-  deckName: string;
-  sheetUrl: string;
-  importMethod: 'google' | 'text';
-  vocabularyText: string;
-  textImportError: string;
-  importError: string;
-  loadingImport: boolean;
-  previewWords: Word[];
-  onDeckNameChange: (value: string) => void;
-  onSheetUrlChange: (value: string) => void;
-  onSelectImportMethod: (method: 'google' | 'text') => void;
-  onVocabularyTextChange: (value: string) => void;
-  onImportSheet: () => void;
-  onImportTextList: () => void;
-  onCreateDeck: (event: FormEvent<HTMLFormElement>) => void;
-  onClose: () => void;
-};
+type DestinationMode = 'existing' | 'new';
 
-export function CreateDeckModal({
-  titleId,
-  deckNameId,
-  sheetUrlId,
-  vocabularyTextId,
-  vocabularyHelpId,
-  deckName,
-  sheetUrl,
-  importMethod,
-  vocabularyText,
-  textImportError,
-  importError,
-  loadingImport,
-  previewWords,
-  onDeckNameChange,
-  onSheetUrlChange,
-  onSelectImportMethod,
-  onVocabularyTextChange,
-  onImportSheet,
-  onImportTextList,
-  onCreateDeck,
-  onClose,
-}: CreateDeckModalProps) {
+export function CreateDeckModal() {
+  const router = useRouter();
+  const { decks, setDecks, createDeckTargetId, createDeckMode, closeCreateDeck } = useApp();
+
+  const titleId = useId();
+  const deckSelectId = useId();
+  const deckNameId = useId();
+  const sheetUrlId = useId();
+  const vocabularyTextId = useId();
+  const vocabularyHelpId = useId();
+
+  const {
+    sheetUrl,
+    importMethod,
+    vocabularyText,
+    textImportError,
+    previewWords,
+    importError,
+    loadingImport,
+    changeSheetUrl,
+    selectImportMethod,
+    changeVocabularyText,
+    importSheet,
+    importTextList,
+    clearImportError,
+    requireTextPreview,
+  } = useDeckImport();
+
+  const hasDecks = decks.length > 0;
+  const [mode, setMode] = useState<DestinationMode>(() =>
+    !hasDecks || createDeckMode === 'new' ? 'new' : 'existing',
+  );
+  const [selectedDeckId, setSelectedDeckId] = useState(
+    () => decks.find((deck) => deck.id === createDeckTargetId)?.id ?? decks[0]?.id ?? '',
+  );
+  const [deckName, setDeckName] = useState('');
+
+  const selectedDeck = decks.find((deck) => deck.id === selectedDeckId) ?? decks[0] ?? null;
+  const effectiveMode: DestinationMode = hasDecks ? mode : 'new';
+  const addingToExisting = effectiveMode === 'existing';
+  const canReturnToSelect = hasDecks && createDeckMode !== 'new';
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeCreateDeck();
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [closeCreateDeck]);
+
+  function handleClose() {
+    clearImportError();
+    closeCreateDeck();
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (addingToExisting) {
+      if (!selectedDeck || !previewWords.length) return;
+
+      setDecks((current) =>
+        current.map((deck) =>
+          deck.id === selectedDeck.id
+            ? { ...deck, words: [...deck.words, ...previewWords] }
+            : deck,
+        ),
+      );
+
+      closeCreateDeck();
+      router.push(`/decks/${encodeURIComponent(selectedDeck.id)}`);
+      return;
+    }
+
+    const name = deckName.trim();
+    if (!name) return;
+
+    if (importMethod === 'text' && vocabularyText.trim() && !previewWords.length) {
+      requireTextPreview();
+      return;
+    }
+
+    const deck: Deck = {
+      id: newId(),
+      name,
+      createdAt: new Date().toISOString(),
+      words: previewWords,
+      source: importMethod === 'google' && previewWords.length ? sheetUrl.trim() : undefined,
+    };
+
+    setDecks((current) => [deck, ...current]);
+    closeCreateDeck();
+    router.push(`/decks/${encodeURIComponent(deck.id)}`);
+  }
+
+  const canSubmit = addingToExisting
+    ? Boolean(selectedDeck) && previewWords.length > 0
+    : Boolean(deckName.trim());
+
   return (
-    <Modal titleId={titleId} eyebrow='НОВИЙ РОЗДІЛ' title='Створити колоду' onClose={onClose}>
-      <form onSubmit={onCreateDeck}>
-        <FormLabel htmlFor={deckNameId}>Назва колоди</FormLabel>
-        <FormInput
-          id={deckNameId}
-          autoFocus
-          placeholder='Наприклад, English for travel'
-          value={deckName}
-          onChange={(event) => onDeckNameChange(event.target.value)}
-          required
-          maxLength={70}
-        />
-        <FormDivider text='ДОДАТИ СЛОВА' />
+    <Modal
+      titleId={titleId}
+      eyebrow={addingToExisting ? 'ДОДАТИ СЛОВА' : 'НОВИЙ РОЗДІЛ'}
+      title={addingToExisting ? 'Додати слова' : 'Створити колоду'}
+      onClose={handleClose}
+    >
+      <form onSubmit={handleSubmit}>
+        {addingToExisting ? (
+          <>
+            <FormLabel htmlFor={deckSelectId}>Куди додати слова?</FormLabel>
+            <div className={styles.destinationRow}>
+              <div className={styles.destinationField}>
+                <FormSelect
+                  id={deckSelectId}
+                  value={selectedDeck?.id ?? ''}
+                  onChange={(event) => setSelectedDeckId(event.target.value)}
+                  autoFocus
+                >
+                  {decks.map((deck) => (
+                    <option key={deck.id} value={deck.id}>
+                      {deck.name}
+                    </option>
+                  ))}
+                </FormSelect>
+              </div>
+              <Button
+                type='button'
+                variant='outline'
+                className={styles.modeButton}
+                onClick={() => setMode('new')}
+              >
+                <Icon name='plus' size={17} />
+                Нова
+              </Button>
+            </div>
+          </>
+        ) : (
+          <>
+            <FormLabel htmlFor={deckNameId}>
+              {hasDecks ? 'Нова колода' : 'Назва колоди'}
+            </FormLabel>
+            <div className={styles.destinationRow}>
+              <div className={styles.destinationField}>
+                <FormInput
+                  id={deckNameId}
+                  autoFocus
+                  placeholder={hasDecks ? 'Назва колоди' : 'Введіть назву колоди'}
+                  value={deckName}
+                  onChange={(event) => setDeckName(event.target.value)}
+                  aria-invalid={!deckName.trim() && Boolean(deckName)}
+                  required
+                  maxLength={70}
+                />
+              </div>
+              {canReturnToSelect && (
+                <Button
+                  type='button'
+                  variant='outline'
+                  className={styles.modeButton}
+                  onClick={() => setMode('existing')}
+                >
+                  <Icon name='back' size={17} />
+                  Назад
+                </Button>
+              )}
+            </div>
+          </>
+        )}
+
+        <FormDivider text='НОВІ СЛОВА' />
         <FormTabs
           ariaLabel='Спосіб додавання слів'
           value={importMethod}
-          onChange={onSelectImportMethod}
+          onChange={selectImportMethod}
           tabs={[
             { value: 'google', label: 'Google Таблиця', icon: 'upload' },
             { value: 'text', label: 'Вставити текст', icon: 'text' },
@@ -94,13 +214,13 @@ export function CreateDeckModal({
                 type='url'
                 placeholder='https://docs.google.com/spreadsheets/d/…'
                 value={sheetUrl}
-                onChange={(event) => onSheetUrlChange(event.target.value)}
+                onChange={(event) => changeSheetUrl(event.target.value)}
               />
               <Button
                 type='button'
                 variant='soft'
                 className={styles.importButton}
-                onClick={onImportSheet}
+                onClick={importSheet}
                 disabled={loadingImport || !sheetUrl.trim()}
               >
                 <Icon name='upload' size={17} />
@@ -124,7 +244,7 @@ export function CreateDeckModal({
                 'to figure out — з’ясувати\nserendipity: щаслива випадковість\nkeep going; продовжувати'
               }
               value={vocabularyText}
-              onChange={(event) => onVocabularyTextChange(event.target.value)}
+              onChange={(event) => changeVocabularyText(event.target.value)}
               aria-describedby={vocabularyHelpId}
             />
             <FormHint id={vocabularyHelpId}>
@@ -135,7 +255,7 @@ export function CreateDeckModal({
               <Button
                 type='button'
                 variant='soft'
-                onClick={onImportTextList}
+                onClick={importTextList}
                 disabled={!vocabularyText.trim()}
               >
                 <Icon name='check' size={16} />
@@ -168,15 +288,17 @@ export function CreateDeckModal({
           </div>
         )}
         <FormActions>
-          <Button type='button' variant='outline' onClick={onClose}>
+          <Button type='button' variant='outline' onClick={handleClose}>
             Скасувати
           </Button>
-          <Button type='submit' variant='primary' disabled={!deckName.trim()}>
-            Створити колоду
-            <Icon name='arrow' size={17} />
+          <Button type='submit' variant='primary' disabled={!canSubmit}>
+            {addingToExisting ? 'Додати слова' : 'Створити колоду'}
+            <Icon name={addingToExisting ? 'plus' : 'arrow'} size={17} />
           </Button>
         </FormActions>
       </form>
     </Modal>
   );
 }
+
+export default CreateDeckModal;

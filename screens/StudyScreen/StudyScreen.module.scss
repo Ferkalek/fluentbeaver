@@ -16,7 +16,7 @@
   grid-template-columns: 1fr auto;
   gap: 8px;
   margin: 34px 0 22px;
-  color: #75847a;
+  color: v.$ink-muted;
   font-size: 9px;
   font-weight: 650;
   letter-spacing: 0.1em;
@@ -24,13 +24,13 @@
 
 .studyProgress > span:nth-child(2) {
   font-size: 10px;
-  color: #627166;
+  color: v.$ink-secondary;
   letter-spacing: 0;
 }
 
 .studyProgress > span:nth-child(2) i {
   font-style: normal;
-  color: #a6b0a7;
+  color: v.$level-dot-muted;
   margin: 0 4px;
 }
 
@@ -38,23 +38,23 @@
   grid-column: 1 / 3;
   height: 3px;
   border-radius: 99px;
-  background: #e6ece6;
+  background: v.$line-soft;
   overflow: hidden;
 }
 
 .studyProgressTrack span {
   height: 100%;
   display: block;
-  background: #49a464;
+  background: v.$green-bright;
   border-radius: 99px;
   transition: width 0.2s;
 }
 
 .flashcard {
   min-height: 330px;
-  border: 1px solid #dfe9e0;
+  border: 1px solid v.$line;
   border-radius: 18px;
-  background: #fff;
+  background: v.$surface;
   padding: 30px;
   display: flex;
   align-items: center;
@@ -72,7 +72,7 @@
 }
 
 .flashcard.isRevealed {
-  background: #f2f8f2;
+  background: v.$surface-soft;
   border-color: #c9dfcc;
 }
 
@@ -130,7 +130,7 @@
 
 .ratingArea > p {
   font-size: 12px;
-  color: #637368;
+  color: v.$ink-secondary;
   margin: 0 0 11px;
 }
 
@@ -144,7 +144,7 @@
   height: 63px;
   border: 1px solid v.$line;
   border-radius: 12px;
-  background: #fff;
+  background: v.$surface;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -163,7 +163,7 @@
 
 .ratingButton small {
   font-size: 9px;
-  color: #849087;
+  color: v.$ink-subtle;
 }
 
 .ratingAgain:hover {
@@ -195,8 +195,8 @@
   border-radius: 20px;
   display: grid;
   place-items: center;
-  background: #e8f5e9;
-  color: #3b9453;
+  background: v.$green-pale;
+  color: v.$green-bright;
   margin-bottom: 23px;
 }
 

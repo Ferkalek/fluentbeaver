@@ -39,6 +39,14 @@ export function useDeckDetail() {
     );
   }
 
+  function renameDeck(name: string) {
+    if (!deck) return;
+
+    setDecks((current) =>
+      current.map((item) => (item.id === deck.id ? { ...item, name } : item)),
+    );
+  }
+
   function goBack() {
     router.push('/');
   }
@@ -49,5 +57,6 @@ export function useDeckDetail() {
     goBack,
     beginStudySession,
     removeWord,
+    renameDeck,
   };
 }
