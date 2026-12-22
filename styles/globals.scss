@@ -29,6 +29,9 @@
 html {
   min-height: 100%;
   background: var(--canvas);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -78,8 +81,8 @@ button:disabled {
 }
 
 .icon-button {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 50%;
   background: transparent;
@@ -90,9 +93,11 @@ button:disabled {
   flex: none;
 }
 
-.icon-button:hover {
-  background: v.$surface-soft;
-  color: v.$green;
+@media (hover: hover) and (pointer: fine) {
+  .icon-button:hover {
+    background: v.$surface-soft;
+    color: v.$green;
+  }
 }
 
 .empty-mark {
@@ -124,9 +129,44 @@ select {
   color: v.$ink;
   opacity: 1;
   -webkit-text-fill-color: v.$ink;
+  -webkit-tap-highlight-color: transparent;
 }
 
-select:focus {
+select:focus,
+select:focus-visible,
+select:active {
+  background-color: v.$surface;
   outline: none;
   box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px;
+  max-width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }

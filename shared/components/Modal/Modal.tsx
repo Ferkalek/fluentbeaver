@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react';
+'use client';
+
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Icon } from '@/shared/components/Icon/Icon';
 import styles from './Modal.module.scss';
 
@@ -11,8 +13,33 @@ type ModalProps = {
 };
 
 export function Modal({ titleId, eyebrow, title, onClose, children }: ModalProps) {
+  const backdropRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const visualViewport = window.visualViewport;
+    const backdrop = backdropRef.current;
+    if (!visualViewport || !backdrop) return;
+
+    const updateViewport = () => {
+      backdrop.style.setProperty('--modal-viewport-height', `${visualViewport.height}px`);
+      backdrop.style.setProperty('--modal-viewport-width', `${visualViewport.width}px`);
+      backdrop.style.setProperty('--modal-viewport-top', `${visualViewport.offsetTop}px`);
+      backdrop.style.setProperty('--modal-viewport-left', `${visualViewport.offsetLeft}px`);
+    };
+
+    updateViewport();
+    visualViewport.addEventListener('resize', updateViewport);
+    visualViewport.addEventListener('scroll', updateViewport);
+
+    return () => {
+      visualViewport.removeEventListener('resize', updateViewport);
+      visualViewport.removeEventListener('scroll', updateViewport);
+    };
+  }, []);
+
   return (
     <div
+      ref={backdropRef}
       className={styles.modalBackdrop}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();

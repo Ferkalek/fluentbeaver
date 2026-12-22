@@ -5,6 +5,7 @@ import { getInstallPlatform, type InstallPlatform } from '@/lib/install';
 import { Button } from '@/shared/components/Button/Button';
 import { Modal } from '@/shared/components/Modal/Modal';
 import { FormActions } from '@/shared/components/form/FormActions/FormActions';
+import { FormBody } from '@/shared/components/form/FormBody/FormBody';
 import styles from './InstallInstructionsModal.module.scss';
 
 type InstallInstructionsModalProps = {
@@ -43,14 +44,16 @@ export function InstallInstructionsModal({ onClose }: InstallInstructionsModalPr
 
   return (
     <Modal titleId={titleId} eyebrow='ВСТАНОВЛЕННЯ' title='Встановити застосунок' onClose={onClose}>
-      <p className={styles.instructions}>{INSTRUCTIONS[platform]}</p>
-      {platform === 'iphone' && (
-        <p className={styles.appleLink}>
-          <a href={APPLE_INSTRUCTIONS_URL} target='_blank' rel='noreferrer'>
-            Інструкції Apple
-          </a>
-        </p>
-      )}
+      <FormBody>
+        <p className={styles.instructions}>{INSTRUCTIONS[platform]}</p>
+        {platform === 'iphone' && (
+          <p className={styles.appleLink}>
+            <a href={APPLE_INSTRUCTIONS_URL} target='_blank' rel='noreferrer'>
+              Інструкції Apple
+            </a>
+          </p>
+        )}
+      </FormBody>
       <FormActions>
         <Button type='button' variant='primary' onClick={onClose}>
           Зрозуміло
