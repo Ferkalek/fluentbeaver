@@ -8,8 +8,9 @@ export function PageLoading() {
 
   return (
     <div className={styles.pageLoading} role='status' aria-live='polite' aria-label={t('app.loading')}>
-      <span className={styles.mark} aria-hidden='true'>
-        B
+      <span className={styles.loader} aria-hidden='true'>
+        <span className={styles.ring} />
+        <span className={styles.mark}>B</span>
       </span>
     </div>
   );
