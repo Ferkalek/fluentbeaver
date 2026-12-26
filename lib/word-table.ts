@@ -25,6 +25,27 @@ export function getWordStatus(word: Pick<Word, 'level' | 'lastSeen'>): WordStatu
   return word.lastSeen ? 'seen' : 'new';
 }
 
+export function applyWordStatus(word: Word, status: WordStatus, now: number): Word {
+  if (getWordStatus(word) === status) return word;
+
+  if (status === 'new') return { ...word, level: null, lastSeen: null };
+
+  const lastSeen = new Date(now).toISOString();
+  if (status === 'seen') return { ...word, level: null, lastSeen };
+  if (status === 'again') return { ...word, level: 1, lastSeen };
+  if (status === 'inProgress') return { ...word, level: 2, lastSeen };
+  return { ...word, level: 3, lastSeen };
+}
+
+export function setWordStatus(
+  words: Word[],
+  wordId: string,
+  status: WordStatus,
+  now: number,
+): Word[] {
+  return words.map((word) => (word.id === wordId ? applyWordStatus(word, status, now) : word));
+}
+
 export function parseWordSortColumn(value: unknown): WordSortColumn | null {
   if (value === 'word' || value === 'translation' || value === 'status') return value;
   return null;

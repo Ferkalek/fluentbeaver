@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   Button as AriaButton,
   Cell,
@@ -8,6 +8,10 @@ import {
   ColumnResizer,
   DropIndicator,
   Input,
+  Menu,
+  MenuItem,
+  MenuTrigger,
+  Popover,
   ResizableTableContainer,
   Row,
   SearchField,
@@ -28,10 +32,12 @@ import {
   parseWordSortColumn,
   reorderWordIds,
   sortWords,
+  type WordStatus,
 } from '@/lib/word-table';
 import EmptyWords from '@/shared/components/EmptyWords/EmptyWords';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { PronunciationButton } from '@/shared/components/PronunciationButton/PronunciationButton';
+import { useOutsideClickDismiss } from '@/shared/hooks/useOutsideClickDismiss';
 import { useI18n } from '@/shared/i18n';
 import styles from './WordTable.module.scss';
 
@@ -44,6 +50,7 @@ export type WordTableProps = {
   draggable?: boolean;
   onReorder?: (orderedWordIds: string[]) => void;
   onEdit?: (word: Word) => void;
+  onStatusChange?: (word: Word, status: WordStatus) => void;
   onDelete?: (word: Word) => void;
   onToggleHidden?: (word: Word) => void;
   onAddWord?: () => void;
@@ -62,6 +69,81 @@ function statusClass(word: Word) {
   return word.lastSeen ? styles.levelSeen : styles.levelNew;
 }
 
+const wordStatuses: WordStatus[] = ['new', 'seen', 'again', 'inProgress', 'learned'];
+
+function statusDotClass(status: WordStatus) {
+  if (status === 'seen') return styles.statusDotSeen;
+  if (status === 'again') return styles.statusDotAgain;
+  if (status === 'inProgress') return styles.statusDotInProgress;
+  if (status === 'learned') return styles.statusDotLearned;
+  return styles.statusDotNew;
+}
+
+type WordStatusMenuProps = {
+  word: Word;
+  onChange: (word: Word, status: WordStatus) => void;
+};
+
+function WordStatusMenu({ word, onChange }: WordStatusMenuProps) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const status = getWordStatus(word);
+
+  useOutsideClickDismiss(open, () => setOpen(false), triggerRef, popoverRef);
+
+  return (
+    <MenuTrigger isOpen={open} onOpenChange={setOpen}>
+      <AriaButton
+        ref={triggerRef}
+        className={`${styles.levelPill} ${statusClass(word)} ${styles.levelPillButton}`}
+        aria-label={t('word.statusAria', { word: word.front })}
+      >
+        <i />
+        {t(statusLabelKey[status])}
+        <Icon name='chevronDown' size={11} />
+      </AriaButton>
+
+      <Popover
+        ref={popoverRef}
+        placement='bottom start'
+        offset={4}
+        isNonModal
+        className={styles.statusPopover}
+      >
+        <Menu
+          aria-label={t('word.statusAria', { word: word.front })}
+          className={styles.statusMenu}
+          onAction={(key) => {
+            const nextStatus = wordStatuses.find((item) => item === key);
+            if (!nextStatus) return;
+            setOpen(false);
+            onChange(word, nextStatus);
+          }}
+        >
+          {wordStatuses.map((item) => (
+            <MenuItem
+              key={item}
+              id={item}
+              textValue={t(statusLabelKey[item])}
+              className={styles.statusMenuItem}
+            >
+              <span className={`${styles.statusDot} ${statusDotClass(item)}`} aria-hidden='true' />
+              <span className={styles.statusMenuItemLabel}>{t(statusLabelKey[item])}</span>
+              {status === item && (
+                <span className={styles.statusCheck} aria-hidden='true'>
+                  <Icon name='check' size={14} />
+                </span>
+              )}
+            </MenuItem>
+          ))}
+        </Menu>
+      </Popover>
+    </MenuTrigger>
+  );
+}
+
 const WordTable = ({
   words,
   frontLanguage,
@@ -71,6 +153,7 @@ const WordTable = ({
   draggable = false,
   onReorder,
   onEdit,
+  onStatusChange,
   onDelete,
   onToggleHidden,
   onAddWord,
@@ -292,10 +375,14 @@ const WordTable = ({
                   </Cell>
 
                   <Cell>
-                    <span className={`${styles.levelPill} ${statusClass(word)}`}>
-                      <i />
-                      {t(statusLabelKey[status])}
-                    </span>
+                    {onStatusChange ? (
+                      <WordStatusMenu word={word} onChange={onStatusChange} />
+                    ) : (
+                      <span className={`${styles.levelPill} ${statusClass(word)}`}>
+                        <i />
+                        {t(statusLabelKey[status])}
+                      </span>
+                    )}
                   </Cell>
 
                   {hasActions && (

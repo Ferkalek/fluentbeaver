@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+  applyWordStatus,
   filterWords,
   getWordStatus,
   parseWordSortColumn,
   reorderWordIds,
+  setWordStatus,
   sortWords,
 } from '../word-table';
 import type { Word } from '../types';
@@ -26,6 +28,51 @@ describe('getWordStatus', () => {
     expect(getWordStatus(word('a', { level: 1 }))).toBe('again');
     expect(getWordStatus(word('a', { level: 2 }))).toBe('inProgress');
     expect(getWordStatus(word('a', { level: 3 }))).toBe('learned');
+  });
+});
+
+describe('setWordStatus', () => {
+  const now = Date.UTC(2026, 5, 15, 12, 0, 0);
+  const iso = new Date(now).toISOString();
+
+  it('maps every status to the matching level and review date', () => {
+    const source = word('a');
+
+    expect(applyWordStatus(source, 'new', now)).toEqual({ ...source, level: null, lastSeen: null });
+    expect(applyWordStatus(source, 'seen', now)).toEqual({ ...source, level: null, lastSeen: iso });
+    expect(applyWordStatus(source, 'again', now)).toEqual({ ...source, level: 1, lastSeen: iso });
+    expect(applyWordStatus(source, 'inProgress', now)).toEqual({
+      ...source,
+      level: 2,
+      lastSeen: iso,
+    });
+    expect(applyWordStatus(source, 'learned', now)).toEqual({
+      ...source,
+      level: 3,
+      lastSeen: iso,
+    });
+  });
+
+  it('clears progress when changed back to new', () => {
+    const learned = word('a', { level: 3, lastSeen: '2026-01-01T00:00:00.000Z', hidden: true });
+    expect(applyWordStatus(learned, 'new', now)).toEqual({
+      ...learned,
+      level: null,
+      lastSeen: null,
+    });
+  });
+
+  it('keeps the same word when the status is unchanged', () => {
+    const learned = word('a', { level: 3, lastSeen: '2026-01-01T00:00:00.000Z' });
+    expect(applyWordStatus(learned, 'learned', now)).toBe(learned);
+  });
+
+  it('changes only the target word', () => {
+    const words = [word('a'), word('b')];
+    const result = setWordStatus(words, 'b', 'learned', now);
+
+    expect(result[0]).toBe(words[0]);
+    expect(result[1]).toEqual({ ...words[1], level: 3, lastSeen: iso });
   });
 });
 

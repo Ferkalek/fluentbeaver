@@ -7,6 +7,7 @@ import {
   updateDeckLanguages as updateDeckLanguagesInDecks,
 } from '@/lib/decks';
 import { setWordHidden } from '@/lib/study';
+import { setWordStatus, type WordStatus } from '@/lib/word-table';
 import { useLocaleRouter } from '@/shared/navigation';
 
 export function useDeckDetail() {
@@ -52,6 +53,19 @@ export function useDeckDetail() {
     );
   }
 
+  function updateWordStatus(wordId: string, status: WordStatus) {
+    if (!deck) return;
+
+    const now = Date.now();
+    setDecks((current) =>
+      current.map((item) =>
+        item.id === deck.id
+          ? { ...item, words: setWordStatus(item.words, wordId, status, now) }
+          : item,
+      ),
+    );
+  }
+
   function reorderWords(wordIds: string[]) {
     if (!deck) return;
 
@@ -82,6 +96,7 @@ export function useDeckDetail() {
     goBack,
     beginStudySession,
     removeWord,
+    updateWordStatus,
     reorderWords,
     toggleWordHidden,
     renameDeck,

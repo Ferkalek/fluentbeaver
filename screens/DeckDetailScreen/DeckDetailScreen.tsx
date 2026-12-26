@@ -20,6 +20,7 @@ const DeckDetailScreen = () => {
     goBack,
     beginStudySession,
     removeWord,
+    updateWordStatus,
     reorderWords,
     toggleWordHidden,
     renameDeck,
@@ -61,6 +62,7 @@ const DeckDetailScreen = () => {
           draggable
           onReorder={reorderWords}
           onEdit={wordModal.openEditWord}
+          onStatusChange={(word, status) => updateWordStatus(word.id, status)}
           onDelete={(word) => setPendingDeleteWord(word)}
           onToggleHidden={(word) => toggleWordHidden(word.id)}
           onAddWord={() => openCreateDeck({ deckId: deck.id })}

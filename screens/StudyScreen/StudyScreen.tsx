@@ -3,6 +3,7 @@
 import { BackLink } from '@/shared/components/BackLink/BackLink';
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
+import { isLearned } from '@/lib/study';
 import { useI18n } from '@/shared/i18n';
 
 import { useStudySession } from './hooks/useStudySession';
@@ -25,6 +26,7 @@ const StudyScreen = () => {
     rateWord,
     toggleCurrentWordHidden,
     toggleHiddenCards,
+    toggleLearnedCards,
     goToPreviousWord,
     goToNextWord,
     repeatStudy,
@@ -38,6 +40,9 @@ const StudyScreen = () => {
   const isFirstWord = session.index === 0;
   const isLastWord = session.index >= session.queue.length - 1;
   const hiddenCount = deck.words.filter((word) => word.hidden).length;
+  const learnedCount = deck.words.filter(
+    (word) => isLearned(word.level) && !word.hidden,
+  ).length;
 
   return (
     <div className={styles.studyPage}>
@@ -49,18 +54,36 @@ const StudyScreen = () => {
           onClose={goToDeck}
         />
 
-        {hiddenCount > 0 && (
-          <button
-            type='button'
-            className={styles.hiddenToggle}
-            onClick={toggleHiddenCards}
-            aria-pressed={session.includeHidden}
-          >
-            <Icon name={session.includeHidden ? 'eye' : 'eyeOff'} size={16} />
-            {session.includeHidden
-              ? t('study.hideHidden')
-              : t('study.showHidden', { count: hiddenCount })}
-          </button>
+        {(hiddenCount > 0 || learnedCount > 0) && (
+          <div className={styles.studyToggles}>
+            {hiddenCount > 0 && (
+              <button
+                type='button'
+                className={styles.hiddenToggle}
+                onClick={toggleHiddenCards}
+                aria-pressed={session.includeHidden}
+              >
+                <Icon name={session.includeHidden ? 'eye' : 'eyeOff'} size={16} />
+                {session.includeHidden
+                  ? t('study.hideHidden')
+                  : t('study.showHidden', { count: hiddenCount })}
+              </button>
+            )}
+
+            {learnedCount > 0 && (
+              <button
+                type='button'
+                className={styles.hiddenToggle}
+                onClick={toggleLearnedCards}
+                aria-pressed={session.includeLearned}
+              >
+                <Icon name='trainer' size={16} />
+                {session.includeLearned
+                  ? t('study.hideLearned')
+                  : t('study.showLearned', { count: learnedCount })}
+              </button>
+            )}
+          </div>
         )}
 
         {currentWord ? (

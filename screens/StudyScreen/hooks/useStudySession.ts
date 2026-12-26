@@ -3,7 +3,7 @@ import { useParams } from 'next/navigation';
 
 import { useApp } from '@/shared/components/AppShell/AppProvider';
 import { useLocaleRouter } from '@/shared/navigation';
-import { applyRating, markWordSeen, setWordHidden } from '@/lib/study';
+import { applyRating, isLearned, isWordDue, markWordSeen, setWordHidden } from '@/lib/study';
 
 type RatingLevel = 1 | 2 | 3;
 
@@ -127,6 +127,49 @@ export function useStudySession() {
     });
   }
 
+  function toggleLearnedCards() {
+    if (!deck || !session) return;
+
+    const includeLearned = !session.includeLearned;
+    const now = Date.now();
+
+    setStudySession((current) => {
+      if (!current || current.deckId !== deck.id) return current;
+
+      if (includeLearned) {
+        const queue = [...current.queue];
+
+        deck.words.forEach((word) => {
+          if (isLearned(word.level) && !word.hidden && !queue.includes(word.id)) {
+            queue.push(word.id);
+          }
+        });
+
+        return { ...current, includeLearned: true, queue };
+      }
+
+      const removableIds = new Set(
+        deck.words
+          .filter((word) => isLearned(word.level) && !word.hidden && !isWordDue(word, now))
+          .map((word) => word.id),
+      );
+      const currentWordId = current.queue[current.index];
+      const queue = current.queue.filter((wordId) => !removableIds.has(wordId));
+      const index =
+        currentWordId && !removableIds.has(currentWordId)
+          ? queue.indexOf(currentWordId)
+          : Math.min(current.index, Math.max(queue.length - 1, 0));
+
+      return {
+        ...current,
+        includeLearned: false,
+        queue,
+        index: Math.max(index, 0),
+        reviewedIds: current.reviewedIds.filter((wordId) => !removableIds.has(wordId)),
+      };
+    });
+  }
+
   function goToAdjacentWord(offset: -1 | 1, onNavigate?: () => void) {
     if (!deck || !session) return;
 
@@ -181,6 +224,7 @@ export function useStudySession() {
     rateWord,
     toggleCurrentWordHidden,
     toggleHiddenCards,
+    toggleLearnedCards,
     goToPreviousWord,
     goToNextWord,
     repeatStudy,

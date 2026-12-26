@@ -31,6 +31,7 @@ export type StudySession = {
   index: number;
   reviewedIds: string[];
   includeHidden: boolean;
+  includeLearned: boolean;
 };
 
 export type CreateDeckOptions = {
@@ -261,6 +262,7 @@ export function AppProvider({ children, locale }: { children: ReactNode; locale:
       index: 0,
       reviewedIds: [],
       includeHidden: false,
+      includeLearned: false,
     });
     setDecks((current) => current.map((item) => (item.id === deck.id ? { ...item, words } : item)));
     return true;

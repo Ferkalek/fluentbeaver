@@ -3,6 +3,7 @@ import {
   applyRating,
   getReviewWaitDays,
   isLearned,
+  isWordDue,
   isWordHidden,
   markWordSeen,
   selectStudyQueue,
@@ -119,6 +120,20 @@ describe('selectStudyQueue', () => {
   it('returns no queue when every word is hidden', () => {
     const words = [word('a', { hidden: true }), word('b', { hidden: true })];
     expect(selectStudyQueue(words, NOW)).toEqual([]);
+  });
+});
+
+describe('isWordDue', () => {
+  it('treats unseen words as due and hidden words as never due', () => {
+    expect(isWordDue(word('fresh'), NOW)).toBe(true);
+    expect(isWordDue(word('hidden', { hidden: true }), NOW)).toBe(false);
+  });
+
+  it('uses the review interval for seen words', () => {
+    expect(isWordDue(word('learned', { level: 3, lastSeen: at(-3 * DAY_MS) }), NOW)).toBe(true);
+    expect(isWordDue(word('learned', { level: 3, lastSeen: at(-3 * DAY_MS + 1) }), NOW)).toBe(false);
+    expect(isWordDue(word('progress', { level: 2, lastSeen: at(-DAY_MS) }), NOW)).toBe(true);
+    expect(isWordDue(word('again', { level: 1, lastSeen: at(0) }), NOW)).toBe(true);
   });
 });
 

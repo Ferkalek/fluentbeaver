@@ -13,16 +13,19 @@ export function isWordHidden(word: Word): boolean {
   return word.hidden === true;
 }
 
+export function isWordDue(word: Word, now: number): boolean {
+  if (isWordHidden(word)) return false;
+  if (!word.lastSeen) return true;
+  return now - new Date(word.lastSeen).getTime() >= getReviewWaitDays(word.level) * DAY_MS;
+}
+
 export function setWordHidden(words: Word[], wordId: string, hidden: boolean): Word[] {
   return words.map(word => (word.id === wordId ? { ...word, hidden } : word));
 }
 
 export function selectStudyQueue(words: Word[], now: number): string[] {
   const visible = words.filter(word => !isWordHidden(word));
-  const due = visible.filter(word => {
-    if (!word.lastSeen) return true;
-    return now - new Date(word.lastSeen).getTime() >= getReviewWaitDays(word.level) * DAY_MS;
-  });
+  const due = visible.filter(word => isWordDue(word, now));
   return (due.length ? due : visible).map(word => word.id);
 }
 
