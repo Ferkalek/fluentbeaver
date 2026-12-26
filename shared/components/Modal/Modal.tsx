@@ -19,10 +19,15 @@ export function Modal({ titleId, eyebrow, title, titleMeta, onClose, children }:
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
+    const main = document.querySelector('main');
+    const previousMainOverflow = main?.style.overflow;
+
     document.body.style.overflow = 'hidden';
+    if (main) main.style.overflow = 'hidden';
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      if (main) main.style.overflow = previousMainOverflow ?? '';
     };
   }, []);
 

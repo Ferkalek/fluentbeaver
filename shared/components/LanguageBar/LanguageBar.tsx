@@ -181,7 +181,12 @@ export function LanguageBar({
               <Icon name='more' size={16} />
             </AriaButton>
 
-            <Popover className={styles.languageMenuPopover} placement='bottom end' offset={4}>
+            <Popover
+              className={styles.languageMenuPopover}
+              placement='bottom end'
+              offset={4}
+              isNonModal
+            >
               <Menu
                 aria-label={actionsAriaLabel}
                 className={styles.languageMenu}

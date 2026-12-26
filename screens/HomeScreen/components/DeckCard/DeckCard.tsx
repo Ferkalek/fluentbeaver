@@ -180,7 +180,12 @@ const DeckCard = ({
                   <Icon name='more' size={18} />
                 </AriaButton>
 
-                <Popover className={styles.deckMenuPopover} placement='bottom end' offset={4}>
+                <Popover
+                  className={styles.deckMenuPopover}
+                  placement='bottom end'
+                  offset={4}
+                  isNonModal
+                >
                   <Menu
                     aria-label={t('deckCard.menuAria', { name: deck.name })}
                     className={styles.deckMenu}
