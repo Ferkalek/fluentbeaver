@@ -1,5 +1,13 @@
 import { useState, type KeyboardEvent, type MouseEvent } from 'react';
-import { Button as AriaButton, GridListItem } from 'react-aria-components';
+import {
+  Button as AriaButton,
+  GridListItem,
+  Menu,
+  MenuItem,
+  MenuTrigger,
+  Popover,
+  type Key,
+} from 'react-aria-components';
 import { Deck } from '@/lib/types';
 import { isLearned } from '@/lib/study';
 
@@ -14,6 +22,7 @@ type DeckCardProps = {
   onOpen: (deckId: string) => void;
   onDelete: (deckId: string) => void;
   onRename: (deckId: string, name: string) => void;
+  onAddWords: (deckId: string) => void;
 };
 
 const coverVariants = [
@@ -27,7 +36,14 @@ const coverVariants = [
 
 const decorations = ['Aa', '語', '01', '✳', 'Ω', '∞', '∑', 'λ', 'π'];
 
-const DeckCard = ({ deck, index, onOpen, onDelete, onRename }: DeckCardProps) => {
+const DeckCard = ({
+  deck,
+  index,
+  onOpen,
+  onDelete,
+  onRename,
+  onAddWords,
+}: DeckCardProps) => {
   const { t, wordsCount } = useI18n();
   const [editing, setEditing] = useState(false);
   const [draftTitle, setDraftTitle] = useState(deck.name);
@@ -79,6 +95,22 @@ const DeckCard = ({ deck, index, onOpen, onDelete, onRename }: DeckCardProps) =>
   function handleAction(event: MouseEvent<HTMLButtonElement>, action: () => void) {
     event.stopPropagation();
     action();
+  }
+
+  function handleMenuAction(key: Key) {
+    if (key === 'rename') {
+      startEditing();
+      return;
+    }
+
+    if (key === 'add') {
+      onAddWords(deck.id);
+      return;
+    }
+
+    if (key === 'delete') {
+      onDelete(deck.id);
+    }
   }
 
   return (
@@ -139,27 +171,41 @@ const DeckCard = ({ deck, index, onOpen, onDelete, onRename }: DeckCardProps) =>
                 </button>
               </>
             ) : (
-              <>
-                <button
-                  type='button'
-                  className={`icon-button ${styles.editButton}`}
-                  aria-label={t('deckCard.editAria', { name: deck.name })}
-                  title={t('deckCard.editTitle')}
-                  onClick={(event) => handleAction(event, startEditing)}
+              <MenuTrigger>
+                <AriaButton
+                  className={`icon-button ${styles.cardMenuButton}`}
+                  aria-label={t('deckCard.menuAria', { name: deck.name })}
+                  onClick={(event) => event.stopPropagation()}
                 >
-                  <Icon name='pencil' size={16} />
-                </button>
+                  <Icon name='more' size={18} />
+                </AriaButton>
 
-                <button
-                  type='button'
-                  className={`icon-button ${styles.deleteButton}`}
-                  aria-label={t('deckCard.deleteAria', { name: deck.name })}
-                  title={t('deckCard.deleteTitle')}
-                  onClick={(event) => handleAction(event, () => onDelete(deck.id))}
-                >
-                  <Icon name='trash' size={17} />
-                </button>
-              </>
+                <Popover className={styles.deckMenuPopover} placement='bottom end' offset={4}>
+                  <Menu
+                    aria-label={t('deckCard.menuAria', { name: deck.name })}
+                    className={styles.deckMenu}
+                    onAction={handleMenuAction}
+                  >
+                    <MenuItem id='rename' className={styles.deckMenuItem}>
+                      <Icon name='pencil' size={15} />
+                      {t('deckCard.rename')}
+                    </MenuItem>
+
+                    <MenuItem id='add' className={styles.deckMenuItem}>
+                      <Icon name='plus' size={15} />
+                      {t('deckCard.addWords')}
+                    </MenuItem>
+
+                    <MenuItem
+                      id='delete'
+                      className={`${styles.deckMenuItem} ${styles.deckMenuDelete}`}
+                    >
+                      <Icon name='trash' size={15} />
+                      {t('deckCard.delete')}
+                    </MenuItem>
+                  </Menu>
+                </Popover>
+              </MenuTrigger>
             )}
           </div>
         </div>

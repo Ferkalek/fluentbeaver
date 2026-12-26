@@ -22,6 +22,7 @@ type DeckLibraryProps = {
   onOpenDeck: (deckId: string) => void;
   onRemoveDeck: (deckId: string) => void;
   onRenameDeck: (deckId: string, name: string) => void;
+  onAddWords: (deckId: string) => void;
   onReorderDecks: (orderedVisibleDeckIds: string[]) => void;
 };
 
@@ -34,6 +35,7 @@ const DeckLibrary = ({
   onOpenDeck,
   onRemoveDeck,
   onRenameDeck,
+  onAddWords,
   onReorderDecks,
 }: DeckLibraryProps) => {
   const { t } = useI18n();
@@ -124,6 +126,7 @@ const DeckLibrary = ({
               onOpen={onOpenDeck}
               onDelete={onRemoveDeck}
               onRename={onRenameDeck}
+              onAddWords={onAddWords}
             />
           )}
         </GridList>

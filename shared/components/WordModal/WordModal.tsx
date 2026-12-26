@@ -88,7 +88,6 @@ export function WordModal({
         <FormLabel htmlFor={wordFrontId}>{t('wordModal.frontLabel')}</FormLabel>
         <FormInput
           id={wordFrontId}
-          autoFocus
           placeholder={t('wordModal.frontPlaceholder')}
           value={wordFront}
           onChange={(event) => onFrontChange(event.target.value)}

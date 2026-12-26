@@ -78,6 +78,10 @@ const uk = {
   'deckCard.editTitle': 'Редагувати назву',
   'deckCard.deleteAria': 'Видалити колоду {name}',
   'deckCard.deleteTitle': 'Видалити колоду',
+  'deckCard.menuAria': 'Дії з колодою {name}',
+  'deckCard.rename': 'Перейменувати',
+  'deckCard.addWords': 'Додати слова',
+  'deckCard.delete': 'Видалити',
   'deckCard.learned': '{count} вивчено',
   'deckCard.progress': 'Прогрес',
 
@@ -95,6 +99,7 @@ const uk = {
   'deck.lang.editAria': 'Змінити мови колоди',
   'deck.lang.editTitle': 'Змінити мови',
   'deck.lang.clear': 'Очистити мови колоди',
+  'deck.lang.actionsAria': 'Дії з мовами колоди',
   'deck.deleteConfirmEyebrow': 'ВИДАЛЕННЯ КОЛОДИ',
   'deck.deleteConfirmTitle': 'Видалити колоду?',
   'deck.deleteConfirmText':
@@ -362,6 +367,10 @@ const en: Record<MessageKey, string> = {
   'deckCard.editTitle': 'Edit name',
   'deckCard.deleteAria': 'Delete deck {name}',
   'deckCard.deleteTitle': 'Delete deck',
+  'deckCard.menuAria': 'Deck actions for {name}',
+  'deckCard.rename': 'Rename',
+  'deckCard.addWords': 'Add words',
+  'deckCard.delete': 'Delete',
   'deckCard.learned': '{count} learned',
   'deckCard.progress': 'Progress',
 
@@ -379,6 +388,7 @@ const en: Record<MessageKey, string> = {
   'deck.lang.editAria': 'Change deck languages',
   'deck.lang.editTitle': 'Change languages',
   'deck.lang.clear': 'Clear deck languages',
+  'deck.lang.actionsAria': 'Deck language actions',
   'deck.deleteConfirmEyebrow': 'DELETE DECK',
   'deck.deleteConfirmTitle': 'Delete deck?',
   'deck.deleteConfirmText':
@@ -644,6 +654,10 @@ const pl: Record<MessageKey, string> = {
   'deckCard.editTitle': 'Edytuj nazwę',
   'deckCard.deleteAria': 'Usuń talię {name}',
   'deckCard.deleteTitle': 'Usuń talię',
+  'deckCard.menuAria': 'Działania dla talii {name}',
+  'deckCard.rename': 'Zmień nazwę',
+  'deckCard.addWords': 'Dodaj słowa',
+  'deckCard.delete': 'Usuń',
   'deckCard.learned': '{count} nauczone',
   'deckCard.progress': 'Postęp',
 
@@ -661,6 +675,7 @@ const pl: Record<MessageKey, string> = {
   'deck.lang.editAria': 'Zmień języki talii',
   'deck.lang.editTitle': 'Zmień języki',
   'deck.lang.clear': 'Wyczyść języki talii',
+  'deck.lang.actionsAria': 'Działania na językach talii',
   'deck.deleteConfirmEyebrow': 'USUWANIE TALII',
   'deck.deleteConfirmTitle': 'Usunąć talię?',
   'deck.deleteConfirmText':

@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
   margin: 0 0 16px;
   padding: 8px;
@@ -47,6 +47,59 @@
   color: v.$green;
 }
 
+.languageMenuPopover {
+  z-index: 30;
+  min-width: 190px;
+  padding: 4px;
+  border: 1px solid v.$line;
+  border-radius: v.$radius;
+  background: v.$surface;
+  box-shadow: 0 14px 40px rgba(18, 47, 26, 0.16);
+  outline: none;
+}
+
+.languageMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  outline: none;
+}
+
+.languageMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: v.$ink-secondary;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.languageMenuItem[data-focused],
+.languageMenuItem[data-hovered] {
+  background: v.$surface-soft;
+  color: v.$ink;
+}
+
+.languageMenuItem[data-focus-visible] {
+  outline: 2px solid v.$focus;
+  outline-offset: -2px;
+}
+
+.languageMenuDelete {
+  color: v.$red;
+}
+
+.languageMenuDelete[data-focused],
+.languageMenuDelete[data-hovered] {
+  background: v.$red-background;
+  color: v.$red;
+}
+
 .languageFields {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -65,8 +118,12 @@
     color: v.$ink-muted;
   }
 
-  .languageActions .languageClearButton,
-  .languageActions .languageClearButton:hover {
+  .languageMenuItem[data-hovered] {
+    background: transparent;
+    color: inherit;
+  }
+
+  .languageMenuDelete[data-hovered] {
     background: transparent;
     color: v.$red;
   }

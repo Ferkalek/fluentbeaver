@@ -526,8 +526,7 @@
   flex: none;
 }
 
-.editButton,
-.deleteButton,
+.cardMenuButton,
 .doneButton,
 .closeButton {
   width: 31px;
@@ -535,14 +534,9 @@
   opacity: 0.6;
 }
 
-.editButton:hover {
+.cardMenuButton:hover {
   background: v.$green-pale;
   color: v.$green;
-}
-
-.deleteButton:hover {
-  background: v.$red-background;
-  color: v.$red;
 }
 
 .doneButton:hover {
@@ -554,6 +548,59 @@
   background: v.$red-background;
   color: v.$red;
   opacity: 1;
+}
+
+.deckMenuPopover {
+  z-index: 30;
+  min-width: 170px;
+  padding: 4px;
+  border: 1px solid v.$line;
+  border-radius: v.$radius;
+  background: v.$surface;
+  box-shadow: 0 14px 40px rgba(18, 47, 26, 0.16);
+  outline: none;
+}
+
+.deckMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  outline: none;
+}
+
+.deckMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: v.$ink-secondary;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.deckMenuItem[data-focused],
+.deckMenuItem[data-hovered] {
+  background: v.$surface-soft;
+  color: v.$ink;
+}
+
+.deckMenuItem[data-focus-visible] {
+  outline: 2px solid v.$focus;
+  outline-offset: -2px;
+}
+
+.deckMenuDelete {
+  color: v.$red;
+}
+
+.deckMenuDelete[data-focused],
+.deckMenuDelete[data-hovered] {
+  background: v.$red-background;
+  color: v.$red;
 }
 
 .deckMeta {
@@ -798,8 +845,7 @@
     font-size: 13px;
   }
 
-  .editButton,
-  .deleteButton,
+  .cardMenuButton,
   .doneButton,
   .closeButton {
     opacity: 1;
@@ -841,7 +887,7 @@
     font-size: 16px;
   }
 
-  .editButton:hover,
+  .cardMenuButton:hover,
   .doneButton:hover,
   .closeButton:hover {
     background: transparent;
@@ -849,13 +895,13 @@
     opacity: 1;
   }
 
-  .deleteButton.deleteButton {
-    color: v.$red;
+  .deckMenuItem[data-hovered] {
+    background: transparent;
+    color: inherit;
   }
 
-  .deleteButton:hover {
+  .deckMenuDelete[data-hovered] {
     background: transparent;
     color: v.$red;
-    opacity: 1;
   }
 }

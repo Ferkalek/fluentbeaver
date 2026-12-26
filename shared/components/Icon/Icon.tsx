@@ -18,6 +18,7 @@ import {
   House,
   Info,
   Languages,
+  MoreVertical,
   Pencil,
   Plus,
   RefreshCw,
@@ -70,6 +71,7 @@ const icons: Record<string, LucideIcon> = {
   settings: Settings,
   language: Languages,
   grip: GripVertical,
+  more: MoreVertical,
 };
 
 export type IconName = keyof typeof icons;

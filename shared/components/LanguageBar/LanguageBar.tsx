@@ -1,6 +1,14 @@
 'use client';
 
 import { useId, useState, type FormEvent } from 'react';
+import {
+  Button as AriaButton,
+  Menu,
+  MenuItem,
+  MenuTrigger,
+  Popover,
+  type Key,
+} from 'react-aria-components';
 import { detectLanguagePair, normalizeDetectedLanguage } from '@/lib/language-detection';
 import { useApp } from '@/shared/components/AppShell/AppProvider';
 import { Button } from '@/shared/components/Button/Button';
@@ -122,7 +130,24 @@ export function LanguageBar({
     setModalMode(null);
   }
 
-  const editAriaLabel = missingMetadata ? t('deck.lang.manual') : t('deck.lang.editAria');
+  function handleLanguageAction(key: Key) {
+    if (key === 'edit') {
+      startEditing();
+      return;
+    }
+
+    if (key === 'auto') {
+      startAutoDetection();
+      return;
+    }
+
+    if (key === 'clear') {
+      onSave(null, null);
+    }
+  }
+
+  const actionsAriaLabel = t('deck.lang.actionsAria');
+
   const editTitle = missingMetadata ? t('deck.lang.manual') : t('deck.lang.editTitle');
   const modalTitle =
     modalMode === 'auto'
@@ -148,35 +173,42 @@ export function LanguageBar({
         )}
 
         <div className={styles.languageActions}>
-          <button
-            type='button'
-            className={`icon-button ${styles.languageIconButton}`}
-            onClick={startEditing}
-            aria-label={editAriaLabel}
-            title={editTitle}
-          >
-            <Icon name='pencil' size={15} />
-          </button>
-          <button
-            type='button'
-            className={`icon-button ${styles.languageIconButton}`}
-            onClick={startAutoDetection}
-            aria-label={t('deck.lang.auto')}
-            title={t('deck.lang.auto')}
-          >
-            <Icon name='spark' size={15} />
-          </button>
-          {!missingMetadata && (
-            <button
-              type='button'
-              className={`icon-button ${styles.languageIconButton} ${styles.languageClearButton}`}
-              onClick={() => onSave(null, null)}
-              aria-label={t('deck.lang.clear')}
-              title={t('deck.lang.clear')}
+          <MenuTrigger>
+            <AriaButton
+              className={`icon-button ${styles.languageIconButton}`}
+              aria-label={actionsAriaLabel}
             >
-              <Icon name='erase' size={15} />
-            </button>
-          )}
+              <Icon name='more' size={16} />
+            </AriaButton>
+
+            <Popover className={styles.languageMenuPopover} placement='bottom end' offset={4}>
+              <Menu
+                aria-label={actionsAriaLabel}
+                className={styles.languageMenu}
+                onAction={handleLanguageAction}
+              >
+                <MenuItem id='edit' className={styles.languageMenuItem}>
+                  <Icon name='pencil' size={15} />
+                  {editTitle}
+                </MenuItem>
+
+                <MenuItem id='auto' className={styles.languageMenuItem}>
+                  <Icon name='spark' size={15} />
+                  {t('deck.lang.auto')}
+                </MenuItem>
+
+                {!missingMetadata && (
+                  <MenuItem
+                    id='clear'
+                    className={`${styles.languageMenuItem} ${styles.languageMenuDelete}`}
+                  >
+                    <Icon name='erase' size={15} />
+                    {t('deck.lang.clear')}
+                  </MenuItem>
+                )}
+              </Menu>
+            </Popover>
+          </MenuTrigger>
         </div>
       </div>
 

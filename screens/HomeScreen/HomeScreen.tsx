@@ -42,6 +42,7 @@ const HomeScreen = () => {
         onOpenDeck={openDeck}
         onRemoveDeck={setPendingDeleteId}
         onRenameDeck={renameDeck}
+        onAddWords={(deckId) => openCreateDeck({ deckId })}
         onReorderDecks={reorderDecks}
         onCreateDeck={() => openCreateDeck({ mode: 'new' })}
         totalDeckCount={decks.length}
