@@ -1,13 +1,20 @@
 'use client';
 
 import { useEffect, useId, useState, type FormEvent } from 'react';
-import { useRouter } from 'next/navigation';
 import { useApp } from '@/shared/components/AppShell/AppProvider';
+import { useI18n } from '@/shared/i18n';
+import { useLocaleRouter } from '@/shared/navigation';
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { Modal } from '@/shared/components/Modal/Modal';
 import { newId } from '@/lib/ids';
-import type { Deck } from '@/lib/types';
+import { LanguageLabel } from '@/shared/components/LanguageLabel/LanguageLabel';
+import { LanguageSelect } from '@/shared/components/LanguageSettingsModal/LanguageControls';
+import { detectLanguagePair, normalizeDetectedLanguage } from '@/lib/language-detection';
+import { fillMissingDeckLanguages } from '@/lib/decks';
+import { languagePairsDiffer } from '@/lib/languages';
+import { requestTranscriptions } from '@/lib/transcription';
+import type { Deck, Word } from '@/lib/types';
 import { FormLabel } from '../form/FormLabel/FormLabel';
 import { FormInput } from '../form/FormInput/FormInput';
 import { FormSelect } from '../form/FormSelect/FormSelect';
@@ -23,8 +30,16 @@ import styles from './CreateDeckModal.module.scss';
 type DestinationMode = 'existing' | 'new';
 
 export function CreateDeckModal() {
-  const router = useRouter();
-  const { decks, setDecks, createDeckTargetId, createDeckMode, closeCreateDeck } = useApp();
+  const router = useLocaleRouter();
+  const { t, wordsCount } = useI18n();
+  const {
+    decks,
+    setDecks,
+    createDeckTargetId,
+    createDeckMode,
+    closeCreateDeck,
+    languageSettings,
+  } = useApp();
 
   const titleId = useId();
   const deckSelectId = useId();
@@ -48,6 +63,7 @@ export function CreateDeckModal() {
     importTextList,
     clearImportError,
     requireTextPreview,
+    applyTranscriptions,
   } = useDeckImport();
 
   const hasDecks = decks.length > 0;
@@ -58,11 +74,23 @@ export function CreateDeckModal() {
     () => decks.find((deck) => deck.id === createDeckTargetId)?.id ?? decks[0]?.id ?? '',
   );
   const [deckName, setDeckName] = useState('');
+  const [frontLanguage, setFrontLanguage] = useState<string | null>(null);
+  const [backLanguage, setBackLanguage] = useState<string | null>(null);
+  const [transcribing, setTranscribing] = useState(false);
 
   const selectedDeck = decks.find((deck) => deck.id === selectedDeckId) ?? decks[0] ?? null;
   const effectiveMode: DestinationMode = hasDecks ? mode : 'new';
   const addingToExisting = effectiveMode === 'existing';
   const canReturnToSelect = hasDecks && createDeckMode !== 'new';
+
+  const languageMismatch =
+    addingToExisting &&
+    selectedDeck !== null &&
+    previewWords.length > 0 &&
+    languagePairsDiffer(
+      { front: selectedDeck.frontLanguage, back: selectedDeck.backLanguage },
+      { front: frontLanguage, back: backLanguage },
+    );
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -73,6 +101,46 @@ export function CreateDeckModal() {
 
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [closeCreateDeck]);
+
+  async function detectAndApplyLanguages(words: Word[]) {
+    const detected = detectLanguagePair(
+      words.map((word) => word.front),
+      words.map((word) => word.back),
+      languageSettings.enabledLanguages,
+    );
+    const front = normalizeDetectedLanguage(detected.front);
+    const back = normalizeDetectedLanguage(detected.back);
+    setFrontLanguage(front);
+    setBackLanguage(back);
+    setTranscribing(true);
+
+    try {
+      const transcriptions = await requestTranscriptions(
+        words.map((word) => word.front),
+        front,
+      );
+      const updates = new Map<string, string>();
+      words.forEach((word, index) => {
+        const transcription = transcriptions[index];
+        if (transcription) updates.set(word.id, transcription);
+      });
+      applyTranscriptions(updates);
+    } finally {
+      setTranscribing(false);
+    }
+  }
+
+  async function handleImportTextList() {
+    const words = importTextList();
+    if (!words) return;
+    await detectAndApplyLanguages(words);
+  }
+
+  async function handleImportSheet() {
+    const words = await importSheet();
+    if (!words) return;
+    await detectAndApplyLanguages(words);
+  }
 
   function handleClose() {
     clearImportError();
@@ -87,7 +155,12 @@ export function CreateDeckModal() {
 
       setDecks((current) =>
         current.map((deck) =>
-          deck.id === selectedDeck.id ? { ...deck, words: [...deck.words, ...previewWords] } : deck,
+          deck.id === selectedDeck.id
+            ? fillMissingDeckLanguages(
+                { ...deck, words: [...deck.words, ...previewWords] },
+                languageSettings.enabledLanguages,
+              )
+            : deck,
         ),
       );
 
@@ -110,6 +183,8 @@ export function CreateDeckModal() {
       createdAt: new Date().toISOString(),
       words: previewWords,
       source: importMethod === 'google' && previewWords.length ? sheetUrl.trim() : undefined,
+      frontLanguage: frontLanguage ?? undefined,
+      backLanguage: backLanguage ?? undefined,
     };
 
     setDecks((current) => [deck, ...current]);
@@ -118,33 +193,42 @@ export function CreateDeckModal() {
   }
 
   const canSubmit = addingToExisting
-    ? Boolean(selectedDeck) && previewWords.length > 0
-    : Boolean(deckName.trim());
+    ? Boolean(selectedDeck) && previewWords.length > 0 && !transcribing
+    : Boolean(deckName.trim()) && !transcribing;
 
   return (
     <Modal
       titleId={titleId}
-      eyebrow={addingToExisting ? 'ДОДАТИ СЛОВА' : 'НОВИЙ РОЗДІЛ'}
-      title={addingToExisting ? 'Додати слова' : 'Створити колоду'}
+      eyebrow={addingToExisting ? t('create.eyebrowAdd') : t('create.eyebrowNew')}
+      title={addingToExisting ? t('create.titleAdd') : t('create.titleNew')}
+      titleMeta={
+        addingToExisting && selectedDeck && (selectedDeck.frontLanguage || selectedDeck.backLanguage) ? (
+          <div className={styles.titleLanguages}>
+            {selectedDeck.frontLanguage && <LanguageLabel code={selectedDeck.frontLanguage} />}
+            {selectedDeck.frontLanguage && selectedDeck.backLanguage && (
+              <span aria-hidden='true'>→</span>
+            )}
+            {selectedDeck.backLanguage && <LanguageLabel code={selectedDeck.backLanguage} />}
+          </div>
+        ) : undefined
+      }
       onClose={handleClose}
     >
       <form onSubmit={handleSubmit}>
         {addingToExisting ? (
           <>
-            <FormLabel htmlFor={deckSelectId}>Куди додати слова?</FormLabel>
+            <FormLabel htmlFor={deckSelectId}>{t('create.destinationLabel')}</FormLabel>
             <div className={styles.destinationRow}>
               <div className={styles.destinationField}>
                 <FormSelect
                   id={deckSelectId}
                   value={selectedDeck?.id ?? ''}
-                  onChange={(event) => setSelectedDeckId(event.target.value)}
-                >
-                  {decks.map((deck) => (
-                    <option key={deck.id} value={deck.id}>
-                      {deck.name}
-                    </option>
-                  ))}
-                </FormSelect>
+                  onChange={setSelectedDeckId}
+                  options={decks.map((deck) => ({
+                    value: deck.id,
+                    label: deck.name,
+                  }))}
+                />
               </div>
               <Button
                 type='button'
@@ -153,19 +237,25 @@ export function CreateDeckModal() {
                 onClick={() => setMode('new')}
               >
                 <Icon name='plus' size={17} />
-                Нова
+                {t('create.newButton')}
               </Button>
             </div>
           </>
         ) : (
           <>
-            <FormLabel htmlFor={deckNameId}>{hasDecks ? 'Нова колода' : 'Назва колоди'}</FormLabel>
+            <FormLabel htmlFor={deckNameId}>
+              {hasDecks ? t('create.newDeckLabel') : t('create.deckNameLabel')}
+            </FormLabel>
             <div className={styles.destinationRow}>
               <div className={styles.destinationField}>
                 <FormInput
                   id={deckNameId}
                   autoFocus
-                  placeholder={hasDecks ? 'Назва колоди' : 'Введіть назву колоди'}
+                  placeholder={
+                    hasDecks
+                      ? t('create.deckNamePlaceholderNew')
+                      : t('create.deckNamePlaceholderFirst')
+                  }
                   value={deckName}
                   onChange={(event) => setDeckName(event.target.value)}
                   aria-invalid={!deckName.trim() && Boolean(deckName)}
@@ -181,27 +271,28 @@ export function CreateDeckModal() {
                   onClick={() => setMode('existing')}
                 >
                   <Icon name='back' size={17} />
-                  Назад
+                  {t('common.back')}
                 </Button>
               )}
             </div>
           </>
         )}
 
-        <FormDivider text='НОВІ СЛОВА' />
+        <FormDivider text={t('create.dividerNewWords')} />
         <FormTabs
-          ariaLabel='Спосіб додавання слів'
+          ariaLabel={t('create.methodAria')}
           value={importMethod}
           onChange={selectImportMethod}
           tabs={[
-            { value: 'google', label: 'Google Таблиця', icon: 'upload' },
-            { value: 'text', label: 'Вставити текст', icon: 'text' },
+            { value: 'google', label: t('create.tabGoogle'), icon: 'upload' },
+            { value: 'text', label: t('create.tabText'), icon: 'text' },
           ]}
         />
         {importMethod === 'google' ? (
           <>
             <FormLabel htmlFor={sheetUrlId}>
-              Посилання на таблицю <span className={styles.optional}>необов’язково</span>
+              {t('create.sheetLabel')}{' '}
+              <span className={styles.optional}>{t('create.optional')}</span>
             </FormLabel>
             <div className={styles.importField}>
               <FormInput
@@ -215,25 +306,22 @@ export function CreateDeckModal() {
                 type='button'
                 variant='soft'
                 className={styles.importButton}
-                onClick={importSheet}
+                onClick={handleImportSheet}
                 disabled={loadingImport || !sheetUrl.trim()}
               >
                 <Icon name='upload' size={17} />
-                {loadingImport ? 'Завантаження…' : 'Завантажити'}
+                {loadingImport ? t('create.loading') : t('create.import')}
               </Button>
             </div>
-            <FormHint>
-              Потрібен доступ «Усі, хто має посилання — читач». Перші два стовпці: слово та
-              переклад. Третій і четвертий: рівень та дата.
-            </FormHint>
+            <FormHint>{t('create.sheetHint')}</FormHint>
             {importError && <FormError className={styles.inlineError}>{importError}</FormError>}
           </>
         ) : (
           <>
             <div className={styles.textareaHeader}>
               <FormLabel htmlFor={vocabularyTextId}>
-                Слова й переклади
-                <span className={styles.optional}>по одному запису на рядок</span>
+                {t('create.pairsLabel')}
+                <span className={styles.optional}>{t('create.perLine')}</span>
               </FormLabel>
 
               {vocabularyText && (
@@ -244,35 +332,30 @@ export function CreateDeckModal() {
                     changeVocabularyText('');
                     clearImportError();
                   }}
-                  aria-label='Очистити текст'
+                  aria-label={t('create.clearAria')}
                 >
                   <Icon name='close' size={14} />
-                  Очистити
+                  {t('create.clear')}
                 </button>
               )}
             </div>
             <FormTextarea
               id={vocabularyTextId}
-              placeholder={
-                'to figure out — з’ясувати\nserendipity: щаслива випадковість\nkeep going; продовжувати'
-              }
+              placeholder={t('create.textPlaceholder')}
               value={vocabularyText}
               onChange={(event) => changeVocabularyText(event.target.value)}
               aria-describedby={vocabularyHelpId}
             />
-            <FormHint id={vocabularyHelpId}>
-              Розділяй слово й переклад тире, довгим тире, двокрапкою, крапкою з комою або кількома
-              пробілами.
-            </FormHint>
+            <FormHint id={vocabularyHelpId}>{t('create.textHint')}</FormHint>
             <div className={styles.textImportActions}>
               <Button
                 type='button'
                 variant='soft'
-                onClick={importTextList}
+                onClick={handleImportTextList}
                 disabled={!vocabularyText.trim()}
               >
                 <Icon name='check' size={16} />
-                Розібрати список
+                {t('create.parse')}
               </Button>
             </div>
             {textImportError && (
@@ -287,8 +370,7 @@ export function CreateDeckModal() {
             </span>
             <span>
               <strong>
-                {previewWords.length} {previewWords.length === 1 ? 'слово' : 'слів'} готово до
-                імпорту
+                {t('create.previewReady', { words: wordsCount(previewWords.length) })}
               </strong>
               <small>
                 {previewWords
@@ -300,12 +382,46 @@ export function CreateDeckModal() {
             </span>
           </div>
         )}
+        {transcribing && <FormHint>{t('create.transcriptionLoading')}</FormHint>}
+        {previewWords.length > 0 && (
+          <>
+            <FormDivider
+              text={
+                addingToExisting
+                  ? t('create.detectedLanguages')
+                  : t('create.dividerDeckLanguages')
+              }
+            />
+            <div className={styles.languageRow}>
+              <LanguageSelect
+                label={t('create.frontLang')}
+                value={frontLanguage}
+                onChange={setFrontLanguage}
+                emptyLabel={t('create.notSpecified')}
+                showSelectedHint={false}
+              />
+              <LanguageSelect
+                label={t('create.backLang')}
+                value={backLanguage}
+                onChange={setBackLanguage}
+                emptyLabel={t('create.notSpecified')}
+                showSelectedHint={false}
+              />
+            </div>
+            {!addingToExisting && (!frontLanguage || !backLanguage) && (
+              <FormHint>{t('create.missingLangsHint')}</FormHint>
+            )}
+            {addingToExisting && languageMismatch && (
+              <FormError className={styles.languageMismatch}>{t('create.langMismatch')}</FormError>
+            )}
+          </>
+        )}
         <FormActions>
           <Button type='button' variant='outline' onClick={handleClose}>
-            Скасувати
+            {t('common.cancel')}
           </Button>
           <Button type='submit' variant='primary' disabled={!canSubmit}>
-            {addingToExisting ? 'Додати слова' : 'Створити колоду'}
+            {addingToExisting ? t('create.titleAdd') : t('create.titleNew')}
             <Icon name={addingToExisting ? 'plus' : 'arrow'} size={17} />
           </Button>
         </FormActions>

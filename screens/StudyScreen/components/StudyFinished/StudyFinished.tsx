@@ -1,5 +1,6 @@
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
+import { useI18n } from '@/shared/i18n';
 
 import styles from '../../StudyScreen.module.scss';
 
@@ -10,28 +11,28 @@ type StudyFinishedProps = {
 };
 
 const StudyFinished = ({ wordCount, onBack, onRepeat }: StudyFinishedProps) => {
+  const { t, wordsCount } = useI18n();
   return (
     <div className={styles.studyFinished}>
       <span className={styles.finishedMark}>
         <Icon name='check' size={27} />
       </span>
 
-      <p className='eyebrow section-eyebrow'>ЧУДОВА РОБОТА</p>
+      <p className='eyebrow section-eyebrow'>{t('studyFinished.eyebrow')}</p>
 
-      <h1>На сьогодні досить.</h1>
+      <h1>{t('studyFinished.title')}</h1>
 
       <p>
-        Ти повторив {wordCount} {wordCount === 1 ? 'слово' : 'слів'}. Прогрес уже збережено на цьому
-        пристрої.
+        {t('studyFinished.text', { words: wordsCount(wordCount) })}
       </p>
 
       <div className={styles.finishedActions}>
         <Button variant='outline' onClick={onBack}>
-          До колоди
+          {t('studyFinished.back')}
         </Button>
 
         <Button variant='primary' onClick={onRepeat}>
-          Повторити ще
+          {t('studyFinished.repeat')}
         </Button>
       </div>
     </div>

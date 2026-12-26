@@ -1,8 +1,10 @@
-import { useState, type KeyboardEvent } from 'react';
+import { useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { Button as AriaButton, GridListItem } from 'react-aria-components';
 import { Deck } from '@/lib/types';
 import { isLearned } from '@/lib/study';
 
 import { Icon } from '@/shared/components/Icon/Icon';
+import { useI18n } from '@/shared/i18n';
 
 import styles from '../../HomeScreen.module.scss';
 
@@ -26,6 +28,7 @@ const coverVariants = [
 const decorations = ['Aa', '語', '01', '✳', 'Ω', '∞', '∑', 'λ', 'π'];
 
 const DeckCard = ({ deck, index, onOpen, onDelete, onRename }: DeckCardProps) => {
+  const { t, wordsCount } = useI18n();
   const [editing, setEditing] = useState(false);
   const [draftTitle, setDraftTitle] = useState(deck.name);
 
@@ -73,23 +76,26 @@ const DeckCard = ({ deck, index, onOpen, onDelete, onRename }: DeckCardProps) =>
     }
   }
 
-  return (
-    <article className={styles.deckCard}>
-      <button
-        className={coverClass}
-        onClick={() => onOpen(deck.id)}
-        aria-label={`Відкрити колоду ${deck.name}`}
-      >
-        <span className={styles.coverIcon}>
-          <Icon name='book' size={23} />
-        </span>
+  function handleAction(event: MouseEvent<HTMLButtonElement>, action: () => void) {
+    event.stopPropagation();
+    action();
+  }
 
-        <span className={styles.coverOpen}>
-          <Icon name='arrow' size={17} />
-        </span>
+  return (
+    <GridListItem
+      id={deck.id}
+      textValue={deck.name}
+      onAction={editing ? undefined : () => onOpen(deck.id)}
+      className={styles.deckCard}
+      data-editing={editing || undefined}
+    >
+      <div className={coverClass}>
+        <AriaButton slot='drag' className={styles.dragHandle}>
+          <Icon name='grip' size={16} />
+        </AriaButton>
 
         <span className={styles.coverDecoration}>{decoration}</span>
-      </button>
+      </div>
 
       <div className={styles.deckCardBody}>
         <div className={styles.deckCardTop}>
@@ -101,13 +107,11 @@ const DeckCard = ({ deck, index, onOpen, onDelete, onRename }: DeckCardProps) =>
               onKeyDown={handleTitleKeyDown}
               onFocus={(event) => event.currentTarget.select()}
               autoFocus
-              aria-label='Назва колоди'
+              aria-label={t('deckCard.nameAria')}
               maxLength={70}
             />
           ) : (
-            <button className={styles.deckTitle} onClick={() => onOpen(deck.id)}>
-              {deck.name}
-            </button>
+            <span className={styles.deckTitle}>{deck.name}</span>
           )}
 
           <div className={styles.deckCardActions}>
@@ -116,10 +120,10 @@ const DeckCard = ({ deck, index, onOpen, onDelete, onRename }: DeckCardProps) =>
                 <button
                   type='button'
                   className={`icon-button ${styles.doneButton}`}
-                  aria-label='Зберегти назву'
-                  title='Зберегти'
+                  aria-label={t('deckCard.saveAria')}
+                  title={t('common.save')}
                   disabled={!draftTitle.trim()}
-                  onClick={saveTitle}
+                  onClick={(event) => handleAction(event, saveTitle)}
                 >
                   <Icon name='check' size={17} />
                 </button>
@@ -127,9 +131,9 @@ const DeckCard = ({ deck, index, onOpen, onDelete, onRename }: DeckCardProps) =>
                 <button
                   type='button'
                   className={`icon-button ${styles.closeButton}`}
-                  aria-label='Скасувати редагування'
-                  title='Скасувати'
-                  onClick={cancelEditing}
+                  aria-label={t('deckCard.cancelAria')}
+                  title={t('common.cancel')}
+                  onClick={(event) => handleAction(event, cancelEditing)}
                 >
                   <Icon name='close' size={17} />
                 </button>
@@ -139,9 +143,9 @@ const DeckCard = ({ deck, index, onOpen, onDelete, onRename }: DeckCardProps) =>
                 <button
                   type='button'
                   className={`icon-button ${styles.editButton}`}
-                  aria-label={`Редагувати назву колоди ${deck.name}`}
-                  title='Редагувати назву'
-                  onClick={startEditing}
+                  aria-label={t('deckCard.editAria', { name: deck.name })}
+                  title={t('deckCard.editTitle')}
+                  onClick={(event) => handleAction(event, startEditing)}
                 >
                   <Icon name='pencil' size={16} />
                 </button>
@@ -149,9 +153,9 @@ const DeckCard = ({ deck, index, onOpen, onDelete, onRename }: DeckCardProps) =>
                 <button
                   type='button'
                   className={`icon-button ${styles.deleteButton}`}
-                  aria-label={`Видалити колоду ${deck.name}`}
-                  title='Видалити колоду'
-                  onClick={() => onDelete(deck.id)}
+                  aria-label={t('deckCard.deleteAria', { name: deck.name })}
+                  title={t('deckCard.deleteTitle')}
+                  onClick={(event) => handleAction(event, () => onDelete(deck.id))}
                 >
                   <Icon name='trash' size={17} />
                 </button>
@@ -163,12 +167,12 @@ const DeckCard = ({ deck, index, onOpen, onDelete, onRename }: DeckCardProps) =>
         <div className={styles.deckMeta}>
           <span>
             <Icon name='cards' size={15} />
-            {wordCount} {wordCount === 1 ? 'слово' : 'слів'}
+            {wordsCount(wordCount)}
           </span>
 
           <span className={styles.metaDivider} />
 
-          <span>{known} вивчено</span>
+          <span>{t('deckCard.learned', { count: known })}</span>
         </div>
 
         <div className={styles.progressLine}>
@@ -176,11 +180,11 @@ const DeckCard = ({ deck, index, onOpen, onDelete, onRename }: DeckCardProps) =>
         </div>
 
         <div className={styles.progressCaption}>
-          <span>Прогрес</span>
+          <span>{t('deckCard.progress')}</span>
           <span>{progress}%</span>
         </div>
       </div>
-    </article>
+    </GridListItem>
   );
 };
 

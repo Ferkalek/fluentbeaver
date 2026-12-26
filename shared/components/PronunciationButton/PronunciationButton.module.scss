@@ -1,0 +1,48 @@
+@use '@/styles/variables' as v;
+
+.pronunciation {
+  width: 30px;
+  height: 30px;
+  color: v.$ink-muted;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.pronunciation:hover {
+  background: v.$green-pale;
+  color: v.$green;
+}
+
+.isSpeaking {
+  background: v.$green-pale;
+  color: v.$green;
+}
+
+.unavailable {
+  color: v.$red;
+  cursor: help;
+}
+
+.unavailable:hover {
+  background: v.$red-background;
+  color: v.$red;
+}
+
+.unavailable:focus-visible {
+  outline: 2px solid v.$focus;
+  outline-offset: 2px;
+}
+
+.tooltip {
+  z-index: 50;
+  max-width: 240px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #1c3124;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(18, 47, 26, 0.22);
+  outline: none;
+}

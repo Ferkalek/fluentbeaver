@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from 'react';
 import { getInstallPlatform, type InstallPlatform } from '@/lib/install';
+import { useI18n } from '@/shared/i18n';
 import { Button } from '@/shared/components/Button/Button';
 import { Modal } from '@/shared/components/Modal/Modal';
 import { FormActions } from '@/shared/components/form/FormActions/FormActions';
@@ -13,17 +14,14 @@ type InstallInstructionsModalProps = {
 
 const APPLE_INSTRUCTIONS_URL = 'https://support.apple.com/uk-ua/guide/iphone/iph42ab2f3a7/ios';
 
-const INSTRUCTIONS: Record<InstallPlatform, string> = {
-  iphone:
-    'Відкрийте меню «Поділитися» у браузері та виберіть «На екран «Домівка»».',
-  android:
-    'Відкрийте меню браузера та виберіть «Встановити застосунок» або «Додати на головний екран».',
-  desktop:
-    'Відкрийте меню браузера та виберіть пункт встановлення застосунку, якщо він доступний (у Chrome це значок встановлення в адресному рядку).',
-};
-
 export function InstallInstructionsModal({ onClose }: InstallInstructionsModalProps) {
   const titleId = useId();
+  const { t } = useI18n();
+  const instructions: Record<InstallPlatform, string> = {
+    iphone: t('install.iphone'),
+    android: t('install.android'),
+    desktop: t('install.desktop'),
+  };
   const [platform] = useState<InstallPlatform>(() =>
     getInstallPlatform({
       userAgent: navigator.userAgent,
@@ -42,18 +40,18 @@ export function InstallInstructionsModal({ onClose }: InstallInstructionsModalPr
   }, [onClose]);
 
   return (
-    <Modal titleId={titleId} eyebrow='ВСТАНОВЛЕННЯ' title='Встановити застосунок' onClose={onClose}>
-      <p className={styles.instructions}>{INSTRUCTIONS[platform]}</p>
+    <Modal titleId={titleId} eyebrow={t('install.eyebrow')} title={t('install.title')} onClose={onClose}>
+      <p className={styles.instructions}>{instructions[platform]}</p>
       {platform === 'iphone' && (
         <p className={styles.appleLink}>
           <a href={APPLE_INSTRUCTIONS_URL} target='_blank' rel='noreferrer'>
-            Інструкції Apple
+            {t('install.apple')}
           </a>
         </p>
       )}
       <FormActions>
         <Button type='button' variant='primary' onClick={onClose}>
-          Зрозуміло
+          {t('install.ok')}
         </Button>
       </FormActions>
     </Modal>

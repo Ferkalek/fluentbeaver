@@ -1,3 +1,4 @@
+import { useI18n } from '@/shared/i18n';
 import styles from '../../StudyScreen.module.scss';
 
 type RatingLevel = 1 | 2 | 3;
@@ -7,6 +8,7 @@ type RatingAreaProps = {
 };
 
 const RatingArea = ({ onRate }: RatingAreaProps) => {
+  const { t } = useI18n();
   return (
     <div className={styles.ratingArea}>
       <div className={styles.ratingButtons}>
@@ -14,15 +16,15 @@ const RatingArea = ({ onRate }: RatingAreaProps) => {
           className={`${styles.ratingButton} ${styles.ratingAgain}`}
           onClick={() => onRate(1)}
         >
-          <span>Ще раз</span>
+          <span>{t('rating.again')}</span>
         </button>
 
         <button className={`${styles.ratingButton} ${styles.ratingHard}`} onClick={() => onRate(2)}>
-          <span>Складно</span>
+          <span>{t('rating.hard')}</span>
         </button>
 
         <button className={`${styles.ratingButton} ${styles.ratingGood}`} onClick={() => onRate(3)}>
-          <span>Знаю</span>
+          <span>{t('rating.good')}</span>
         </button>
       </div>
     </div>

@@ -1,0 +1,264 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.control {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.label {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+  font-weight: 620;
+  color: v.$ink;
+  margin-bottom: 7px;
+}
+
+.heading .label {
+  width: auto;
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.count {
+  color: v.$ink-muted;
+  font-size: 10px;
+}
+
+.combo {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  border: 1px solid v.$input-border;
+  border-radius: 9px;
+  background: v.$surface;
+  transition: border-color 0.15s;
+
+  &[data-focus-within] {
+    border-color: v.$focus;
+    outline: 2px solid v.$focus-ring;
+    outline-offset: 0;
+  }
+}
+
+.disabled .group {
+  border-color: v.$disabled-border;
+  background: v.$disabled-background;
+}
+
+.disabled .input {
+  color: v.$disabled-ink;
+  cursor: not-allowed;
+  -webkit-text-fill-color: v.$disabled-ink;
+}
+
+.disabled .toggle {
+  color: v.$disabled-ink;
+  cursor: not-allowed;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none !important;
+  background: transparent;
+  padding: 0 4px 0 13px;
+  color: v.$ink;
+  font-size: 13px;
+
+  &::placeholder {
+    color: v.$placeholder;
+  }
+}
+
+.toggle {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-right: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: v.$ink-muted;
+  cursor: pointer;
+
+  &[data-hovered] {
+    background: v.$surface-soft;
+    color: v.$ink;
+  }
+}
+
+.popover {
+  z-index: 30;
+  width: var(--trigger-width);
+  min-width: 220px;
+  max-width: min(420px, calc(100vw - 32px));
+  border: 1px solid v.$line;
+  border-radius: 11px;
+  background: v.$surface;
+  box-shadow: 0 14px 40px rgba(18, 47, 26, 0.16);
+  overflow: hidden;
+}
+
+.listBox {
+  max-height: 230px;
+  overflow-y: auto;
+  padding: 4px;
+  outline: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: v.$ink-secondary;
+  font-size: 12px;
+  outline: none;
+
+  &[data-focused],
+  &[data-hovered] {
+    background: v.$surface-soft;
+  }
+
+  &[data-focus-visible] {
+    outline: 2px solid v.$focus;
+    outline-offset: -2px;
+  }
+
+  &[data-selected] {
+    background: #f3faf4;
+    color: v.$green-dark;
+
+    .check {
+      opacity: 1;
+    }
+  }
+}
+
+.optionText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+
+  small {
+    color: v.$ink-muted;
+    font-size: 9px;
+  }
+}
+
+.check {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: v.$green;
+  opacity: 0;
+}
+
+.empty {
+  display: block;
+  padding: 12px 10px;
+  color: v.$ink-muted;
+  font-size: 12px;
+  text-align: center;
+}
+
+.selectedHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  color: v.$ink-muted;
+  font-size: 10px;
+}
+
+.tagGroup {
+  margin-top: 8px;
+  outline: none;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 5px 4px 10px;
+  border: 1px solid #cfe3d3;
+  border-radius: 999px;
+  background: v.$green-pale;
+  color: v.$green-dark;
+  font-size: 11px;
+  font-weight: 600;
+  outline: none;
+
+  &[data-focus-visible] {
+    outline: 2px solid v.$focus;
+    outline-offset: 2px;
+  }
+
+  &[data-selected] {
+    background: #d5eddb;
+  }
+}
+
+.tagRemove {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  cursor: pointer;
+
+  &[data-hovered] {
+    background: rgba(8, 120, 58, 0.12);
+  }
+}
+
+@include m.mobile {
+  .popover {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .input {
+    font-size: 16px;
+  }
+}

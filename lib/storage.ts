@@ -21,6 +21,13 @@ function isWord(value: unknown): value is Word {
     && typeof value.id === 'string'
     && typeof value.front === 'string'
     && typeof value.back === 'string'
+    && (value.transcription === undefined || typeof value.transcription === 'string')
+    && (value.frontLanguage === undefined
+      || value.frontLanguage === null
+      || typeof value.frontLanguage === 'string')
+    && (value.backLanguage === undefined
+      || value.backLanguage === null
+      || typeof value.backLanguage === 'string')
     && (value.level === null || isReviewLevel(value.level))
     && (value.lastSeen === null || typeof value.lastSeen === 'string')
     && (value.hidden === undefined || typeof value.hidden === 'boolean');
@@ -33,7 +40,9 @@ function isDeck(value: unknown): value is Deck {
     && typeof value.createdAt === 'string'
     && Array.isArray(value.words)
     && value.words.every(isWord)
-    && (value.source === undefined || typeof value.source === 'string');
+    && (value.source === undefined || typeof value.source === 'string')
+    && (value.frontLanguage === undefined || typeof value.frontLanguage === 'string')
+    && (value.backLanguage === undefined || typeof value.backLanguage === 'string');
 }
 
 function isDeckArray(value: unknown): value is Deck[] {

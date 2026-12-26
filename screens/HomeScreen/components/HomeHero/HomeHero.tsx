@@ -1,5 +1,6 @@
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
+import { useI18n } from '@/shared/i18n';
 
 import styles from '../../HomeScreen.module.scss';
 
@@ -8,25 +9,26 @@ type HomeHeroProps = {
 };
 
 const HomeHero = ({ onCreateDeck }: HomeHeroProps) => {
+  const { t } = useI18n();
   return (
     <section className={styles.heroRow}>
       <div className={styles.heroCopy}>
         <p className='eyebrow'>
           <span className={styles.eyebrowDot} />
-          ТВОЯ ЛЕКСИКА. ТВОЇ ПРАВИЛА.
+          {t('home.hero.eyebrow')}
         </p>
 
         <h1>
-          Слова, що залишаються <span>з тобою.</span>
+          {t('home.hero.titlePrefix')}<span>{t('home.hero.titleAccent')}</span>
         </h1>
 
         <p className={styles.heroText}>
-          Збирай власні колоди, вчися у своєму темпі та повертайся до слів навіть без інтернету.
+          {t('home.hero.text')}
         </p>
 
         <Button variant='primary' className={styles.heroCta} onClick={onCreateDeck}>
           <Icon name='plus' size={18} />
-          Створити колоду
+          {t('home.hero.cta')}
         </Button>
       </div>
 
@@ -52,7 +54,7 @@ const HomeHero = ({ onCreateDeck }: HomeHeroProps) => {
           <span className={styles.artPhonetic}>/ˈwɒn.dər/</span>
 
           <span className={styles.artHint}>
-            побачити переклад <span>↗</span>
+            {t('home.hero.artHint')} <span>↗</span>
           </span>
         </div>
 

@@ -2,7 +2,7 @@
 @use '@/styles/mixins' as m;
 
 .emptyWords {
-  padding: 48px 20px 51px;
+  padding: 32px 16px;
   text-align: center;
   display: flex;
   align-items: center;
@@ -10,27 +10,22 @@
 }
 
 .emptyWords h3 {
-  margin: 14px 0 2px;
+  margin: 10px 0 4px;
   font-size: 16px;
   letter-spacing: -0.025em;
 }
 
 .emptyWords p {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   color: v.$ink-muted;
   font-size: 12px;
   max-width: 340px;
-}
-
-.emptyWords button {
-  min-height: 42px;
 }
 
 @include m.tablet {
   .emptyWords {
     background: v.$surface;
     border: 1px dashed v.$line-dashed;
-    border-radius: 14px;
-    padding: 37px 16px;
+    border-radius: v.$radius;
   }
 }

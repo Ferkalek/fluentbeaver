@@ -2,37 +2,37 @@
 @use '@/styles/mixins' as m;
 
 .formError {
-  font-size: 11px;
+  font-size: 12px;
   color: v.$red;
   background: v.$red-background;
-  border-radius: 8px;
-  padding: 9px 11px;
+  border-radius: v.$radius;
+  padding: 10px;
   margin: 10px 0 0;
 }
 
 .tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 5px;
+  gap: 4px;
   padding: 4px;
   margin: 0 0 16px;
   border: 1px solid v.$line-soft;
-  border-radius: 11px;
+  border-radius: v.$radius;
   background: v.$tabs-background;
 }
 
 .tab {
-  min-height: 39px;
+  min-height: 38px;
   padding: 0 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 10px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: v.$radius;
   background: transparent;
   color: v.$ink-secondary;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 
@@ -46,13 +46,13 @@
 
 .formInput {
   width: 100%;
-  height: 46px;
+  height: 44px;
   border: 1px solid v.$input-border;
-  border-radius: 9px;
-  padding: 0 13px;
+  border-radius: v.$radius;
+  padding: 0 10px;
   background: v.$surface;
   color: v.$ink;
-  font-size: 13px;
+  font-size: 12px;
   transition: border-color 0.15s;
 
   &::placeholder {
@@ -61,12 +61,21 @@
 
   &:focus {
     border-color: v.$focus;
-    outline: 2px solid v.$focus-ring !important;
+    outline: 1px solid v.$focus-ring !important;
     outline-offset: 0;
   }
 
   &[aria-invalid='true'] {
     border-color: v.$red-border;
+  }
+
+  &:disabled {
+    border-color: v.$disabled-border;
+    background: v.$disabled-background;
+    color: v.$disabled-ink;
+    cursor: not-allowed;
+    opacity: 1;
+    -webkit-text-fill-color: v.$disabled-ink;
   }
 }
 
@@ -78,13 +87,13 @@
 
 .formSelect {
   width: 100%;
-  height: 46px;
+  height: 44px;
   border: 1px solid v.$input-border;
-  border-radius: 9px;
-  padding: 0 38px 0 13px;
+  border-radius: v.$radius;
+  padding: 0 40px 0 12px;
   background: v.$surface;
   color: v.$ink;
-  font-size: 13px;
+  font-size: 12px;
   font-family: inherit;
   appearance: none;
   cursor: pointer;
@@ -95,7 +104,7 @@
   &:focus-visible,
   &:active {
     border-color: v.$focus;
-    outline: 2px solid v.$focus-ring !important;
+    outline: 1px solid v.$focus-ring !important;
     outline-offset: 0;
     background-color: v.$surface;
     box-shadow: none;
@@ -104,6 +113,15 @@
 
   &[aria-invalid='true'] {
     border-color: v.$red-border;
+  }
+
+  &:disabled {
+    border-color: v.$disabled-border;
+    background: v.$disabled-background;
+    color: v.$disabled-ink;
+    cursor: not-allowed;
+    opacity: 1;
+    -webkit-text-fill-color: v.$disabled-ink;
   }
 }
 
@@ -120,21 +138,21 @@
 
 .formLabel {
   font-size: 12px;
-  font-weight: 620;
-  margin-bottom: 7px;
+  font-weight: 600;
+  margin-bottom: 8px;
 }
 
 .formTextarea {
   width: 100%;
   height: auto;
   min-height: 148px;
-  padding: 12px 13px;
+  padding: 10px;
   color: v.$ink;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.55;
   font-family: inherit;
   border: 1px solid v.$input-border;
-  border-radius: 9px;
+  border-radius: v.$radius;
   background: v.$surface;
   resize: vertical;
   transition: border-color 0.15s;
@@ -145,7 +163,7 @@
 
   &:focus {
     border-color: v.$focus;
-    outline: 2px solid v.$focus-ring !important;
+    outline: 1px solid v.$focus-ring !important;
     outline-offset: 0;
   }
 
@@ -158,7 +176,7 @@
   font-size: 10px;
   line-height: 1.5;
   color: v.$hint;
-  margin: 7px 0 0;
+  margin: 10px 0 0;
 }
 
 .formHintWithIcon {
@@ -178,7 +196,7 @@
   height: 1px;
   background: v.$line-soft;
   position: relative;
-  margin: 24px 0 20px;
+  margin: 20px 0;
 
   span {
     position: absolute;
@@ -208,6 +226,160 @@
   }
 }
 
+.select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.selectTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 46px;
+  padding: 0 12px 0 13px;
+  border: 1px solid v.$input-border;
+  border-radius: v.$radius;
+  background: v.$surface;
+  color: v.$ink;
+  font-size: 13px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+
+  &[data-focused],
+  &[data-focus-visible] {
+    border-color: v.$focus;
+    outline: 1px solid v.$focus-ring;
+    outline-offset: 0;
+  }
+
+  &[data-disabled] {
+    border-color: v.$disabled-border;
+    background: v.$disabled-background;
+    color: v.$disabled-ink;
+    cursor: not-allowed;
+  }
+
+  &[data-invalid] {
+    border-color: v.$red-border;
+  }
+
+  .selectCheck {
+    display: none;
+  }
+}
+
+.selectValue {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selectPopover {
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: var(--trigger-width);
+  min-width: 220px;
+  max-width: min(420px, calc(100vw - 32px));
+  border: 1px solid v.$line;
+  border-radius: v.$radius;
+  background: v.$surface;
+  box-shadow: 0 14px 40px rgba(18, 47, 26, 0.16);
+  overflow: hidden;
+}
+
+.selectSearch {
+  padding: 8px;
+  border-bottom: 1px solid v.$line-soft;
+}
+
+.selectSearchInput {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid v.$input-border;
+  border-radius: v.$radius;
+  outline: none;
+  background: v.$surface;
+  color: v.$ink;
+  font-size: 13px;
+  font-family: inherit;
+
+  &:focus {
+    border-color: v.$focus;
+    outline: 1px solid v.$focus-ring;
+    outline-offset: 0;
+  }
+
+  &::placeholder {
+    color: v.$placeholder;
+  }
+}
+
+.selectListBox {
+  max-height: 230px;
+  overflow-y: auto;
+  padding: 4px;
+  outline: none;
+}
+
+.selectOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 9px;
+  border-radius: v.$radius;
+  color: v.$ink-secondary;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+
+  &[data-focused],
+  &[data-hovered] {
+    background: v.$surface-soft;
+  }
+
+  &[data-focus-visible] {
+    outline: 2px solid v.$focus;
+    outline-offset: -2px;
+  }
+
+  &[data-selected] {
+    background: #f3faf4;
+    color: v.$green-dark;
+
+    .selectCheck {
+      opacity: 1;
+    }
+  }
+}
+
+.selectCheck {
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-left: auto;
+  color: v.$green;
+  opacity: 0;
+}
+
+.selectEmpty {
+  display: block;
+  padding: 12px 10px;
+  color: v.$ink-muted;
+  font-size: 12px;
+  text-align: center;
+}
+
 @include m.mobile {
   .formDivider {
     margin: 22px 0 18px;
@@ -220,11 +392,15 @@
       flex: 1;
     }
   }
+
+  .selectPopover {
+    max-width: calc(100vw - 24px);
+  }
 }
 
 @media (hover: none) and (pointer: coarse) {
   .formInput,
-  .formSelect,
+  .selectSearchInput,
   .formTextarea {
     font-size: 16px;
   }

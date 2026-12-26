@@ -2,6 +2,7 @@ import { useState, type KeyboardEvent } from 'react';
 import { BackLink } from '@/shared/components/BackLink/BackLink';
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
+import { useI18n } from '@/shared/i18n';
 import styles from '../../DeckDetailScreen.module.scss';
 
 type DeckHeaderProps = {
@@ -23,6 +24,7 @@ const DeckHeader = ({
   onBeginStudy,
   onRename,
 }: DeckHeaderProps) => {
+  const { t } = useI18n();
   const [editing, setEditing] = useState(false);
   const [draftName, setDraftName] = useState(deckName);
 
@@ -66,7 +68,7 @@ const DeckHeader = ({
 
       <div className={styles.detailHeading}>
         <div className={styles.detailHeadingCopy}>
-          <p className='eyebrow section-eyebrow'>КОЛОДА</p>
+          <p className='eyebrow section-eyebrow'>{t('deck.eyebrow')}</p>
 
           <div className={styles.detailTitleRow}>
             {editing ? (
@@ -78,15 +80,15 @@ const DeckHeader = ({
                   onKeyDown={handleTitleKeyDown}
                   onFocus={(event) => event.currentTarget.select()}
                   autoFocus
-                  aria-label='Назва колоди'
+                  aria-label={t('deckCard.nameAria')}
                   maxLength={70}
                 />
 
                 <button
                   type='button'
                   className={`icon-button ${styles.titleDoneButton}`}
-                  aria-label='Зберегти назву'
-                  title='Зберегти'
+                  aria-label={t('deckCard.saveAria')}
+                  title={t('common.save')}
                   disabled={!draftName.trim()}
                   onClick={saveName}
                 >
@@ -96,8 +98,8 @@ const DeckHeader = ({
                 <button
                   type='button'
                   className={`icon-button ${styles.titleCloseButton}`}
-                  aria-label='Скасувати редагування'
-                  title='Скасувати'
+                  aria-label={t('deckCard.cancelAria')}
+                  title={t('common.cancel')}
                   onClick={cancelEditing}
                 >
                   <Icon name='close' size={18} />
@@ -110,8 +112,8 @@ const DeckHeader = ({
                 <button
                   type='button'
                   className={`icon-button ${styles.titleEditButton}`}
-                  aria-label={`Редагувати назву колоди ${deckName}`}
-                  title='Редагувати назву'
+                  aria-label={t('deckCard.editAria', { name: deckName })}
+                  title={t('deckCard.editTitle')}
                   onClick={startEditing}
                 >
                   <Icon name='pencil' size={17} />
@@ -120,18 +122,18 @@ const DeckHeader = ({
             )}
           </div>
 
-          <p className={styles.detailSubtitle}>{wordCount} слів і фраз у цій колоді</p>
+          <p className={styles.detailSubtitle}>{t('deck.subtitle', { count: wordCount })}</p>
         </div>
 
         <div className={styles.detailActions}>
           <Button variant='outline' onClick={onAddWord}>
             <Icon name='plus' size={18} />
-            Додати словa
+            {t('deck.addWord')}
           </Button>
 
           <Button variant='primary' disabled={!canBeginStudy} onClick={onBeginStudy}>
             <Icon name='trainer' size={18} />
-            Почати навчання
+            {t('deck.begin')}
           </Button>
         </div>
       </div>

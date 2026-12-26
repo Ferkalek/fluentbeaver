@@ -1,8 +1,12 @@
 import { DAY_MS } from './constants';
 import { newId } from './ids';
+import { DEFAULT_UI_LOCALE, translate, type UiLocale } from './i18n';
 import type { Word } from './types';
 
-export function parseVocabularyText(input: string): { words: Word[]; errors: string[] } {
+export function parseVocabularyText(
+  input: string,
+  locale: UiLocale = DEFAULT_UI_LOCALE,
+): { words: Word[]; errors: string[] } {
   const words: Word[] = [];
   const errors: string[] = [];
   const separator = /\s+[-–]\s+|[—–]|:|;| {2,}|\t+/;
@@ -13,21 +17,23 @@ export function parseVocabularyText(input: string): { words: Word[]; errors: str
 
     const match = separator.exec(line);
     if (!match) {
-      errors.push(`Рядок ${index + 1}: не знайдено роздільник між словом і перекладом.`);
+      errors.push(translate(locale, 'vocab.errorLineSeparator', { line: index + 1 }));
       return;
     }
 
     const front = line.slice(0, match.index).trim();
     const back = line.slice(match.index + match[0].length).trim();
     if (!front || !back) {
-      errors.push(`Рядок ${index + 1}: слово й переклад мають бути заповнені.`);
+      errors.push(translate(locale, 'vocab.errorLineSides', { line: index + 1 }));
       return;
     }
 
     words.push({ id: newId(), front, back, level: null, lastSeen: null });
   });
 
-  if (!words.length && !errors.length) errors.push('Додай хоча б один непорожній рядок зі словом і перекладом.');
+  if (!words.length && !errors.length) {
+    errors.push(translate(locale, 'vocab.errorEmpty'));
+  }
   return { words, errors };
 }
 

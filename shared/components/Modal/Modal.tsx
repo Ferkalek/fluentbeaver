@@ -1,16 +1,21 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import { Icon } from '@/shared/components/Icon/Icon';
+import { useI18n } from '@/shared/i18n';
 import styles from './Modal.module.scss';
 
 type ModalProps = {
   titleId: string;
   eyebrow: string;
   title: string;
+  titleMeta?: ReactNode;
   onClose: () => void;
   children: ReactNode;
 };
 
-export function Modal({ titleId, eyebrow, title, onClose, children }: ModalProps) {
+export function Modal({ titleId, eyebrow, title, titleMeta, onClose, children }: ModalProps) {
+  const { t } = useI18n();
   return (
     <div
       className={styles.modalBackdrop}
@@ -28,11 +33,12 @@ export function Modal({ titleId, eyebrow, title, onClose, children }: ModalProps
           <div>
             <p className='eyebrow section-eyebrow'>{eyebrow}</p>
             <h2 id={titleId}>{title}</h2>
+            {titleMeta}
           </div>
           <button
             className={`icon-button ${styles.modalClose}`}
             onClick={onClose}
-            aria-label='Закрити'
+            aria-label={t('common.close')}
           >
             <Icon name='close' size={20} />
           </button>

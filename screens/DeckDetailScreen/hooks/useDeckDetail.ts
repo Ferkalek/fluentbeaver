@@ -1,11 +1,17 @@
 import { useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { useApp } from '@/shared/components/AppShell/AppProvider';
+import {
+  removeWordFromDeck,
+  reorderDeckWords,
+  updateDeckLanguages as updateDeckLanguagesInDecks,
+} from '@/lib/decks';
 import { setWordHidden } from '@/lib/study';
+import { useLocaleRouter } from '@/shared/navigation';
 
 export function useDeckDetail() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
+  const router = useLocaleRouter();
 
   const { decks, setDecks, ready, beginStudy } = useApp();
 
@@ -28,16 +34,7 @@ export function useDeckDetail() {
   function removeWord(wordId: string) {
     if (!deck) return;
 
-    setDecks((current) =>
-      current.map((item) =>
-        item.id === deck.id
-          ? {
-              ...item,
-              words: item.words.filter((word) => word.id !== wordId),
-            }
-          : item,
-      ),
-    );
+    setDecks((current) => removeWordFromDeck(current, deck.id, wordId));
   }
 
   function toggleWordHidden(wordId: string) {
@@ -55,12 +52,24 @@ export function useDeckDetail() {
     );
   }
 
+  function reorderWords(wordIds: string[]) {
+    if (!deck) return;
+
+    setDecks((current) => reorderDeckWords(current, deck.id, wordIds));
+  }
+
   function renameDeck(name: string) {
     if (!deck) return;
 
     setDecks((current) =>
       current.map((item) => (item.id === deck.id ? { ...item, name } : item)),
     );
+  }
+
+  function updateDeckLanguages(frontLanguage: string | null, backLanguage: string | null) {
+    if (!deck) return;
+
+    setDecks((current) => updateDeckLanguagesInDecks(current, deck.id, frontLanguage, backLanguage));
   }
 
   function goBack() {
@@ -73,7 +82,9 @@ export function useDeckDetail() {
     goBack,
     beginStudySession,
     removeWord,
+    reorderWords,
     toggleWordHidden,
     renameDeck,
+    updateDeckLanguages,
   };
 }

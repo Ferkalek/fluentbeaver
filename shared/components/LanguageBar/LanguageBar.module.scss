@@ -1,0 +1,60 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.languageBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+  padding: 10px;
+  border: 1px solid v.$line;
+  border-radius: v.$radius;
+  background: v.$surface;
+}
+
+.languageSummary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: v.$ink-secondary;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.languageSummary svg {
+  color: v.$green;
+  flex: none;
+}
+
+.languageActions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.languageActions .languageIconButton {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  color: v.$ink-muted;
+}
+
+.languageActions .languageIconButton:hover {
+  background: v.$green-pale;
+  color: v.$green;
+}
+
+.languageFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+@include m.mobile {
+  .languageFields {
+    grid-template-columns: 1fr;
+  }
+}

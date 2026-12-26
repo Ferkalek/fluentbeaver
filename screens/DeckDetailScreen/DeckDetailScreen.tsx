@@ -4,14 +4,24 @@ import { useApp } from '@/shared/components/AppShell/AppProvider';
 import { useDeckDetail } from './hooks/useDeckDetail';
 import { useWordModal } from './hooks/useWordModal';
 
+import { LanguageBar } from '@/shared/components/LanguageBar/LanguageBar';
 import { WordModal } from '@/shared/components/WordModal/WordModal';
+import WordTable from '@/shared/components/WordTable/WordTable';
 
 import DeckHeader from './components/DeckHeader/DeckHeader';
-import WordList from './components/WordList/WordList';
 
 const DeckDetailScreen = () => {
-  const { deck, ready, goBack, beginStudySession, removeWord, toggleWordHidden, renameDeck } =
-    useDeckDetail();
+  const {
+    deck,
+    ready,
+    goBack,
+    beginStudySession,
+    removeWord,
+    reorderWords,
+    toggleWordHidden,
+    renameDeck,
+    updateDeckLanguages,
+  } = useDeckDetail();
 
   const { openCreateDeck } = useApp();
   const wordModal = useWordModal({ deck });
@@ -31,11 +41,24 @@ const DeckDetailScreen = () => {
           onRename={renameDeck}
         />
 
-        <WordList
+        <LanguageBar
+          frontLanguage={deck.frontLanguage}
+          backLanguage={deck.backLanguage}
           words={deck.words}
+          onSave={updateDeckLanguages}
+        />
+
+        <WordTable
+          words={deck.words}
+          frontLanguage={deck.frontLanguage}
+          backLanguage={deck.backLanguage}
+          searchable
+          sortable
+          draggable
+          onReorder={reorderWords}
           onEdit={wordModal.openEditWord}
-          onDelete={removeWord}
-          onToggleHidden={toggleWordHidden}
+          onDelete={(word) => removeWord(word.id)}
+          onToggleHidden={(word) => toggleWordHidden(word.id)}
           onAddWord={() => openCreateDeck({ deckId: deck.id })}
         />
       </section>
@@ -57,10 +80,14 @@ const DeckDetailScreen = () => {
           decks={wordModal.decks}
           destinationDeckId={wordModal.destinationDeckId}
           newDeckName={wordModal.newDeckName}
+          wordFrontLanguage={wordModal.wordFrontLanguage}
+          wordBackLanguage={wordModal.wordBackLanguage}
+          languageMismatch={wordModal.languageMismatch}
           onFrontChange={wordModal.changeWordFront}
           onBackChange={wordModal.changeWordBack}
           onDestinationChange={wordModal.changeDestinationDeck}
           onNewDeckNameChange={wordModal.changeNewDeckName}
+          onLanguagesChange={wordModal.changeWordLanguages}
           onSave={wordModal.saveWord}
           onClose={wordModal.closeModal}
         />

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useI18n } from '@/shared/i18n';
 import type { Word } from '@/lib/types';
 import { parseCsv } from '@/lib/csv';
 import { parseVocabularyText, toWords } from '@/lib/vocabulary-import';
@@ -6,6 +7,7 @@ import { parseVocabularyText, toWords } from '@/lib/vocabulary-import';
 export type ImportMethod = 'google' | 'text';
 
 export function useDeckImport() {
+  const { t, locale } = useI18n();
   const [sheetUrl, setSheetUrl] = useState('');
   const [importMethod, setImportMethod] = useState<ImportMethod>('google');
   const [vocabularyText, setVocabularyText] = useState('');
@@ -32,19 +34,21 @@ export function useDeckImport() {
     setTextImportError('');
   }
 
-  async function importSheet() {
+  async function importSheet(): Promise<Word[] | null> {
     setImportError('');
     setPreviewWords([]);
 
     if (!sheetUrl.trim()) {
-      setImportError('Додайте посилання на Google Таблицю.');
-      return;
+      setImportError(t('import.errorUrlMissing'));
+      return null;
     }
 
     setLoadingImport(true);
 
     try {
-      const response = await fetch(`/api/sheets?url=${encodeURIComponent(sheetUrl.trim())}`);
+      const response = await fetch(
+        `/api/sheets?url=${encodeURIComponent(sheetUrl.trim())}&locale=${locale}`,
+      );
 
       const payload = (await response.json()) as {
         csv?: string;
@@ -52,35 +56,38 @@ export function useDeckImport() {
       };
 
       if (!response.ok || !payload.csv) {
-        throw new Error(payload.error || 'Не вдалося завантажити таблицю.');
+        throw new Error(payload.error || t('import.errorLoad'));
       }
 
       const words = toWords(parseCsv(payload.csv));
 
       if (!words.length) {
-        throw new Error('У таблиці не знайдено рядків із двома заповненими стовпчиками.');
+        throw new Error(t('import.errorEmpty'));
       }
 
       setPreviewWords(words);
+      return words;
     } catch (error) {
-      setImportError(error instanceof Error ? error.message : 'Не вдалося завантажити таблицю.');
+      setImportError(error instanceof Error ? error.message : t('import.errorLoad'));
+      return null;
     } finally {
       setLoadingImport(false);
     }
   }
 
-  function importTextList() {
-    const result = parseVocabularyText(vocabularyText);
+  function importTextList(): Word[] | null {
+    const result = parseVocabularyText(vocabularyText, locale);
 
     setPreviewWords([]);
 
     if (result.errors.length) {
       setTextImportError(result.errors.slice(0, 4).join('\n'));
-      return;
+      return null;
     }
 
     setPreviewWords(result.words);
     setTextImportError('');
+    return result.words;
   }
 
   function resetImport() {
@@ -93,12 +100,22 @@ export function useDeckImport() {
     setLoadingImport(false);
   }
 
+  function applyTranscriptions(updates: Map<string, string>) {
+    if (!updates.size) return;
+    setPreviewWords((current) =>
+      current.map((word) => {
+        const transcription = updates.get(word.id);
+        return transcription ? { ...word, transcription } : word;
+      }),
+    );
+  }
+
   function clearImportError() {
     setImportError('');
   }
 
   function requireTextPreview() {
-    setTextImportError('Спочатку розбери список і перевір рядки.');
+    setTextImportError(t('import.errorParseFirst'));
   }
 
   return {
@@ -116,6 +133,7 @@ export function useDeckImport() {
     importSheet,
     importTextList,
     resetImport,
+    applyTranscriptions,
     clearImportError,
     requireTextPreview,
   };

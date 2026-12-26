@@ -85,7 +85,7 @@
 .flashcard {
   min-height: 330px;
   border: 1px solid v.$line;
-  border-radius: 18px;
+  border-radius: v.$radius-lg;
   background: v.$surface;
   padding: 30px;
   display: flex;
@@ -130,6 +130,11 @@
   border-color: #b9d1be;
 }
 
+.flashcard:focus-visible {
+  outline: 2px solid v.$focus;
+  outline-offset: 3px;
+}
+
 .flashcard.isRevealed {
   background: v.$surface;
   border-color: #c9dfcc;
@@ -147,6 +152,37 @@
   align-items: center;
   flex-direction: column;
   gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.flashcardWordLine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.flashcardSound {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+
+.flashcardSoundSmall {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+.flashcardOriginalLine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 11px;
 }
 
 .flashcard strong {
@@ -155,7 +191,6 @@
   letter-spacing: -0.055em;
   font-weight: 600;
   text-align: center;
-  margin: 26px 0 0;
   overflow-wrap: anywhere;
 }
 
@@ -176,7 +211,6 @@
 }
 
 .flashcardOriginal {
-  margin-top: 11px;
   color: #7b8b7e;
   font-size: 13px;
 }
@@ -196,8 +230,6 @@
 
 .revealButton {
   align-self: center;
-  min-height: 48px;
-  padding: 0 22px;
   margin: 0 auto;
 }
 
@@ -205,7 +237,7 @@
   width: 46px;
   min-height: 46px;
   padding: 0;
-  border-radius: 12px;
+  border-radius: v.$radius;
 }
 
 .ratingTip {
@@ -229,7 +261,7 @@
 .ratingButton {
   height: 44px;
   border: 1px solid v.$line;
-  border-radius: 12px;
+  border-radius: v.$radius;
   background: v.$surface;
   display: flex;
   align-items: center;
@@ -276,14 +308,14 @@
 }
 
 .finishedMark {
-  width: 58px;
-  height: 58px;
-  border-radius: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
   display: grid;
   place-items: center;
   background: v.$green-pale;
   color: v.$green-bright;
-  margin-bottom: 23px;
+  margin-bottom: 20px;
 }
 
 .studyFinished h1 {
@@ -354,7 +386,7 @@
 
   .revealButton {
     min-height: 44px;
-    padding: 0 15px;
+    padding: 0 16px;
     font-size: 12px;
   }
 

@@ -1,12 +1,13 @@
 @use '@/styles/variables' as v;
 
 .button {
-  min-height: 46px;
-  padding: 0 17px;
+  height: 44px;
+  min-width: fit-content;
+  padding: 0 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 10px;
   border: 1px solid transparent;
   border-radius: 999px;
   font-weight: 600;

@@ -1,3 +1,5 @@
+@use '@/styles/variables' as v;
+
 .fieldLabelGap {
   margin-top: 17px;
 }
@@ -10,4 +12,9 @@
 
 .newDeckInput {
   margin-top: 8px;
+}
+
+.languageMismatch {
+  font-size: 11px;
+  line-height: 1.45;
 }

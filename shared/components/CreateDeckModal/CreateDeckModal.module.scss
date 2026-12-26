@@ -23,9 +23,35 @@
 .modeButton {
   flex: none;
   white-space: nowrap;
-  border-radius: 9px;
+  border-radius: v.$radius;
   padding: 0 14px;
   font-size: 12px;
+}
+
+.titleLanguages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  color: v.$ink-secondary;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.titleLanguages > span[aria-hidden='true'] {
+  color: v.$ink-muted;
+}
+
+.languageRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.languageMismatch {
+  font-size: 11px;
+  line-height: 1.45;
 }
 
 .importField {
@@ -38,9 +64,9 @@
 }
 
 .importButton {
-  min-height: 46px;
-  padding: 0 14px;
-  font-size: 11px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 12px;
 }
 
 .importPreview {
@@ -49,9 +75,9 @@
   align-items: flex-start;
   border: 1px solid #dcebdd;
   background: #f5faf5;
-  border-radius: 10px;
-  padding: 11px;
-  margin-top: 13px;
+  border-radius: v.$radius;
+  padding: 10px;
+  margin-top: 10px;
 
   & strong,
   & small {
@@ -59,7 +85,7 @@
   }
 
   & strong {
-    font-size: 11px;
+    font-size: 12px;
     color: #376343;
   }
 
@@ -121,6 +147,10 @@
 }
 
 @include m.mobile {
+  .languageRow {
+    grid-template-columns: 1fr;
+  }
+
   .destinationRow {
     align-items: stretch;
   }

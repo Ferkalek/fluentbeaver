@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useId, useState, type FormEvent } from 'react';
-import { useRouter } from 'next/navigation';
+import { useI18n } from '@/shared/i18n';
+import { useLocaleRouter } from '@/shared/navigation';
 import { useApp } from '@/shared/components/AppShell/AppProvider';
 import { Button } from '@/shared/components/Button/Button';
 import EmptyWords from '@/shared/components/EmptyWords/EmptyWords';
@@ -17,7 +18,8 @@ type TrainerModalProps = {
 };
 
 export function TrainerModal({ onClose }: TrainerModalProps) {
-  const router = useRouter();
+  const router = useLocaleRouter();
+  const { t } = useI18n();
   const { decks, beginStudy, openCreateDeck } = useApp();
 
   const titleId = useId();
@@ -56,28 +58,31 @@ export function TrainerModal({ onClose }: TrainerModalProps) {
   }
 
   return (
-    <Modal titleId={titleId} eyebrow='НАВЧАННЯ' title='Тренажер' onClose={onClose}>
+    <Modal
+      titleId={titleId}
+      eyebrow={t('trainer.eyebrow')}
+      title={t('trainer.title')}
+      onClose={onClose}
+    >
       {selectedDeck ? (
         <form onSubmit={startTraining}>
-          <FormLabel htmlFor={selectId}>Оберіть колоду</FormLabel>
+          <FormLabel htmlFor={selectId}>{t('trainer.selectLabel')}</FormLabel>
           <FormSelect
             id={selectId}
             value={selectedDeck.id}
-            onChange={(event) => setSelectedDeckId(event.target.value)}
-          >
-            {decksWithWords.map((deck) => (
-              <option key={deck.id} value={deck.id}>
-                {deck.name}
-              </option>
-            ))}
-          </FormSelect>
-          <FormHint>У списку лише колоди, у яких уже є слова.</FormHint>
+            onChange={setSelectedDeckId}
+            options={decksWithWords.map((deck) => ({
+              value: deck.id,
+              label: deck.name,
+            }))}
+          />
+          <FormHint>{t('trainer.hint')}</FormHint>
           <FormActions>
             <Button type='button' variant='outline' onClick={onClose}>
-              Скасувати
+              {t('common.cancel')}
             </Button>
             <Button type='submit' variant='primary'>
-              Почати навчання
+              {t('trainer.start')}
               <Icon name='arrow' size={17} />
             </Button>
           </FormActions>

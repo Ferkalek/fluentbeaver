@@ -1,0 +1,35 @@
+@use '@/styles/variables' as v;
+
+.selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid v.$line-soft;
+  border-radius: 10px;
+  background: v.$surface-soft;
+}
+
+.option {
+  min-width: 27px;
+  height: 28px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: v.$ink-muted;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.option:hover {
+  color: v.$green;
+}
+
+.active,
+.active:hover {
+  background: v.$green;
+  color: v.$surface;
+}

@@ -14,7 +14,16 @@ import {
 import { SHELL_CACHE_NAME } from '@/lib/constants';
 import { startStudy } from '@/lib/study';
 import { loadDecks, saveDecks } from '@/lib/storage';
+import {
+  DEFAULT_LANGUAGE_SETTINGS,
+  addEnabledLanguage as addLanguageToSettings,
+  createDefaultLanguageSettings,
+  loadLanguageSettings,
+  saveLanguageSettings,
+  type LanguageSettings,
+} from '@/lib/language-settings';
 import type { Deck } from '@/lib/types';
+import type { UiLocale } from '@/lib/i18n';
 
 export type StudySession = {
   deckId: string;
@@ -30,6 +39,7 @@ export type CreateDeckOptions = {
 };
 
 type AppContextValue = {
+  locale: UiLocale;
   decks: Deck[];
   setDecks: Dispatch<SetStateAction<Deck[]>>;
   ready: boolean;
@@ -50,6 +60,12 @@ type AppContextValue = {
   studySession: StudySession | null;
   setStudySession: Dispatch<SetStateAction<StudySession | null>>;
   beginStudy: (deckId: string) => boolean;
+  languageSettings: LanguageSettings;
+  setLanguageSettings: Dispatch<SetStateAction<LanguageSettings>>;
+  enableLanguage: (code: string) => void;
+  settingsOpen: boolean;
+  openSettings: () => void;
+  closeSettings: () => void;
 };
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -75,7 +91,7 @@ export function useApp() {
   return context;
 }
 
-export function AppProvider({ children }: { children: ReactNode }) {
+export function AppProvider({ children, locale }: { children: ReactNode; locale: UiLocale }) {
   const [decks, setDecks] = useState<Deck[]>([]);
   const [ready, setReady] = useState(false);
   const [installInstructionsOpen, setInstallInstructionsOpen] = useState(false);
@@ -83,12 +99,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [createDeckTargetId, setCreateDeckTargetId] = useState<string | null>(null);
   const [createDeckMode, setCreateDeckMode] = useState<'new' | null>(null);
   const [studySession, setStudySession] = useState<StudySession | null>(null);
+  const [languageSettings, setLanguageSettings] =
+    useState<LanguageSettings>(DEFAULT_LANGUAGE_SETTINGS);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<Event | null>(null);
   const [installed, setInstalled] = useState(false);
-  const [waitingRegistration, setWaitingRegistration] =
-    useState<ServiceWorkerRegistration | null>(null);
+  const [waitingRegistration, setWaitingRegistration] = useState<ServiceWorkerRegistration | null>(
+    null,
+  );
   const online = useSyncExternalStore(subscribeOnline, getOnlineSnapshot, getOnlineServerSnapshot);
   const loadedDecks = useRef<Deck[] | null>(null);
+  const loadedLanguageSettings = useRef<LanguageSettings | null>(null);
   const reloading = useRef(false);
 
   useEffect(() => {
@@ -96,6 +117,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (!loadedDecks.current) {
       loadedDecks.current = loadDecks(localStorage);
       setDecks(loadedDecks.current);
+    }
+    if (!loadedLanguageSettings.current) {
+      const stored = loadLanguageSettings(localStorage);
+      const initial = stored.setupComplete
+        ? stored
+        : createDefaultLanguageSettings(
+            navigator.languages?.length ? navigator.languages : [navigator.language],
+          );
+      if (!stored.setupComplete) saveLanguageSettings(localStorage, initial);
+      loadedLanguageSettings.current = initial;
+      setLanguageSettings(initial);
     }
     setReady(true);
     setInstalled(
@@ -155,11 +187,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             const watchInstalling = (worker: ServiceWorker | null) => {
               if (!worker) return;
               const onStateChange = () => {
-                if (
-                  active &&
-                  worker.state === 'installed' &&
-                  registration?.waiting === worker
-                ) {
+                if (active && worker.state === 'installed' && registration?.waiting === worker) {
                   setWaitingRegistration(registration);
                 }
               };
@@ -212,6 +240,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (ready && decks !== loadedDecks.current) saveDecks(localStorage, decks);
   }, [decks, ready]);
 
+  useEffect(() => {
+    if (
+      ready &&
+      loadedLanguageSettings.current &&
+      languageSettings !== loadedLanguageSettings.current
+    ) {
+      saveLanguageSettings(localStorage, languageSettings);
+    }
+  }, [languageSettings, ready]);
+
   function beginStudy(deckId: string) {
     const deck = decks.find((item) => item.id === deckId);
     if (!deck?.words.length) return false;
@@ -263,9 +301,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setInstallInstructionsOpen(false);
   }
 
+  function enableLanguage(code: string) {
+    setLanguageSettings((current) => addLanguageToSettings(current, code));
+  }
+
+  function openSettings() {
+    setSettingsOpen(true);
+  }
+
+  function closeSettings() {
+    setSettingsOpen(false);
+  }
+
   return (
     <AppContext.Provider
       value={{
+        locale,
         decks,
         setDecks,
         ready,
@@ -286,6 +337,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
         studySession,
         setStudySession,
         beginStudy,
+        languageSettings,
+        setLanguageSettings,
+        enableLanguage,
+        settingsOpen,
+        openSettings,
+        closeSettings,
       }}
     >
       {children}

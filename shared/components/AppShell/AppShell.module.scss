@@ -29,7 +29,7 @@
   width: 42px;
   height: 42px;
   background: v.$green;
-  border-radius: 14px;
+  border-radius: v.$radius;
   display: grid;
   place-items: center;
   color: #fff;
@@ -54,6 +54,6 @@
 
 @include m.mobile {
   .mainContent {
-    padding: 0 17px calc(22px + v.$bottom-nav-height + env(safe-area-inset-bottom, 0px));
+    padding: 0 16px calc(22px + v.$bottom-nav-height + env(safe-area-inset-bottom, 0px));
   }
 }

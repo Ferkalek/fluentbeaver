@@ -2,16 +2,11 @@
 @use '@/styles/mixins' as m;
 
 .heroRow {
-  min-height: 350px;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
-  padding: 35px 0 29px;
+  padding: 32px 0;
   border-bottom: 1px solid v.$line;
-}
-
-.heroCopy {
-  padding: 10px 0 17px;
 }
 
 .eyebrowDot {
@@ -27,7 +22,7 @@
   line-height: 1.12;
   letter-spacing: -0.055em;
   margin: 0;
-  font-weight: 630;
+  font-weight: 600;
 }
 
 .heroCopy h1 span {
@@ -35,16 +30,11 @@
 }
 
 .heroText {
-  max-width: 425px;
+  max-width: 400px;
   color: v.$ink-secondary;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.7;
-  margin: 17px 0 22px;
-}
-
-.heroCta {
-  min-height: 48px;
-  padding: 0 21px;
+  margin: 20px 0;
 }
 
 .heroArt {
@@ -78,7 +68,7 @@
 .artCard {
   width: 213px;
   height: 154px;
-  border-radius: 15px;
+  border-radius: v.$radius;
   border: 1px solid v.$line;
   background: v.$surface;
   position: absolute;
@@ -123,7 +113,7 @@
 }
 
 .artTranslation {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 550;
   color: v.$green-dark;
 }
@@ -151,6 +141,7 @@
 .statsStrip {
   padding: 10px;
   display: flex;
+  justify-content: center;
   align-items: center;
   border-bottom: 1px solid v.$line;
   gap: 20px;
@@ -159,7 +150,7 @@
 .statItem {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
 
 .statIcon {
@@ -168,7 +159,7 @@
   height: 32px;
   width: 32px;
   background: v.$surface-muted;
-  border-radius: 10px;
+  border-radius: v.$radius;
   color: v.$ink-secondary;
 }
 
@@ -178,7 +169,7 @@
 }
 
 .statNumber {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 650;
   letter-spacing: -0.04em;
 }
@@ -191,16 +182,14 @@
 .statSeparator {
   height: 30px;
   border-left: 1px solid v.$line;
-  margin: 0 2px;
 }
 
 .statNote {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: auto;
   color: v.$ink-muted;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .statNote svg {
@@ -208,7 +197,7 @@
 }
 
 .librarySection {
-  padding: 34px 0 0;
+  padding: 32px 0 0;
 }
 
 .sectionHeading {
@@ -274,10 +263,24 @@
   width: 100%;
   min-width: 0;
   border: 0;
-  outline: 0 !important;
+  outline: 0;
   background: transparent;
   color: v.$ink;
   font-size: 12px;
+}
+
+.searchClear {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: v.$ink-muted;
+  cursor: pointer;
 }
 
 .searchBox input::placeholder {
@@ -285,9 +288,11 @@
 }
 
 .deckGrid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  outline: none;
 }
 
 .deckCard {
@@ -296,14 +301,79 @@
   background: v.$surface;
   border: 1px solid v.$line;
   border-radius: v.$radius;
+  cursor: pointer;
   transition:
     border-color 0.18s ease,
+    box-shadow 0.18s ease,
     transform 0.18s ease;
 }
 
 .deckCard:hover {
   border-color: rgba(v.$ink-muted, 0.25);
   transform: translateY(-2px);
+}
+
+.deckCard[data-editing] {
+  cursor: default;
+}
+
+.deckCard[data-focus-visible] {
+  outline: 2px solid v.$focus;
+  outline-offset: 2px;
+}
+
+.deckCard[data-dragging] {
+  opacity: 0.55;
+  cursor: grabbing;
+}
+
+.deckCard[data-dragging]:hover {
+  transform: none;
+}
+
+.deckCard[data-dragging] .dragHandle {
+  cursor: grabbing;
+}
+
+.dropIndicator {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dropIndicator + .deckCard,
+.deckCard:has(+ .dropIndicator) {
+  border-color: v.$green;
+  box-shadow: 0 0 0 2px v.$focus-ring;
+}
+
+.dropIndicator + .deckCard {
+  box-shadow:
+    -4px 0 0 v.$green,
+    0 0 0 2px v.$focus-ring;
+}
+
+.deckCard:has(+ .dropIndicator) {
+  box-shadow:
+    4px 0 0 v.$green,
+    0 0 0 2px v.$focus-ring;
+}
+
+@include m.mobile {
+  .dropIndicator + .deckCard {
+    box-shadow:
+      0 -4px 0 v.$green,
+      0 0 0 2px v.$focus-ring;
+  }
+
+  .deckCard:has(+ .dropIndicator) {
+    box-shadow:
+      0 4px 0 v.$green,
+      0 0 0 2px v.$focus-ring;
+  }
 }
 
 .deckCover {
@@ -340,13 +410,13 @@
 
 .coverIcon {
   position: absolute;
-  top: 15px;
+  top: 16px;
   left: 16px;
   width: 37px;
   height: 37px;
   border: 1px solid rgba(24, 78, 40, 0.12);
   background: rgba(255, 255, 255, 0.52);
-  border-radius: 12px;
+  border-radius: v.$radius;
   display: grid;
   place-items: center;
   color: v.$green;
@@ -363,27 +433,41 @@
   color: rgba(44, 100, 55, 0.14);
 }
 
-.coverOpen {
+.dragHandle {
   position: absolute;
-  right: 13px;
-  top: 15px;
-  width: 30px;
-  height: 30px;
+  left: 13px;
+  top: 13px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.62);
   color: v.$ink-secondary;
-  opacity: 0;
-  transition: opacity 0.15s;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    opacity 0.15s;
 }
 
-.deckCover:hover .coverOpen {
-  opacity: 1;
+.dragHandle:hover,
+.dragHandle[data-hovered] {
+  background: rgba(255, 255, 255, 0.9);
+  color: v.$ink;
+}
+
+.dragHandle:active {
+  cursor: grabbing;
 }
 
 .deckCardBody {
-  padding: 14px 15px 13px;
+  padding: 10px;
 }
 
 .deckCardTop {
@@ -395,11 +479,6 @@
 
 .deckTitle {
   flex: 1;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -407,9 +486,10 @@
   font-size: 14px;
   font-weight: 630;
   letter-spacing: -0.02em;
+  transition: color 0.15s;
 }
 
-.deckTitle:hover {
+.deckCard:hover .deckTitle {
   color: v.$green;
 }
 
@@ -539,24 +619,24 @@
 }
 
 .emptyLibrary p {
-  margin: 0 0 17px;
+  margin: 0 0 20px;
   color: v.$ink-muted;
   font-size: 12px;
   max-width: 340px;
 }
 
-.emptyLibrary button {
-  min-height: 42px;
+.addDeckButton {
+  min-width: 44px;
+  padding: 0;
 }
 
 @include m.tablet {
   .heroRow {
-    min-height: 320px;
     grid-template-columns: 1.1fr 0.9fr;
   }
 
   .heroCopy h1 {
-    font-size: 43px;
+    font-size: 32px;
   }
 
   .heroArt {
@@ -575,8 +655,7 @@
 @include m.mobile {
   .heroRow {
     display: flex;
-    min-height: auto;
-    padding: 34px 0 22px;
+    padding: 20px 0;
   }
 
   .heroCopy {
@@ -584,24 +663,19 @@
   }
 
   .heroCopy :global(.eyebrow) {
-    font-size: 9px;
-    margin-bottom: 12px;
+    display: none;
   }
 
   .heroCopy h1 {
-    font-size: 38px;
+    font-size: 28px;
     max-width: 440px;
   }
 
   .heroText {
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.6;
-    margin: 13px 0 17px;
+    margin: 16px 0;
     max-width: 370px;
-  }
-
-  .heroCta {
-    min-height: 44px;
   }
 
   .heroArt {
@@ -621,7 +695,7 @@
   .statIcon {
     width: 28px;
     height: 28px;
-    border-radius: 9px;
+    border-radius: v.$radius;
   }
 
   .statNumber {
@@ -630,14 +704,13 @@
 
   .statLabel {
     flex-basis: 100%;
-    font-size: 9px;
+    font-size: 10px;
     padding-left: 34px;
     margin-top: -7px;
   }
 
-  .statSeparator {
-    height: 32px;
-    margin: 0;
+  .statSeparator:has(+ .statNote) {
+    display: none;
   }
 
   .statNote {
@@ -645,16 +718,17 @@
   }
 
   .librarySection {
-    padding-top: 27px;
+    padding-top: 20px;
   }
 
   .sectionHeading {
     align-items: center;
     margin-bottom: 14px;
+    gap: 10px;
   }
 
   .sectionHeading h2 {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .libraryTools {
@@ -662,17 +736,9 @@
   }
 
   .libraryTools > button {
-    width: 39px;
-    height: 39px;
-    min-height: 39px;
     padding: 0;
     font-size: 0;
     gap: 0;
-  }
-
-  .libraryTools > button svg {
-    width: 19px;
-    height: 19px;
   }
 
   .searchBox {
@@ -721,32 +787,21 @@
   }
 
   .deckCard {
-    display: grid;
-    grid-template-columns: 104px 1fr;
-    min-height: 128px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
   }
 
   .deckCover {
-    height: 100%;
-    min-height: 128px;
-  }
-
-  .coverIcon {
-    width: 32px;
-    height: 32px;
-    top: 11px;
-    left: 11px;
-  }
-
-  .coverIcon svg {
-    width: 19px;
-    height: 19px;
+    width: 100%;
+    height: 96px;
+    min-height: 0;
   }
 
   .coverDecoration {
     font-size: 67px;
-    right: 11px;
-    bottom: -10px;
+    right: 14px;
+    bottom: -7px;
   }
 
   .cover3 .coverDecoration {
@@ -755,7 +810,7 @@
   }
 
   .deckCardBody {
-    padding: 12px 12px 10px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
     justify-content: center;

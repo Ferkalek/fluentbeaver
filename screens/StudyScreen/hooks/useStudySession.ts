@@ -1,14 +1,15 @@
 import { useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 
 import { useApp } from '@/shared/components/AppShell/AppProvider';
+import { useLocaleRouter } from '@/shared/navigation';
 import { applyRating, markWordSeen, setWordHidden } from '@/lib/study';
 
 type RatingLevel = 1 | 2 | 3;
 
 export function useStudySession() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
+  const router = useLocaleRouter();
 
   const { decks, setDecks, ready, studySession, setStudySession, beginStudy } = useApp();
 

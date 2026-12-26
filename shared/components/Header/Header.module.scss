@@ -35,7 +35,7 @@
 .brandMark {
   height: 36px;
   width: 36px;
-  border-radius: 12px;
+  border-radius: v.$radius;
   background: v.$green;
   display: grid;
   place-items: center;
@@ -58,36 +58,23 @@
 .topbarActions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
 }
 
-.connection {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.settingsButton {
+  width: 34px;
+  height: 34px;
   color: v.$ink-muted;
-  font-size: 12px;
-  font-weight: 500;
 }
 
-.connectionDot {
-  width: 7px;
-  height: 7px;
-  background: v.$green-bright;
-  border-radius: 100%;
-}
-
-.isOnline .connectionDot {
-  background: v.$green-bright;
-}
-
-.isOffline .connectionDot {
-  background: v.$orange;
+.settingsButton:hover {
+  background: v.$green-pale;
+  color: v.$green;
 }
 
 @include m.tablet {
   .topbarInner {
-    padding: 0 23px;
+    padding: 0 20px;
   }
 }
 
@@ -97,7 +84,7 @@
   }
 
   .topbarInner {
-    padding: 0 17px;
+    padding: 0 16px;
   }
 
   .brand {
@@ -107,8 +94,8 @@
   .brandMark {
     width: 32px;
     height: 32px;
-    border-radius: 10px;
-    font-size: 19px;
+    border-radius: v.$radius;
+    font-size: 20px;
   }
 
   .brandName {
@@ -118,20 +105,56 @@
   .topbarActions {
     gap: 10px;
   }
+}
 
-  .connection {
-    font-size: 0;
-    gap: 0;
+.notice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px v.$gutter;
+  background: v.$surface;
+  color: v.$green;
+  border-bottom: 1px solid v.$line-soft;
+
+  .noticeContent {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
   }
 
-  .connectionDot {
-    width: 8px;
-    height: 8px;
+  .noticeText {
+    font-size: 12px;
+    font-weight: 600;
   }
 
-  .headerButton {
-    min-height: 37px;
-    padding: 0 11px;
-    font-size: 11px;
+  .noticeButton {
+    height: 30px;
+  }
+
+  .noticeClose {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    color: v.$ink-muted;
+
+    &:hover {
+      background: rgba(v.$green, 0.14);
+      color: v.$green-dark;
+    }
+  }
+}
+
+@include m.mobile {
+  .notice {
+    gap: 6px;
+    padding: 5px 8px 5px 16px;
+
+    .noticeText {
+      font-size: 11px;
+    }
   }
 }

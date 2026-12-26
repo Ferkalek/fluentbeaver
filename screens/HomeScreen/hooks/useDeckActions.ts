@@ -1,8 +1,9 @@
-import { useRouter } from 'next/navigation';
+import { reorderDecks as reorderDecksInLibrary } from '@/lib/decks';
 import { useApp } from '@/shared/components/AppShell/AppProvider';
+import { useLocaleRouter } from '@/shared/navigation';
 
 export function useDeckActions() {
-  const router = useRouter();
+  const router = useLocaleRouter();
   const { setDecks } = useApp();
 
   function openDeck(deckId: string) {
@@ -19,9 +20,14 @@ export function useDeckActions() {
     );
   }
 
+  function reorderDecks(orderedVisibleDeckIds: string[]) {
+    setDecks((current) => reorderDecksInLibrary(current, orderedVisibleDeckIds));
+  }
+
   return {
     openDeck,
     removeDeck,
     renameDeck,
+    reorderDecks,
   };
 }

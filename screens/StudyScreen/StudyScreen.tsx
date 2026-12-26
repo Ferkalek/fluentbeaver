@@ -3,6 +3,7 @@
 import { BackLink } from '@/shared/components/BackLink/BackLink';
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
+import { useI18n } from '@/shared/i18n';
 
 import { useStudySession } from './hooks/useStudySession';
 import { useStudyCard } from './hooks/useStudyCard';
@@ -15,6 +16,7 @@ import StudyFinished from './components/StudyFinished/StudyFinished';
 import styles from './StudyScreen.module.scss';
 
 const StudyScreen = () => {
+  const { t } = useI18n();
   const {
     deck,
     session,
@@ -39,7 +41,7 @@ const StudyScreen = () => {
 
   return (
     <>
-      <BackLink label='Колода' onClick={goToDeck} />
+      <BackLink label={t('study.deck')} onClick={goToDeck} />
       <section className={styles.studyScreen}>
         <StudyProgress current={session.index} total={session.queue.length} />
 
@@ -51,7 +53,9 @@ const StudyScreen = () => {
             aria-pressed={session.includeHidden}
           >
             <Icon name={session.includeHidden ? 'eye' : 'eyeOff'} size={16} />
-            {session.includeHidden ? 'Сховати приховані' : `Показати приховані (${hiddenCount})`}
+            {session.includeHidden
+              ? t('study.hideHidden')
+              : t('study.showHidden', { count: hiddenCount })}
           </button>
         )}
 
@@ -59,11 +63,13 @@ const StudyScreen = () => {
           <>
             <Flashcard
               word={currentWord}
+              frontLanguage={deck.frontLanguage}
+              backLanguage={deck.backLanguage}
               revealed={revealed}
               onToggle={toggleAnswer}
               onToggleHidden={toggleCurrentWordHidden}
             />
-            {revealed && <p className={styles.ratingTip}>Наскільки добре згадав?</p>}
+            {revealed && <p className={styles.ratingTip}>{t('study.ratingTip')}</p>}
             <div className={styles.studyControls}>
               <Button
                 type='button'
@@ -71,7 +77,7 @@ const StudyScreen = () => {
                 className={styles.navButton}
                 onClick={() => goToPreviousWord(resetCard)}
                 disabled={isFirstWord}
-                aria-label='Попереднє слово'
+                aria-label={t('study.prevAria')}
               >
                 <Icon name='back' size={19} />
               </Button>
@@ -81,7 +87,7 @@ const StudyScreen = () => {
                   <RatingArea onRate={(level) => rateWord(level, resetCard)} />
                 ) : (
                   <Button variant='primary' className={styles.revealButton} onClick={revealAnswer}>
-                    Показати переклад
+                    {t('study.reveal')}
                     <Icon name='arrow' size={18} />
                   </Button>
                 )}
@@ -93,7 +99,7 @@ const StudyScreen = () => {
                 className={styles.navButton}
                 onClick={() => goToNextWord(resetCard)}
                 disabled={isLastWord}
-                aria-label='Наступне слово'
+                aria-label={t('study.nextAria')}
               >
                 <Icon name='arrow' size={19} />
               </Button>

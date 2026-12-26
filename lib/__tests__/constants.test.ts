@@ -7,11 +7,13 @@ import {
   SHEET_HOSTS,
   SHELL_CACHE_NAME,
   STORAGE_KEY,
+  LANGUAGE_SETTINGS_KEY,
 } from '../constants';
 
 describe('constants', () => {
   it('keeps runtime values unchanged', () => {
     expect(STORAGE_KEY).toBe('fluentbeaver-data-v1');
+    expect(LANGUAGE_SETTINGS_KEY).toBe('fluentbeaver-language-settings-v1');
     expect(SHELL_CACHE_NAME).toBe('fluentbeaver-shell-v1');
     expect(LEARNED_LEVEL).toBe(3);
     expect(REVIEW_WAIT_DAYS).toEqual({ 1: 0, 2: 1, 3: 3 });

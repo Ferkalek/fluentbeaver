@@ -21,7 +21,7 @@ $red-border: #b94a3b;
 $purple-light: #e9e9f1;
 $blue-light: #e8eef5;
 
-$radius: 14px;
+$radius: 10px;
 $radius-lg: 20px;
 $content: 1120px;
 $font:
@@ -31,9 +31,9 @@ $font:
   'Segoe UI',
   sans-serif;
 
-$gutter: 30px;
-$gutter-tablet: 23px;
-$gutter-mobile: 17px;
+$gutter: 32px;
+$gutter-tablet: 24px;
+$gutter-mobile: 16px;
 
 $bottom-nav-height: 64px;
 
@@ -63,3 +63,8 @@ $shadow-subtle: rgba(20, 50, 27, 0.04);
 
 $line-dashed: #d2dfd3;
 $level-dot-muted: #a6b0a7;
+
+// Disabled form controls
+$disabled-background: #f2f3f2;
+$disabled-border: #e1e4e1;
+$disabled-ink: #8c948e;

@@ -1,4 +1,5 @@
 import { Icon } from '@/shared/components/Icon/Icon';
+import { useI18n } from '@/shared/i18n';
 
 import styles from '../../HomeScreen.module.scss';
 
@@ -8,8 +9,9 @@ type LearningStatsProps = {
 };
 
 const LearningStats = ({ totalWords, learnedCount }: LearningStatsProps) => {
+  const { t } = useI18n();
   return (
-    <section className={styles.statsStrip} aria-label='Статистика навчання'>
+    <section className={styles.statsStrip} aria-label={t('home.stats.aria')}>
       <div className={styles.statItem}>
         <span className={styles.statIcon}>
           <Icon name='cards' size={18} />
@@ -17,7 +19,7 @@ const LearningStats = ({ totalWords, learnedCount }: LearningStatsProps) => {
 
         <span className={styles.statNumber}>{totalWords}</span>
 
-        <span className={styles.statLabel}>слів у бібліотеці</span>
+        <span className={styles.statLabel}>{t('home.stats.wordsInLibrary')}</span>
       </div>
 
       <span className={styles.statSeparator} />
@@ -29,12 +31,14 @@ const LearningStats = ({ totalWords, learnedCount }: LearningStatsProps) => {
 
         <span className={styles.statNumber}>{learnedCount}</span>
 
-        <span className={styles.statLabel}>впевнено знаю</span>
+        <span className={styles.statLabel}>{t('home.stats.confident')}</span>
       </div>
+
+      <span className={styles.statSeparator} />
 
       <span className={styles.statNote}>
         <Icon name='wifi' size={16} />
-        Прогрес зберігається на цьому пристрої
+        {t('home.stats.saved')}
       </span>
     </section>
   );

@@ -1,7 +1,7 @@
 const CACHE = 'fluentbeaver-shell-v1'; // Keep in sync with SHELL_CACHE_NAME in lib/constants.ts.
+const LOCALES = ['uk', 'en', 'pl'];
 
-const SHELL = [
-  '/',
+const STATIC_SHELL = [
   '/manifest.webmanifest',
   '/icon.svg',
   '/icon-192.png',
@@ -14,16 +14,24 @@ self.addEventListener('install', (event) => {
     (async () => {
       const cache = await caches.open(CACHE);
 
-      // Precache the application shell.
-      await cache.addAll(SHELL);
+      // Precache static shell assets and each locale home page.
+      await cache.addAll(STATIC_SHELL);
 
-      // Fetch the home page and discover its Next.js static assets.
-      const response = await fetch('/');
+      const pages = LOCALES.map((locale) => `/${locale}`);
+      const responses = await Promise.allSettled(
+        pages.map(async (page) => {
+          const response = await fetch(page);
+          return { page, response };
+        }),
+      );
 
-      if (response.ok) {
+      for (const result of responses) {
+        if (result.status !== 'fulfilled' || !result.value.response.ok) continue;
+
+        const { page, response } = result.value;
         const html = await response.clone().text();
 
-        await cache.put('/', response);
+        await cache.put(page, response);
 
         const assets = [...html.matchAll(/(?:src|href)="([^"]*\/_next\/static\/[^"]+)"/g)].map(
           (match) => match[1],
@@ -31,17 +39,16 @@ self.addEventListener('install', (event) => {
 
         await Promise.allSettled(
           assets.map(async (asset) => {
-            const result = await fetch(asset);
+            const assetResponse = await fetch(asset);
 
-            if (result.ok) {
-              await cache.put(asset, result);
+            if (assetResponse.ok) {
+              await cache.put(asset, assetResponse);
             }
           }),
         );
       }
     })(),
   );
-
 });
 
 self.addEventListener('message', (event) => {
@@ -82,7 +89,7 @@ self.addEventListener('fetch', (event) => {
           const response = await fetch(request);
 
           // Cache each page under its own URL.
-          // Visiting a deck or study page must not overwrite '/'.
+          // Visiting a deck or study page must not overwrite the home page.
           if (response.ok && response.headers.get('content-type')?.includes('text/html')) {
             const cache = await caches.open(CACHE);
             await cache.put(request, response.clone());
@@ -99,12 +106,14 @@ self.addEventListener('fetch', (event) => {
             return cachedPage;
           }
 
-          // Only use the home page as a fallback for the home route.
+          // For the root route, fall back to any cached locale home page.
           if (url.pathname === '/') {
-            const homePage = await cache.match('/');
+            for (const page of LOCALES.map((locale) => `/${locale}`)) {
+              const homePage = await cache.match(page);
 
-            if (homePage) {
-              return homePage;
+              if (homePage) {
+                return homePage;
+              }
             }
           }
 

@@ -38,7 +38,7 @@ body {
   margin: 0;
   color: var(--ink);
   font-family: v.$font;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
@@ -54,12 +54,12 @@ button {
 
 button:focus-visible,
 input:focus-visible {
-  outline: 2px solid v.$focus;
-  outline-offset: 3px;
+  outline: 1px solid v.$focus;
+  outline-offset: 1px;
 }
 
 button:disabled {
-  cursor: not-allowed !important;
+  cursor: auto;
   opacity: 0.5;
 }
 

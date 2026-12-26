@@ -1,0 +1,20 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.flag {
+  display: inline-block;
+  flex: none;
+  font-family:
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Noto Color Emoji',
+    sans-serif;
+  font-size: 1.1em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+}

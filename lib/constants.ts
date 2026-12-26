@@ -1,4 +1,5 @@
 export const STORAGE_KEY = 'fluentbeaver-data-v1';
+export const LANGUAGE_SETTINGS_KEY = 'fluentbeaver-language-settings-v1';
 export const NEW_DECK_DESTINATION = '__new__';
 export const SHELL_CACHE_NAME = 'fluentbeaver-shell-v1';
 export const LEARNED_LEVEL = 3;

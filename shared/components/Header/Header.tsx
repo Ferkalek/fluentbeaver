@@ -1,15 +1,20 @@
 'use client';
 
+import { useState } from 'react';
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
 import styles from './Header.module.scss';
-import { useRouter } from 'next/dist/client/components/navigation';
 import { useApp } from '../AppShell/AppProvider';
+import { LanguageSelector } from '../LanguageSelector/LanguageSelector';
+import { useI18n } from '@/shared/i18n';
+import { useLocaleRouter } from '@/shared/navigation';
+
+type NoticeType = 'install' | 'update';
 
 const Header = () => {
-  const router = useRouter();
+  const router = useLocaleRouter();
+  const { t } = useI18n();
   const {
-    online,
     ready,
     installed,
     installPrompt,
@@ -18,7 +23,18 @@ const Header = () => {
     updateApp,
     openInstallInstructions,
   } = useApp();
+
+  const [dismissedNotice, setDismissedNotice] = useState<NoticeType | null>(null);
+
   const showInstallButton = ready && !installed;
+
+  const noticeType: NoticeType | null = updateAvailable
+    ? 'update'
+    : showInstallButton
+      ? 'install'
+      : null;
+
+  const showNotice = noticeType !== null && dismissedNotice !== noticeType;
 
   async function handleInstall() {
     if (installPrompt) {
@@ -30,40 +46,54 @@ const Header = () => {
   }
 
   return (
-    <header className={styles.topbar}>
-      <div className={styles.topbarInner}>
-        <button
-          className={styles.brand}
-          onClick={() => router.push('/')}
-          aria-label='FluentBeaver — на головну'
-        >
-          <span className={styles.brandMark}>B</span>
-          <span className={styles.brandName}>
-            FluentBeaver<span className={styles.brandPeriod}>.</span>
-          </span>
-        </button>
-        <div className={styles.topbarActions}>
-          {installed || !online ? (
-            <span className={`${styles.connection} ${online ? styles.isOnline : styles.isOffline}`}>
-              <span className={styles.connectionDot} />
-              {online ? 'Збережено на пристрої' : 'Офлайн режим'}
+    <>
+      {showNotice && noticeType && (
+        <div className={styles.notice}>
+          <div className={styles.noticeContent}>
+            <span className={styles.noticeText}>
+              {noticeType === 'install' ? t('header.installHint') : t('header.updateHint')}
             </span>
-          ) : null}
-          {updateAvailable && (
-            <Button variant='soft' className={styles.headerButton} onClick={updateApp}>
-              <Icon name='refresh' size={17} />
-              Оновити
+
+            <Button
+              variant='outline'
+              onClick={noticeType === 'update' ? updateApp : handleInstall}
+              className={styles.noticeButton}
+            >
+              <Icon name={noticeType === 'update' ? 'refresh' : 'install'} size={17} />
+              {noticeType === 'update' ? t('header.update') : t('header.install')}
             </Button>
-          )}
-          {showInstallButton && (
-            <Button variant='soft' className={styles.headerButton} onClick={handleInstall}>
-              <Icon name='install' size={17} />
-              Встановити
-            </Button>
-          )}
+          </div>
+
+          <button
+            type='button'
+            className={`icon-button ${styles.noticeClose}`}
+            aria-label={t('header.noticeCloseAria')}
+            title={t('common.close')}
+            onClick={() => setDismissedNotice(noticeType)}
+          >
+            <Icon name='close' size={16} />
+          </button>
         </div>
-      </div>
-    </header>
+      )}
+      <header className={styles.topbar}>
+        <div className={styles.topbarInner}>
+          <button
+            className={styles.brand}
+            onClick={() => router.push('/')}
+            aria-label={t('header.homeAria')}
+          >
+            <span className={styles.brandMark}>B</span>
+            <span className={styles.brandName}>
+              FluentBeaver<span className={styles.brandPeriod}>.</span>
+            </span>
+          </button>
+
+          <div className={styles.topbarActions}>
+            <LanguageSelector />
+          </div>
+        </div>
+      </header>
+    </>
   );
 };
 

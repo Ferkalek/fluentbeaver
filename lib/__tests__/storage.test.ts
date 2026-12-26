@@ -66,6 +66,30 @@ describe('parseDecks', () => {
     expect(JSON.stringify(parseDecks(json))).toBe(json);
   });
 
+  it('parses decks with language metadata without dropping it', () => {
+    const decks = [deck({ frontLanguage: 'en', backLanguage: 'uk' })];
+    expect(parseDecks(JSON.stringify(decks))).toEqual(decks);
+  });
+
+  it('parses words with per-word language overrides without dropping them', () => {
+    const decks = [
+      deck({
+        words: [
+          word({ frontLanguage: 'de', backLanguage: 'uk' }),
+          word({ id: 'w2', frontLanguage: null, backLanguage: null }),
+        ],
+      }),
+    ];
+    expect(parseDecks(JSON.stringify(decks))).toEqual(decks);
+  });
+
+  it.each([
+    ['non-string frontLanguage', { ...validDeckRecord, frontLanguage: 1 }],
+    ['null backLanguage', { ...validDeckRecord, backLanguage: null }],
+  ])('rejects deck with %s', (_name, badDeck) => {
+    expect(parseDecks(JSON.stringify([badDeck]))).toEqual([]);
+  });
+
   it('accepts an empty array', () => {
     expect(parseDecks('[]')).toEqual([]);
   });
@@ -123,6 +147,8 @@ describe('parseDecks', () => {
     ['missing lastSeen', { id: 'w1', front: 'a', back: 'b', level: null }],
     ['non-string lastSeen', { id: 'w1', front: 'a', back: 'b', level: null, lastSeen: 123 }],
     ['non-boolean hidden', { id: 'w1', front: 'a', back: 'b', level: null, lastSeen: null, hidden: 'yes' }],
+    ['non-string frontLanguage', { id: 'w1', front: 'a', back: 'b', level: null, lastSeen: null, frontLanguage: 1 }],
+    ['non-string backLanguage', { id: 'w1', front: 'a', back: 'b', level: null, lastSeen: null, backLanguage: [] }],
   ])('rejects word with %s', (_name, badWord) => {
     const badDeck = { ...validDeckRecord, words: [badWord] };
     expect(parseDecks(JSON.stringify([badDeck]))).toEqual([]);

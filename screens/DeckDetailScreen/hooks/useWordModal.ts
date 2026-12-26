@@ -1,10 +1,17 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 
 import { useApp } from '@/shared/components/AppShell/AppProvider';
+import { useI18n } from '@/shared/i18n';
 import { NEW_DECK_DESTINATION } from '@/lib/constants';
-import { moveWordToDeck, moveWordToNewDeck } from '@/lib/decks';
+import {
+  fillMissingDeckLanguages,
+  moveWordToDeck,
+  moveWordToNewDeck,
+} from '@/lib/decks';
 import { newId } from '@/lib/ids';
+import { detectLanguagePair, normalizeDetectedLanguage } from '@/lib/language-detection';
+import { languagePairsDiffer, resolveWordLanguage } from '@/lib/languages';
 import type { Deck, Word } from '@/lib/types';
 
 type Modal = 'word' | 'edit-word' | null;
@@ -20,7 +27,8 @@ type UseWordModalParams = {
 };
 
 export function useWordModal({ deck }: UseWordModalParams) {
-  const { decks, setDecks } = useApp();
+  const { decks, setDecks, languageSettings } = useApp();
+  const { t } = useI18n();
 
   const [modal, setModal] = useState<Modal>(null);
   const [wordFront, setWordFront] = useState('');
@@ -29,6 +37,8 @@ export function useWordModal({ deck }: UseWordModalParams) {
   const [destinationDeckId, setDestinationDeckId] = useState('');
   const [newDeckName, setNewDeckName] = useState('');
   const [wordErrors, setWordErrors] = useState<WordErrors>({});
+  const [wordFrontLanguage, setWordFrontLanguage] = useState<string | null | undefined>(undefined);
+  const [wordBackLanguage, setWordBackLanguage] = useState<string | null | undefined>(undefined);
 
   const modalTitleId = useId();
   const wordFrontId = useId();
@@ -38,6 +48,48 @@ export function useWordModal({ deck }: UseWordModalParams) {
   const wordDeckId = useId();
   const newDeckNameId = useId();
   const newDeckNameErrorId = useId();
+
+  const targetDeck = useMemo(() => {
+    if (modal !== 'edit-word') return deck;
+    if (destinationDeckId === NEW_DECK_DESTINATION) return null;
+    return decks.find((item) => item.id === (destinationDeckId || deck?.id)) ?? null;
+  }, [deck, decks, destinationDeckId, modal]);
+
+  const effectiveFrontLanguage = resolveWordLanguage(
+    wordFrontLanguage,
+    targetDeck?.frontLanguage,
+  );
+  const effectiveBackLanguage = resolveWordLanguage(
+    wordBackLanguage,
+    targetDeck?.backLanguage,
+  );
+
+  const languageMismatch = useMemo(() => {
+    if (!wordFront.trim() || !wordBack.trim()) return null;
+
+    const preferred = [
+      effectiveFrontLanguage,
+      effectiveBackLanguage,
+      targetDeck?.frontLanguage,
+      targetDeck?.backLanguage,
+    ].filter((code): code is string => Boolean(code));
+    const detected = detectLanguagePair([wordFront], [wordBack], preferred);
+    const differs = languagePairsDiffer(
+      { front: effectiveFrontLanguage, back: effectiveBackLanguage },
+      {
+        front: normalizeDetectedLanguage(detected.front),
+        back: normalizeDetectedLanguage(detected.back),
+      },
+    );
+    return differs ? t('wordModal.langMismatch') : null;
+  }, [
+    t,
+    targetDeck,
+    wordBack,
+    wordFront,
+    effectiveFrontLanguage,
+    effectiveBackLanguage,
+  ]);
 
   function closeModal() {
     setModal(null);
@@ -64,6 +116,8 @@ export function useWordModal({ deck }: UseWordModalParams) {
     setWordErrors({});
     setWordFront('');
     setWordBack('');
+    setWordFrontLanguage(undefined);
+    setWordBackLanguage(undefined);
     setModal('word');
   }
 
@@ -72,6 +126,8 @@ export function useWordModal({ deck }: UseWordModalParams) {
     setWordErrors({});
     setWordFront(word.front);
     setWordBack(word.back);
+    setWordFrontLanguage(word.frontLanguage);
+    setWordBackLanguage(word.backLanguage);
     setDestinationDeckId(deck?.id ?? '');
     setNewDeckName('');
     setModal('edit-word');
@@ -106,6 +162,14 @@ export function useWordModal({ deck }: UseWordModalParams) {
     }
   }
 
+  function changeWordLanguages(
+    frontLanguage: string | null,
+    backLanguage: string | null,
+  ) {
+    setWordFrontLanguage(frontLanguage);
+    setWordBackLanguage(backLanguage);
+  }
+
   function saveWord(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -116,16 +180,22 @@ export function useWordModal({ deck }: UseWordModalParams) {
     const newName = newDeckName.trim();
 
     const errors = {
-      front: front ? undefined : 'Введіть іноземне слово або фразу.',
-      back: back ? undefined : 'Введіть переклад.',
+      front: front ? undefined : t('wordModal.errorFront'),
+      back: back ? undefined : t('wordModal.errorBack'),
       newDeckName:
-        creatingNewDeck && !newName ? 'Введіть назву нової колоди.' : undefined,
+        creatingNewDeck && !newName ? t('wordModal.errorNewDeck') : undefined,
     };
 
     setWordErrors(errors);
 
     if (!front || !back || errors.newDeckName) return;
     if (!deck) return;
+
+    const preferredLanguages = languageSettings.enabledLanguages;
+    const languageUpdates: Pick<Word, 'frontLanguage' | 'backLanguage'> = {};
+    if (wordFrontLanguage !== undefined) languageUpdates.frontLanguage = wordFrontLanguage;
+    if (wordBackLanguage !== undefined) languageUpdates.backLanguage = wordBackLanguage;
+    const wordUpdates = { front, back, ...languageUpdates };
 
     if (modal === 'edit-word' && editingWordId) {
       if (creatingNewDeck) {
@@ -135,17 +205,26 @@ export function useWordModal({ deck }: UseWordModalParams) {
           createdAt: new Date().toISOString(),
         };
 
-        setDecks((current) =>
-          moveWordToNewDeck(current, deck.id, editingWordId, { front, back }, newDeck),
-        );
+        setDecks((current) => {
+          const result = moveWordToNewDeck(current, deck.id, editingWordId, wordUpdates, newDeck);
+          return [
+            fillMissingDeckLanguages(result[0], preferredLanguages),
+            ...result.slice(1),
+          ];
+        });
       } else {
+        const targetDeckId = destinationDeckId || deck.id;
         setDecks((current) =>
           moveWordToDeck(
             current,
             deck.id,
-            destinationDeckId || deck.id,
+            targetDeckId,
             editingWordId,
-            { front, back },
+            wordUpdates,
+          ).map((item) =>
+            item.id === targetDeckId
+              ? fillMissingDeckLanguages(item, preferredLanguages)
+              : item,
           ),
         );
       }
@@ -153,19 +232,21 @@ export function useWordModal({ deck }: UseWordModalParams) {
       setDecks((current) =>
         current.map((item) =>
           item.id === deck.id
-            ? {
-                ...item,
-                words: [
-                  ...item.words,
-                  {
-                    id: newId(),
-                    front,
-                    back,
-                    level: null,
-                    lastSeen: null,
-                  },
-                ],
-              }
+            ? fillMissingDeckLanguages(
+                {
+                  ...item,
+                  words: [
+                    ...item.words,
+                    {
+                      id: newId(),
+                      ...wordUpdates,
+                      level: null,
+                      lastSeen: null,
+                    },
+                  ],
+                },
+                preferredLanguages,
+              )
             : item,
         ),
       );
@@ -186,6 +267,9 @@ export function useWordModal({ deck }: UseWordModalParams) {
     newDeckName,
     wordErrors,
     decks,
+    wordFrontLanguage: effectiveFrontLanguage,
+    wordBackLanguage: effectiveBackLanguage,
+    languageMismatch,
 
     modalTitleId,
     wordFrontId,
@@ -202,6 +286,7 @@ export function useWordModal({ deck }: UseWordModalParams) {
     changeWordBack,
     changeDestinationDeck,
     changeNewDeckName,
+    changeWordLanguages,
     saveWord,
     closeModal,
   };
