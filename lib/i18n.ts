@@ -126,6 +126,11 @@ const uk = {
   'word.hideTitle': 'Приховати',
   'word.deleteAria': 'Видалити слово {word}',
   'word.deleteTitle': 'Видалити слово',
+  'word.deleteConfirmEyebrow': 'ВИДАЛЕННЯ СЛОВА',
+  'word.deleteConfirmTitle': 'Видалити слово?',
+  'word.deleteConfirmText':
+    'Слово «{word}» буде видалено з колоди. Цю дію не можна скасувати.',
+  'word.deleteConfirmAction': 'Видалити',
 
   'emptyWords.title': 'Тут поки немає слів',
   'emptyWords.text': 'Додай перше слово вручну або імпортуй список із Google Таблиці.',
@@ -405,6 +410,11 @@ const en: Record<MessageKey, string> = {
   'word.hideTitle': 'Hide',
   'word.deleteAria': 'Delete word {word}',
   'word.deleteTitle': 'Delete word',
+  'word.deleteConfirmEyebrow': 'DELETE WORD',
+  'word.deleteConfirmTitle': 'Delete word?',
+  'word.deleteConfirmText':
+    'The word “{word}” will be removed from the deck. This action cannot be undone.',
+  'word.deleteConfirmAction': 'Delete',
 
   'emptyWords.title': 'No words here yet',
   'emptyWords.text': 'Add your first word manually or import a list from a Google Sheet.',
@@ -682,6 +692,11 @@ const pl: Record<MessageKey, string> = {
   'word.hideTitle': 'Ukryj',
   'word.deleteAria': 'Usuń słowo {word}',
   'word.deleteTitle': 'Usuń słowo',
+  'word.deleteConfirmEyebrow': 'USUWANIE SŁOWA',
+  'word.deleteConfirmTitle': 'Usunąć słowo?',
+  'word.deleteConfirmText':
+    'Słowo „{word}” zostanie usunięte z talii. Tej operacji nie można cofnąć.',
+  'word.deleteConfirmAction': 'Usuń',
 
   'emptyWords.title': 'Nie ma tu jeszcze słów',
   'emptyWords.text': 'Dodaj pierwsze słowo ręcznie lub zaimportuj listę z Arkusza Google.',

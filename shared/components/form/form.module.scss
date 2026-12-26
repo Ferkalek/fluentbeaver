@@ -385,11 +385,29 @@
     margin: 22px 0 18px;
   }
 
+  .tab {
+    min-height: 32px;
+  }
+
+  .formInput,
+  .formSelect,
+  .selectTrigger,
+  .selectSearchInput {
+    height: 32px;
+  }
+
+  .selectOption {
+    min-height: 32px;
+    padding: 4px 9px;
+  }
+
   .formActions {
     margin-top: 20px;
 
     button {
       flex: 1;
+      height: 32px;
+      min-height: 32px;
     }
   }
 

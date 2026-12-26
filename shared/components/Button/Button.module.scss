@@ -24,6 +24,7 @@
 
   @include m.mobile {
     height: 32px;
+    min-height: 32px;
     padding: 0 8px;
   }
 }

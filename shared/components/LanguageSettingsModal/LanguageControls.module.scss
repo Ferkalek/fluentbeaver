@@ -252,6 +252,21 @@
 }
 
 @include m.mobile {
+  .group {
+    height: 32px;
+  }
+
+  .toggle {
+    width: 28px;
+    height: 28px;
+    margin-right: 2px;
+  }
+
+  .option {
+    min-height: 32px;
+    padding: 4px 9px;
+  }
+
   .popover {
     max-width: calc(100vw - 24px);
   }

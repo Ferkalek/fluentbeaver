@@ -1,4 +1,5 @@
 @use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
 
 .selector {
   display: inline-flex;
@@ -32,4 +33,11 @@
 .active:hover {
   background: v.$green;
   color: v.$surface;
+}
+
+@include m.mobile {
+  .selector {
+    height: 32px;
+    padding: 1px;
+  }
 }

@@ -1,5 +1,7 @@
 'use client';
 
+import { useState } from 'react';
+import type { Word } from '@/lib/types';
 import { useApp } from '@/shared/components/AppShell/AppProvider';
 import { useDeckDetail } from './hooks/useDeckDetail';
 import { useWordModal } from './hooks/useWordModal';
@@ -9,6 +11,7 @@ import { WordModal } from '@/shared/components/WordModal/WordModal';
 import WordTable from '@/shared/components/WordTable/WordTable';
 
 import DeckHeader from './components/DeckHeader/DeckHeader';
+import { DeleteWordModal } from './components/DeleteWordModal/DeleteWordModal';
 
 const DeckDetailScreen = () => {
   const {
@@ -25,6 +28,7 @@ const DeckDetailScreen = () => {
 
   const { openCreateDeck } = useApp();
   const wordModal = useWordModal({ deck });
+  const [pendingDeleteWord, setPendingDeleteWord] = useState<Word | null>(null);
 
   if (!ready || !deck) return null;
 
@@ -57,7 +61,7 @@ const DeckDetailScreen = () => {
           draggable
           onReorder={reorderWords}
           onEdit={wordModal.openEditWord}
-          onDelete={(word) => removeWord(word.id)}
+          onDelete={(word) => setPendingDeleteWord(word)}
           onToggleHidden={(word) => toggleWordHidden(word.id)}
           onAddWord={() => openCreateDeck({ deckId: deck.id })}
         />
@@ -90,6 +94,17 @@ const DeckDetailScreen = () => {
           onLanguagesChange={wordModal.changeWordLanguages}
           onSave={wordModal.saveWord}
           onClose={wordModal.closeModal}
+        />
+      )}
+
+      {pendingDeleteWord && (
+        <DeleteWordModal
+          word={pendingDeleteWord.front}
+          onCancel={() => setPendingDeleteWord(null)}
+          onConfirm={() => {
+            removeWord(pendingDeleteWord.id);
+            setPendingDeleteWord(null);
+          }}
         />
       )}
     </>

@@ -1,0 +1,19 @@
+@use '@/styles/variables' as v;
+
+.text {
+  margin: 0;
+  color: v.$ink-secondary;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.confirmButton {
+  color: v.$red;
+  border-color: rgba(v.$red, 0.3);
+}
+
+.confirmButton:hover {
+  background: v.$red-background;
+  border-color: rgba(v.$red, 0.45);
+  color: v.$red;
+}
