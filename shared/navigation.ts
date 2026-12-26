@@ -1,5 +1,6 @@
 'use client';
 
+import { useCallback } from 'react';
 import { usePathname, useParams, useRouter } from 'next/navigation';
 import {
   DEFAULT_UI_LOCALE,
@@ -17,19 +18,35 @@ export function useLocaleRouter() {
   const rawLocale = Array.isArray(params.locale) ? params.locale[0] : params.locale;
   const locale: UiLocale = isUiLocale(rawLocale) ? rawLocale : DEFAULT_UI_LOCALE;
 
-  function push(path: string) {
-    router.push(localePath(locale, path));
-  }
+  const push = useCallback(
+    (path: string) => {
+      router.push(localePath(locale, path));
+    },
+    [locale, router],
+  );
 
-  function replace(path: string) {
-    router.replace(localePath(locale, path));
-  }
+  const replace = useCallback(
+    (path: string) => {
+      router.replace(localePath(locale, path));
+    },
+    [locale, router],
+  );
 
-  function switchLocale(next: UiLocale) {
-    document.cookie = `${UI_LOCALE_COOKIE}=${next}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
-    const rest = stripLocaleFromPath(pathname);
-    router.push(localePath(next, rest));
-  }
+  const switchLocale = useCallback(
+    (next: UiLocale) => {
+      document.cookie = `${UI_LOCALE_COOKIE}=${next}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+      const rest = stripLocaleFromPath(pathname);
+      router.push(localePath(next, rest));
+    },
+    [pathname, router],
+  );
+
+  const prefetch = useCallback(
+    (path: string) => {
+      router.prefetch(localePath(locale, path));
+    },
+    [locale, router],
+  );
 
   return {
     locale,
@@ -37,5 +54,6 @@ export function useLocaleRouter() {
     push,
     replace,
     switchLocale,
+    prefetch,
   };
 }

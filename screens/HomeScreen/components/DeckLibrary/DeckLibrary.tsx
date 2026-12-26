@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import {
   DropIndicator,
   GridList,
@@ -9,6 +10,7 @@ import { Deck } from '@/lib/types';
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { useI18n } from '@/shared/i18n';
+import { useLocaleRouter } from '@/shared/navigation';
 import DeckCard from '../DeckCard/DeckCard';
 import EmptyLibrary from '../EmptyLibrary/EmptyLibrary';
 import styles from '../../HomeScreen.module.scss';
@@ -39,6 +41,13 @@ const DeckLibrary = ({
   onReorderDecks,
 }: DeckLibraryProps) => {
   const { t } = useI18n();
+  const { prefetch } = useLocaleRouter();
+
+  useEffect(() => {
+    for (const deck of decks) {
+      prefetch(`/decks/${encodeURIComponent(deck.id)}`);
+    }
+  }, [decks, prefetch]);
 
   function handleReorder(event: DroppableCollectionReorderEvent) {
     if (event.target.type !== 'item') return;
