@@ -45,7 +45,7 @@ function isDeck(value: unknown): value is Deck {
     && (value.backLanguage === undefined || typeof value.backLanguage === 'string');
 }
 
-function isDeckArray(value: unknown): value is Deck[] {
+export function isDeckArray(value: unknown): value is Deck[] {
   return Array.isArray(value) && value.every(isDeck);
 }
 

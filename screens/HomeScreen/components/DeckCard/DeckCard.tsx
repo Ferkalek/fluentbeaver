@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import {
   Button as AriaButton,
   GridListItem,
@@ -12,6 +12,7 @@ import { Deck } from '@/lib/types';
 import { isLearned } from '@/lib/study';
 
 import { Icon } from '@/shared/components/Icon/Icon';
+import { useOutsideClickDismiss } from '@/shared/hooks/useOutsideClickDismiss';
 import { useI18n } from '@/shared/i18n';
 
 import styles from '../../HomeScreen.module.scss';
@@ -47,6 +48,11 @@ const DeckCard = ({
   const { t, wordsCount } = useI18n();
   const [editing, setEditing] = useState(false);
   const [draftTitle, setDraftTitle] = useState(deck.name);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const menuPopoverRef = useRef<HTMLDivElement>(null);
+
+  useOutsideClickDismiss(menuOpen, () => setMenuOpen(false), menuTriggerRef, menuPopoverRef);
 
   const wordCount = deck.words.length;
   const known = deck.words.filter((word) => isLearned(word.level)).length;
@@ -171,8 +177,9 @@ const DeckCard = ({
                 </button>
               </>
             ) : (
-              <MenuTrigger>
+              <MenuTrigger isOpen={menuOpen} onOpenChange={setMenuOpen}>
                 <AriaButton
+                  ref={menuTriggerRef}
                   className={`icon-button ${styles.cardMenuButton}`}
                   aria-label={t('deckCard.menuAria', { name: deck.name })}
                   onClick={(event) => event.stopPropagation()}
@@ -181,6 +188,7 @@ const DeckCard = ({
                 </AriaButton>
 
                 <Popover
+                  ref={menuPopoverRef}
                   className={styles.deckMenuPopover}
                   placement='bottom end'
                   offset={4}

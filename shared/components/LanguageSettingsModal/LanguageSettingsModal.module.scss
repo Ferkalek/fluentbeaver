@@ -1,0 +1,89 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.section + .section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid v.$line-soft;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  color: v.$ink;
+}
+
+.sectionText {
+  margin: 5px 0 0;
+  color: v.$ink-secondary;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.sectionActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.fileInput {
+  display: none;
+}
+
+.supportLink {
+  height: 44px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dbe5dc;
+  border-radius: 999px;
+  background: v.$surface;
+  color: v.$ink;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.supportLink:hover {
+  background: v.$surface-soft;
+  border-color: #c8d8ca;
+}
+
+.confirmText {
+  margin: 0;
+  color: v.$ink-secondary;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.confirmButton {
+  color: v.$red;
+  border-color: rgba(v.$red, 0.3);
+}
+
+.confirmButton:hover {
+  background: v.$red-background;
+  border-color: rgba(v.$red, 0.45);
+  color: v.$red;
+}
+
+@include m.mobile {
+  .sectionActions {
+    gap: 6px;
+  }
+
+  .supportLink {
+    height: 32px;
+    min-height: 32px;
+    padding: 0 8px;
+  }
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type FormEvent } from 'react';
+import { useId, useRef, useState, type FormEvent } from 'react';
 import {
   Button as AriaButton,
   Menu,
@@ -17,6 +17,7 @@ import { LanguageLabel } from '@/shared/components/LanguageLabel/LanguageLabel';
 import { LanguageSelect } from '@/shared/components/LanguageSettingsModal/LanguageControls';
 import { Modal } from '@/shared/components/Modal/Modal';
 import { FormActions } from '@/shared/components/form/FormActions/FormActions';
+import { useOutsideClickDismiss } from '@/shared/hooks/useOutsideClickDismiss';
 import { useI18n } from '@/shared/i18n';
 import styles from './LanguageBar.module.scss';
 
@@ -104,6 +105,11 @@ export function LanguageBar({
   const [modalMode, setModalMode] = useState<ModalMode | null>(null);
   const [draftFront, setDraftFront] = useState(frontLanguage ?? '');
   const [draftBack, setDraftBack] = useState(backLanguage ?? '');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const menuPopoverRef = useRef<HTMLDivElement>(null);
+
+  useOutsideClickDismiss(menuOpen, () => setMenuOpen(false), menuTriggerRef, menuPopoverRef);
 
   function startEditing() {
     setDraftFront(frontLanguage ?? '');
@@ -173,8 +179,9 @@ export function LanguageBar({
         )}
 
         <div className={styles.languageActions}>
-          <MenuTrigger>
+          <MenuTrigger isOpen={menuOpen} onOpenChange={setMenuOpen}>
             <AriaButton
+              ref={menuTriggerRef}
               className={`icon-button ${styles.languageIconButton}`}
               aria-label={actionsAriaLabel}
             >
@@ -182,6 +189,7 @@ export function LanguageBar({
             </AriaButton>
 
             <Popover
+              ref={menuPopoverRef}
               className={styles.languageMenuPopover}
               placement='bottom end'
               offset={4}

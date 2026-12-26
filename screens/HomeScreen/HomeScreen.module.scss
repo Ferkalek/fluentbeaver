@@ -262,11 +262,14 @@
 .searchBox input {
   width: 100%;
   min-width: 0;
+  overflow: hidden;
   border: 0;
   outline: 0;
   background: transparent;
   color: v.$ink;
   font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .searchBox input:focus,
@@ -307,9 +310,11 @@
   border: 1px solid v.$line;
   border-radius: v.$radius;
   cursor: pointer;
+  touch-action: manipulation;
   transition:
     border-color 0.18s ease,
     box-shadow 0.18s ease,
+    opacity 0.18s ease,
     transform 0.18s ease;
 }
 

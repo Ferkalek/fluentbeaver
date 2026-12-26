@@ -133,8 +133,7 @@ const uk = {
   'word.deleteTitle': 'Видалити слово',
   'word.deleteConfirmEyebrow': 'ВИДАЛЕННЯ СЛОВА',
   'word.deleteConfirmTitle': 'Видалити слово?',
-  'word.deleteConfirmText':
-    'Слово «{word}» буде видалено з колоди. Цю дію не можна скасувати.',
+  'word.deleteConfirmText': 'Слово «{word}» буде видалено з колоди. Цю дію не можна скасувати.',
   'word.deleteConfirmAction': 'Видалити',
 
   'emptyWords.title': 'Тут поки немає слів',
@@ -250,7 +249,7 @@ const uk = {
   'install.apple': 'Інструкції Apple',
   'install.ok': 'Зрозуміло',
 
-  'settings.eyebrow': 'НАЛАШТУВАННЯ',
+  'settings.eyebrow': 'FLUENTBEAVER',
   'settings.title': 'НАЛАШТУВАННЯ',
   'settings.lead':
     'Мови з цього списку використовуються для визначення мов нових колод і озвучування слів.',
@@ -258,6 +257,22 @@ const uk = {
   'settings.myLanguages': 'Мої мови',
   'settings.searchPlaceholder': 'Пошук мови…',
   'settings.hint': 'Нові мови одразу стають доступними для майбутніх колод.',
+  'settings.backupTitle': 'Резервна копія',
+  'settings.backupDescription':
+    'Збережіть усі колоди та налаштування в один JSON-файл або відновіть їх із копії.',
+  'settings.backupExport': 'Завантажити копію',
+  'settings.backupImport': 'Відновити з файлу',
+  'settings.backupInvalid':
+    'Не вдалося прочитати файл. Переконайтеся, що це резервна копія FluentBeaver.',
+  'settings.backupConfirmEyebrow': 'ІМПОРТ КОПІЇ',
+  'settings.backupConfirmTitle': 'Замінити всі дані?',
+  'settings.backupConfirmText':
+    'Поточні колоди та налаштування буде замінено вмістом копії. У копії: колод — {decks}, слів — {words}.',
+  'settings.backupConfirmAction': 'Імпортувати',
+  'settings.supportTitle': 'Система підтримки автора',
+  'settings.supportDescription': 'Якщо застосунок корисний, ви можете підтримати автора.',
+  'settings.supportKoFi': 'Підтримати на Ko-fi',
+  'settings.supportMonobank': 'Підтримати Monobank',
 
   'languageSetup.eyebrow': 'ПЕРШИЙ ЗАПУСК',
   'languageSetup.title': 'Мови навчання',
@@ -539,7 +554,7 @@ const en: Record<MessageKey, string> = {
   'install.apple': 'Apple instructions',
   'install.ok': 'Got it',
 
-  'settings.eyebrow': 'SETTINGS',
+  'settings.eyebrow': 'FLUENTBEAVER',
   'settings.title': 'SETTINGS',
   'settings.lead':
     'Languages in this list are used to detect languages of new decks and to pronounce words.',
@@ -547,6 +562,21 @@ const en: Record<MessageKey, string> = {
   'settings.myLanguages': 'My languages',
   'settings.searchPlaceholder': 'Search language…',
   'settings.hint': 'New languages become available for future decks immediately.',
+  'settings.backupTitle': 'Backup',
+  'settings.backupDescription':
+    'Save all decks and settings to a single JSON file or restore them from a backup.',
+  'settings.backupExport': 'Save backup',
+  'settings.backupImport': 'Restore from file',
+  'settings.backupInvalid': 'Could not read the file. Make sure it is a FluentBeaver backup.',
+  'settings.backupConfirmEyebrow': 'IMPORT BACKUP',
+  'settings.backupConfirmTitle': 'Replace all data?',
+  'settings.backupConfirmText':
+    'Your current decks and settings will be replaced with the backup contents. Backup contains: {decks} decks, {words} words.',
+  'settings.backupConfirmAction': 'Import',
+  'settings.supportTitle': 'Support the author',
+  'settings.supportDescription': 'If the app is useful to you, you can support its author.',
+  'settings.supportKoFi': 'Support on Ko-fi',
+  'settings.supportMonobank': 'Support on Monobank',
 
   'languageSetup.eyebrow': 'FIRST LAUNCH',
   'languageSetup.title': 'Learning languages',
@@ -828,13 +858,29 @@ const pl: Record<MessageKey, string> = {
   'install.apple': 'Instrukcje Apple',
   'install.ok': 'Rozumiem',
 
-  'settings.eyebrow': 'USTAWIENIA',
+  'settings.eyebrow': 'FLUENTBEAVER',
   'settings.title': 'USTAWIENIA',
   'settings.lead': 'Języki z tej listy służą do wykrywania języków nowych talii i wymowy słów.',
   'settings.translation': 'Język tłumaczenia',
   'settings.myLanguages': 'Moje języki',
   'settings.searchPlaceholder': 'Szukaj języka…',
   'settings.hint': 'Nowe języki od razu stają się dostępne dla przyszłych talii.',
+  'settings.backupTitle': 'Kopia zapasowa',
+  'settings.backupDescription':
+    'Zapisz wszystkie talie i ustawienia w jednym pliku JSON lub przywróć je z kopii.',
+  'settings.backupExport': 'Zapisz kopię',
+  'settings.backupImport': 'Przywróć z pliku',
+  'settings.backupInvalid':
+    'Nie udało się odczytać pliku. Upewnij się, że to kopia zapasowa FluentBeaver.',
+  'settings.backupConfirmEyebrow': 'IMPORT KOPII',
+  'settings.backupConfirmTitle': 'Zastąpić wszystkie dane?',
+  'settings.backupConfirmText':
+    'Bieżące talie i ustawienia zostaną zastąpione zawartością kopii. Kopia zawiera: talii — {decks}, słów — {words}.',
+  'settings.backupConfirmAction': 'Importuj',
+  'settings.supportTitle': 'Wsparcie autora',
+  'settings.supportDescription': 'Jeśli aplikacja jest przydatna, możesz wesprzeć autora.',
+  'settings.supportKoFi': 'Wesprzyj przez Ko-fi',
+  'settings.supportMonobank': 'Wesprzyj przez Monobank',
 
   'languageSetup.eyebrow': 'PIERWSZE URUCHOMIENIE',
   'languageSetup.title': 'Języki nauki',

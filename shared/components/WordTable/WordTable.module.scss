@@ -38,11 +38,14 @@
   flex: 1;
   min-width: 0;
   width: 100%;
+  overflow: hidden;
   border: 0;
   outline: 0 !important;
   background: transparent;
   color: v.$ink;
   font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 
   &::-webkit-search-cancel-button,
   &::-webkit-search-decoration,
@@ -81,8 +84,7 @@
 }
 
 .searchField[data-empty] .searchClear {
-  visibility: hidden;
-  pointer-events: none;
+  display: none;
 }
 
 .tableCard {
@@ -479,6 +481,7 @@
   }
 
   .tbody {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -493,6 +496,51 @@
     background: v.$surface;
     border: 1px solid v.$line;
     border-radius: 12px;
+    transition:
+      border-color 0.18s ease,
+      box-shadow 0.18s ease,
+      transform 0.18s ease,
+      opacity 0.18s ease;
+  }
+
+  .row[data-dragging] {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+
+  .dropIndicator {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .dropIndicator td {
+    height: 1px;
+  }
+
+  .dropIndicatorLine {
+    display: none;
+  }
+
+  .dropIndicator + .row,
+  .row:has(+ .dropIndicator) {
+    border-color: v.$green;
+    box-shadow: 0 0 0 2px v.$focus-ring;
+  }
+
+  .dropIndicator + .row {
+    box-shadow:
+      0 -4px 0 v.$green,
+      0 0 0 2px v.$focus-ring;
+  }
+
+  .row:has(+ .dropIndicator) {
+    box-shadow:
+      0 4px 0 v.$green,
+      0 0 0 2px v.$focus-ring;
   }
 
   .row td {
