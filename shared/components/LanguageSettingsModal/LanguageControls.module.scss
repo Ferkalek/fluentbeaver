@@ -262,3 +262,13 @@
     font-size: 16px;
   }
 }
+
+@media (hover: none) {
+  .tagRemove.tagRemove {
+    color: v.$red;
+  }
+
+  .tagRemove[data-hovered] {
+    background: transparent;
+  }
+}
