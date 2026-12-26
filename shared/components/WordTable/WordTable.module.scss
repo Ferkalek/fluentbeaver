@@ -489,7 +489,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 4px 8px;
-    padding: 10px 8px 13px 14px;
+    padding: 10px;
     background: v.$surface;
     border: 1px solid v.$line;
     border-radius: 12px;
@@ -528,7 +528,7 @@
   .dragHandle {
     position: absolute;
     left: 8px;
-    top: 17px;
+    top: 11px;
     width: 30px;
     height: 30px;
     margin-left: 0;

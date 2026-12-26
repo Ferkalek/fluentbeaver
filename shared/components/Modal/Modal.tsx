@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { useI18n } from '@/shared/i18n';
 import styles from './Modal.module.scss';
@@ -16,6 +16,16 @@ type ModalProps = {
 
 export function Modal({ titleId, eyebrow, title, titleMeta, onClose, children }: ModalProps) {
   const { t } = useI18n();
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
   return (
     <div
       className={styles.modalBackdrop}

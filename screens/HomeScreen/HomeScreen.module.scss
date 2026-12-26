@@ -440,8 +440,8 @@
 
 .dragHandle {
   position: absolute;
-  left: 13px;
-  top: 13px;
+  left: 10px;
+  top: 10px;
   width: 44px;
   height: 44px;
   padding: 0;
@@ -786,7 +786,7 @@
   }
 
   .deckCardBody {
-    padding: 16px;
+    padding: 10px;
     display: flex;
     flex-direction: column;
     justify-content: center;
