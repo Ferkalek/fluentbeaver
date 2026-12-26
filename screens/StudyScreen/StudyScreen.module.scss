@@ -1,20 +1,31 @@
 @use '@/styles/variables' as v;
 @use '@/styles/mixins' as m;
 
+.studyPage {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 .studyScreen {
   padding: 32px 0;
   max-width: 560px;
+  width: 100%;
   margin: 0 auto;
+  flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  justify-content: safe center;
 }
 
 .studyProgress {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
   gap: 8px;
-  margin: 34px 0 22px;
+  margin-bottom: 20px;
   color: v.$ink-muted;
   font-size: 9px;
   font-weight: 650;
@@ -31,6 +42,27 @@
   font-style: normal;
   color: v.$level-dot-muted;
   margin: 0 4px;
+}
+
+.studyClose {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  width: 32px;
+  height: 32px;
+  margin: -8px -4px -8px 0;
+  color: v.$red;
+}
+
+.studyClose:hover {
+  background: v.$red-background;
+  color: v.$red;
+}
+
+@media (hover: none) {
+  .studyClose:hover {
+    background: transparent;
+    color: v.$red;
+  }
 }
 
 .studyProgressTrack {
@@ -160,8 +192,12 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   max-width: 100%;
+}
+
+.flashcardWordLine strong {
+  min-width: 0;
 }
 
 .flashcardSound {
@@ -181,11 +217,10 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  margin-top: 11px;
 }
 
 .flashcard strong {
-  font-size: clamp(33px, 7vw, 50px);
+  font-size: 36px;
   line-height: 1.2;
   letter-spacing: -0.055em;
   font-weight: 600;
@@ -194,7 +229,6 @@
 }
 
 .flashcard.isRevealed strong {
-  font-size: 34px;
   color: #286c39;
 }
 
@@ -210,8 +244,10 @@
 }
 
 .flashcardOriginal {
-  color: #7b8b7e;
+  font-style: italic;
   font-size: 13px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .studyControls {
@@ -332,17 +368,13 @@
 
 .finishedActions {
   display: flex;
-  gap: 9px;
-  margin-top: 17px;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 @include m.mobile {
   .studyScreen {
-    padding: 24px 0 36px;
-  }
-
-  .studyProgress {
-    margin: 28px 0 17px;
+    padding: 0;
   }
 
   .flashcardWrap {
@@ -351,22 +383,12 @@
 
   .flashcard {
     min-height: min(45vh, 340px);
-    padding: 24px 20px;
+    padding: 16px;
   }
 
   .flashcardHide {
-    top: 10px;
+    top: 5px;
     right: 10px;
-    width: 38px;
-    height: 38px;
-  }
-
-  .flashcard strong {
-    font-size: 36px;
-  }
-
-  .flashcard.isRevealed strong {
-    font-size: 30px;
   }
 
   .flashcardTip {
@@ -374,7 +396,7 @@
   }
 
   .studyControls {
-    gap: 7px;
+    gap: 8px;
   }
 
   .navButton {
@@ -389,11 +411,11 @@
   }
 
   .ratingButtons {
-    gap: 7px;
+    gap: 6px;
   }
 
   .ratingButton span {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .ratingButton small {
@@ -401,6 +423,6 @@
   }
 
   .studyFinished h1 {
-    font-size: 29px;
+    font-size: 30px;
   }
 }

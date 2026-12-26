@@ -1,6 +1,6 @@
 @use '@/styles/variables' as v;
 
-.pronunciation {
+.pronunciation.pronunciation {
   width: 30px;
   height: 30px;
   color: v.$green;
@@ -14,7 +14,7 @@
   color: v.$green;
 }
 
-.unavailable {
+.unavailable.unavailable {
   color: v.$red;
   cursor: help;
 }

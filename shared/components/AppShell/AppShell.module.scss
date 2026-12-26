@@ -53,13 +53,13 @@
 
 @include m.tablet {
   .mainContent {
-    padding-left: 23px;
-    padding-right: 23px;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 }
 
 @include m.mobile {
   .mainContent {
-    padding: 0 16px 22px;
+    padding: 0 16px 24px;
   }
 }

@@ -40,10 +40,14 @@ const StudyScreen = () => {
   const hiddenCount = deck.words.filter((word) => word.hidden).length;
 
   return (
-    <>
+    <div className={styles.studyPage}>
       <BackLink label={t('study.deck')} onClick={goToDeck} />
       <section className={styles.studyScreen}>
-        <StudyProgress current={session.index} total={session.queue.length} />
+        <StudyProgress
+          current={session.index}
+          total={session.queue.length}
+          onClose={goToDeck}
+        />
 
         {hiddenCount > 0 && (
           <button
@@ -113,7 +117,7 @@ const StudyScreen = () => {
           />
         )}
       </section>
-    </>
+    </div>
   );
 };
 
