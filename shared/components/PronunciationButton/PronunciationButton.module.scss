@@ -3,15 +3,10 @@
 .pronunciation {
   width: 30px;
   height: 30px;
-  color: v.$ink-muted;
+  color: v.$green;
   transition:
     background 0.15s,
     color 0.15s;
-}
-
-.pronunciation:hover {
-  background: v.$green-pale;
-  color: v.$green;
 }
 
 .isSpeaking {
@@ -24,14 +19,33 @@
   cursor: help;
 }
 
-.unavailable:hover {
-  background: v.$red-background;
-  color: v.$red;
-}
-
 .unavailable:focus-visible {
   outline: 2px solid v.$focus;
   outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .pronunciation:hover {
+    background: v.$green-pale;
+    color: v.$green;
+  }
+
+  .unavailable:hover {
+    background: v.$red-background;
+    color: v.$red;
+  }
+}
+
+@media (hover: none) {
+  .pronunciation:hover {
+    background: transparent;
+    color: v.$green;
+  }
+
+  .unavailable:hover {
+    background: transparent;
+    color: v.$red;
+  }
 }
 
 .tooltip {

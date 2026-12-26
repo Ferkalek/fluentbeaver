@@ -9,13 +9,16 @@ import { useDeckActions } from './hooks/useDeckActions';
 import HomeHero from './components/HomeHero/HomeHero';
 import LearningStats from './components/LearningStats/LearningStats';
 import DeckLibrary from './components/DeckLibrary/DeckLibrary';
+import { DeleteDeckModal } from './components/DeleteDeckModal/DeleteDeckModal';
 
 const HomeScreen = () => {
   const { decks, openCreateDeck } = useApp();
 
   const [query, setQuery] = useState('');
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
   const { openDeck, removeDeck, renameDeck, reorderDecks } = useDeckActions();
+  const pendingDeleteDeck = decks.find((deck) => deck.id === pendingDeleteId) ?? null;
 
   const filteredDecks = useMemo(
     () => decks.filter((deck) => deck.name.toLowerCase().includes(query.toLowerCase())),
@@ -37,12 +40,23 @@ const HomeScreen = () => {
         query={query}
         onQueryChange={setQuery}
         onOpenDeck={openDeck}
-        onRemoveDeck={removeDeck}
+        onRemoveDeck={setPendingDeleteId}
         onRenameDeck={renameDeck}
         onReorderDecks={reorderDecks}
         onCreateDeck={() => openCreateDeck({ mode: 'new' })}
         totalDeckCount={decks.length}
       />
+
+      {pendingDeleteDeck && (
+        <DeleteDeckModal
+          deckName={pendingDeleteDeck.name}
+          onCancel={() => setPendingDeleteId(null)}
+          onConfirm={() => {
+            removeDeck(pendingDeleteDeck.id);
+            setPendingDeleteId(null);
+          }}
+        />
+      )}
     </>
   );
 };

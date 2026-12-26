@@ -8,7 +8,7 @@
   gap: 10px;
   flex-wrap: wrap;
   margin: 0 0 16px;
-  padding: 10px;
+  padding: 8px;
   border: 1px solid v.$line;
   border-radius: v.$radius;
   background: v.$surface;
@@ -56,5 +56,18 @@
 @include m.mobile {
   .languageFields {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (hover: none) {
+  .languageActions .languageIconButton:hover {
+    background: transparent;
+    color: v.$ink-muted;
+  }
+
+  .languageActions .languageClearButton,
+  .languageActions .languageClearButton:hover {
+    background: transparent;
+    color: v.$red;
   }
 }

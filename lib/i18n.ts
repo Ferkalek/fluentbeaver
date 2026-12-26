@@ -85,7 +85,7 @@ const uk = {
   'deck.eyebrow': 'КОЛОДА',
   'deck.subtitle': '{count} слів і фраз у цій колоді',
   'deck.addWord': 'Додати словa',
-  'deck.begin': 'Почати навчання',
+  'deck.begin': 'Вчити',
   'deck.lang.front': 'Мова слова',
   'deck.lang.back': 'Мова перекладу',
   'deck.lang.notSpecified': 'Не вказано',
@@ -95,6 +95,11 @@ const uk = {
   'deck.lang.editAria': 'Змінити мови колоди',
   'deck.lang.editTitle': 'Змінити мови',
   'deck.lang.clear': 'Очистити мови колоди',
+  'deck.deleteConfirmEyebrow': 'ВИДАЛЕННЯ КОЛОДИ',
+  'deck.deleteConfirmTitle': 'Видалити колоду?',
+  'deck.deleteConfirmText':
+    'Колоду «{name}» буде видалено разом з усіма словами та прогресом. Цю дію не можна скасувати.',
+  'deck.deleteConfirmAction': 'Видалити',
 
   'wordList.col.word': 'СЛОВО / ФРАЗА',
   'wordList.col.translation': 'ПЕРЕКЛАД',
@@ -359,7 +364,7 @@ const en: Record<MessageKey, string> = {
   'deck.eyebrow': 'DECK',
   'deck.subtitle': '{count} words and phrases in this deck',
   'deck.addWord': 'Add words',
-  'deck.begin': 'Start studying',
+  'deck.begin': 'Study',
   'deck.lang.front': 'Word language',
   'deck.lang.back': 'Main translation language',
   'deck.lang.notSpecified': 'Not specified',
@@ -369,6 +374,11 @@ const en: Record<MessageKey, string> = {
   'deck.lang.editAria': 'Change deck languages',
   'deck.lang.editTitle': 'Change languages',
   'deck.lang.clear': 'Clear deck languages',
+  'deck.deleteConfirmEyebrow': 'DELETE DECK',
+  'deck.deleteConfirmTitle': 'Delete deck?',
+  'deck.deleteConfirmText':
+    'The deck “{name}” and all its words and progress will be deleted. This action cannot be undone.',
+  'deck.deleteConfirmAction': 'Delete',
 
   'wordList.col.word': 'WORD / PHRASE',
   'wordList.col.translation': 'TRANSLATION',
@@ -631,7 +641,7 @@ const pl: Record<MessageKey, string> = {
   'deck.eyebrow': 'TALIA',
   'deck.subtitle': '{count} słów i zwrotów w tej talii',
   'deck.addWord': 'Dodaj słowa',
-  'deck.begin': 'Rozpocznij naukę',
+  'deck.begin': 'Nauka',
   'deck.lang.front': 'Język słowa',
   'deck.lang.back': 'Główny język tłumaczenia',
   'deck.lang.notSpecified': 'Nie wskazano',
@@ -641,6 +651,11 @@ const pl: Record<MessageKey, string> = {
   'deck.lang.editAria': 'Zmień języki talii',
   'deck.lang.editTitle': 'Zmień języki',
   'deck.lang.clear': 'Wyczyść języki talii',
+  'deck.deleteConfirmEyebrow': 'USUWANIE TALII',
+  'deck.deleteConfirmTitle': 'Usunąć talię?',
+  'deck.deleteConfirmText':
+    'Talia „{name}” zostanie usunięta wraz ze wszystkimi słowami i postępem. Tej operacji nie można cofnąć.',
+  'deck.deleteConfirmAction': 'Usuń',
 
   'wordList.col.word': 'SŁOWO / FRAZA',
   'wordList.col.translation': 'TŁUMACZENIE',

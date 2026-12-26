@@ -94,10 +94,6 @@
   gap: 9px;
 }
 
-.detailActions button {
-  min-height: 44px;
-}
-
 @include m.mobile {
   .deckDetail {
     padding: 24px 0 36px;
@@ -118,7 +114,22 @@
   }
 
   .detailActions button {
-    // font-size: 11px;
     flex: 1;
+  }
+}
+
+@media (hover: none) {
+  .titleEditButton:hover,
+  .titleDoneButton:hover {
+    background: transparent;
+    color: inherit;
+    opacity: 0.6;
+  }
+
+  .titleCloseButton,
+  .titleCloseButton:hover {
+    background: transparent;
+    color: v.$red;
+    opacity: 0.6;
   }
 }

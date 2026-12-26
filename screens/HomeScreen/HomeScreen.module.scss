@@ -269,6 +269,11 @@
   font-size: 12px;
 }
 
+.searchBox input:focus,
+.searchBox input:focus-visible {
+  outline: none;
+}
+
 .searchClear {
   flex-shrink: 0;
   width: 24px;
@@ -626,7 +631,7 @@
 }
 
 .addDeckButton {
-  min-width: 44px;
+  min-width: 32px;
   padding: 0;
 }
 
@@ -722,6 +727,8 @@
   }
 
   .sectionHeading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     margin-bottom: 14px;
     gap: 10px;
@@ -732,53 +739,22 @@
   }
 
   .libraryTools {
-    gap: 6px;
+    display: contents;
   }
 
   .libraryTools > button {
+    grid-column: 2;
+    grid-row: 1;
     padding: 0;
     font-size: 0;
     gap: 0;
   }
 
   .searchBox {
-    position: relative;
-    flex-basis: 37px;
-    width: 37px;
-    height: 39px;
-    padding: 0;
-    justify-content: center;
-    border-color: transparent;
-    background: transparent;
-    cursor: pointer;
-  }
-
-  .searchBox input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    border: 0;
-    opacity: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .searchBox:focus-within {
-    flex-grow: 1;
-    justify-content: flex-start;
-    background: v.$surface;
-    border-color: v.$line;
-    padding: 0 10px;
-  }
-
-  .searchBox:focus-within input {
-    position: static;
+    grid-column: 1 / -1;
+    grid-row: 2;
     width: 100%;
-    height: auto;
-    opacity: 1;
-    overflow: visible;
-    pointer-events: auto;
+    height: 40px;
   }
 
   .deckGrid {
@@ -859,9 +835,27 @@
   }
 }
 
-@media (hover: none) and (pointer: coarse) {
+@media (hover: none) {
   .searchBox input,
   .deckTitleInput {
     font-size: 16px;
+  }
+
+  .editButton:hover,
+  .doneButton:hover,
+  .closeButton:hover {
+    background: transparent;
+    color: inherit;
+    opacity: 1;
+  }
+
+  .deleteButton {
+    color: v.$red;
+  }
+
+  .deleteButton:hover {
+    background: transparent;
+    color: v.$red;
+    opacity: 1;
   }
 }

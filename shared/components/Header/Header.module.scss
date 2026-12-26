@@ -131,10 +131,6 @@
     font-weight: 600;
   }
 
-  .noticeButton {
-    height: 30px;
-  }
-
   .noticeClose {
     flex: none;
     width: 32px;
@@ -150,11 +146,11 @@
 
 @include m.mobile {
   .notice {
-    gap: 6px;
-    padding: 5px 8px 5px 16px;
+    gap: 4px;
+    padding: 8px 16px;
 
     .noticeText {
-      font-size: 11px;
+      font-size: 10px;
     }
   }
 }

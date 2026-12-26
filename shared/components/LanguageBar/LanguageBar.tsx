@@ -169,7 +169,7 @@ export function LanguageBar({
           {!missingMetadata && (
             <button
               type='button'
-              className={`icon-button ${styles.languageIconButton}`}
+              className={`icon-button ${styles.languageIconButton} ${styles.languageClearButton}`}
               onClick={() => onSave(null, null)}
               aria-label={t('deck.lang.clear')}
               title={t('deck.lang.clear')}

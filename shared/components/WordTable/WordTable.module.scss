@@ -16,6 +16,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-grow: 1;
   width: min(100%, 280px);
   height: 42px;
   padding: 0 12px;
@@ -36,6 +37,7 @@
 .searchInput {
   flex: 1;
   min-width: 0;
+  width: 100%;
   border: 0;
   outline: 0 !important;
   background: transparent;
@@ -451,8 +453,8 @@
     justify-content: stretch;
   }
 
-  .searchField {
-    width: 100%;
+  .searchInput {
+    font-size: 16px;
   }
 
   .tableCard {
@@ -593,5 +595,29 @@
     border: 1px dashed v.$line-dashed;
     border-radius: 14px;
     padding: 37px 16px;
+  }
+}
+
+@media (hover: none) {
+  .wordHide:hover,
+  .wordEdit:hover {
+    background: transparent;
+    color: v.$ink-muted;
+  }
+
+  .wordDelete,
+  .wordDelete:hover {
+    background: transparent;
+    color: v.$red;
+  }
+
+  .row[data-hovered],
+  .row:hover {
+    border-color: v.$line;
+  }
+
+  .row[data-hovered] td,
+  .row:hover td {
+    background: transparent;
   }
 }
