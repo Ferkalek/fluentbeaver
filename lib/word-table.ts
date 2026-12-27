@@ -12,10 +12,10 @@ export type WordSortDescriptor = {
 
 const STATUS_ORDER: Record<WordStatus, number> = {
   new: 0,
-  seen: 1,
-  again: 2,
-  inProgress: 3,
-  learned: 4,
+  seen: 0,
+  again: 1,
+  inProgress: 2,
+  learned: 3,
 };
 
 export function getWordStatus(word: Pick<Word, 'level' | 'lastSeen'>): WordStatus {
@@ -33,7 +33,9 @@ export function applyWordStatus(word: Word, status: WordStatus, now: number): Wo
   const lastSeen = new Date(now).toISOString();
   if (status === 'seen') return { ...word, level: null, lastSeen };
   if (status === 'again') return { ...word, level: 1, lastSeen };
-  if (status === 'inProgress') return { ...word, level: 2, lastSeen };
+  // A manually selected "in progress" word should be available in the trainer
+  // immediately instead of waiting for the level-2 review interval.
+  if (status === 'inProgress') return { ...word, level: 2, lastSeen: null };
   return { ...word, level: 3, lastSeen };
 }
 

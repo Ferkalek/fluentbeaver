@@ -126,6 +126,7 @@ describe('selectStudyQueue', () => {
 describe('isWordDue', () => {
   it('treats unseen words as due and hidden words as never due', () => {
     expect(isWordDue(word('fresh'), NOW)).toBe(true);
+    expect(isWordDue(word('progress', { level: 2 }), NOW)).toBe(true);
     expect(isWordDue(word('hidden', { hidden: true }), NOW)).toBe(false);
   });
 

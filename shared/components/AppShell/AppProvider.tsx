@@ -32,6 +32,7 @@ export type StudySession = {
   reviewedIds: string[];
   includeHidden: boolean;
   includeLearned: boolean;
+  includeAll: boolean;
 };
 
 export type CreateDeckOptions = {
@@ -71,6 +72,10 @@ type AppContextValue = {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
+// Locale switches remount the locale layout and AppProvider. Keep the active
+// trainer session in module state so the study screen is not lost on remount.
+let rememberedStudySession: StudySession | null = null;
+
 function subscribeOnline(onChange: () => void) {
   window.addEventListener('online', onChange);
   window.addEventListener('offline', onChange);
@@ -99,7 +104,9 @@ export function AppProvider({ children, locale }: { children: ReactNode; locale:
   const [createDeckOpen, setCreateDeckOpen] = useState(false);
   const [createDeckTargetId, setCreateDeckTargetId] = useState<string | null>(null);
   const [createDeckMode, setCreateDeckMode] = useState<'new' | null>(null);
-  const [studySession, setStudySession] = useState<StudySession | null>(null);
+  const [studySession, setStudySession] = useState<StudySession | null>(
+    rememberedStudySession,
+  );
   const [languageSettings, setLanguageSettings] =
     useState<LanguageSettings>(DEFAULT_LANGUAGE_SETTINGS);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -242,6 +249,10 @@ export function AppProvider({ children, locale }: { children: ReactNode; locale:
   }, [decks, ready]);
 
   useEffect(() => {
+    rememberedStudySession = studySession;
+  }, [studySession]);
+
+  useEffect(() => {
     if (
       ready &&
       loadedLanguageSettings.current &&
@@ -263,6 +274,7 @@ export function AppProvider({ children, locale }: { children: ReactNode; locale:
       reviewedIds: [],
       includeHidden: false,
       includeLearned: false,
+      includeAll: false,
     });
     setDecks((current) => current.map((item) => (item.id === deck.id ? { ...item, words } : item)));
     return true;

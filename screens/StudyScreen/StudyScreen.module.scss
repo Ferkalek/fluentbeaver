@@ -63,6 +63,13 @@
     background: transparent;
     color: v.$red;
   }
+
+  .ratingAgain:hover,
+  .ratingHard:hover,
+  .ratingGood:hover {
+    background: v.$surface;
+    border-color: v.$line;
+  }
 }
 
 .studyProgressTrack {
@@ -325,19 +332,31 @@
   color: v.$ink-subtle;
 }
 
+.ratingAgain {
+  color: v.$red;
+}
+
+.ratingHard {
+  color: v.$orange;
+}
+
+.ratingGood {
+  color: v.$green;
+}
+
 .ratingAgain:hover {
-  background: #fff5f0;
-  border-color: #ebd1c5;
+  background: v.$red-background;
+  border-color: rgba(v.$red, 0.3);
 }
 
 .ratingHard:hover {
-  background: #fffcef;
-  border-color: #eadfb4;
+  background: rgba(v.$orange, 0.1);
+  border-color: rgba(v.$orange, 0.35);
 }
 
 .ratingGood:hover {
-  background: #f2faf3;
-  border-color: #cde2d0;
+  background: v.$surface-soft;
+  border-color: rgba(v.$green, 0.3);
 }
 
 .studyFinished {

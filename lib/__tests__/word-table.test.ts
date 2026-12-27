@@ -44,7 +44,7 @@ describe('setWordStatus', () => {
     expect(applyWordStatus(source, 'inProgress', now)).toEqual({
       ...source,
       level: 2,
-      lastSeen: iso,
+      lastSeen: null,
     });
     expect(applyWordStatus(source, 'learned', now)).toEqual({
       ...source,

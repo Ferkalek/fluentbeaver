@@ -66,10 +66,10 @@ const statusLabelKey: Record<ReturnType<typeof getWordStatus>, MessageKey> = {
 
 function statusClass(word: Word) {
   if (word.level) return styles[`level${word.level}`];
-  return word.lastSeen ? styles.levelSeen : styles.levelNew;
+  return styles.levelNew;
 }
 
-const wordStatuses: WordStatus[] = ['new', 'seen', 'again', 'inProgress', 'learned'];
+const wordStatuses: WordStatus[] = ['new', 'again', 'inProgress', 'learned'];
 
 function statusDotClass(status: WordStatus) {
   if (status === 'seen') return styles.statusDotSeen;

@@ -27,6 +27,7 @@ const StudyScreen = () => {
     toggleCurrentWordHidden,
     toggleHiddenCards,
     toggleLearnedCards,
+    toggleAllCards,
     goToPreviousWord,
     goToNextWord,
     repeatStudy,
@@ -43,6 +44,8 @@ const StudyScreen = () => {
   const learnedCount = deck.words.filter(
     (word) => isLearned(word.level) && !word.hidden,
   ).length;
+  const queuedIds = new Set(session.queue);
+  const hasUnqueuedCards = deck.words.some((word) => !queuedIds.has(word.id));
 
   return (
     <div className={styles.studyPage}>
@@ -54,9 +57,21 @@ const StudyScreen = () => {
           onClose={goToDeck}
         />
 
-        {(hiddenCount > 0 || learnedCount > 0) && (
+        {(session.includeAll || hasUnqueuedCards) && (
           <div className={styles.studyToggles}>
-            {hiddenCount > 0 && (
+            <button
+              type='button'
+              className={styles.hiddenToggle}
+              onClick={toggleAllCards}
+              aria-pressed={session.includeAll}
+            >
+              <Icon name='cards' size={16} />
+              {session.includeAll
+                ? t('study.showScheduled')
+                : t('study.showAll', { count: deck.words.length })}
+            </button>
+
+            {!session.includeAll && hiddenCount > 0 && (
               <button
                 type='button'
                 className={styles.hiddenToggle}
@@ -70,7 +85,7 @@ const StudyScreen = () => {
               </button>
             )}
 
-            {learnedCount > 0 && (
+            {!session.includeAll && learnedCount > 0 && (
               <button
                 type='button'
                 className={styles.hiddenToggle}

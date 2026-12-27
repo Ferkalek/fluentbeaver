@@ -3,7 +3,14 @@ import { useParams } from 'next/navigation';
 
 import { useApp } from '@/shared/components/AppShell/AppProvider';
 import { useLocaleRouter } from '@/shared/navigation';
-import { applyRating, isLearned, isWordDue, markWordSeen, setWordHidden } from '@/lib/study';
+import {
+  applyRating,
+  isLearned,
+  isWordDue,
+  markWordSeen,
+  selectStudyQueue,
+  setWordHidden,
+} from '@/lib/study';
 
 type RatingLevel = 1 | 2 | 3;
 
@@ -170,6 +177,56 @@ export function useStudySession() {
     });
   }
 
+  function toggleAllCards() {
+    if (!deck || !session) return;
+
+    const includeAll = !session.includeAll;
+    const now = Date.now();
+
+    setStudySession((current) => {
+      if (!current || current.deckId !== deck.id) return current;
+
+      if (includeAll) {
+        const queue = [...current.queue];
+
+        deck.words.forEach((word) => {
+          if (!queue.includes(word.id)) queue.push(word.id);
+        });
+
+        return { ...current, includeAll: true, queue };
+      }
+
+      const allowed = new Set(selectStudyQueue(deck.words, now));
+
+      if (current.includeHidden) {
+        deck.words.forEach((word) => {
+          if (word.hidden) allowed.add(word.id);
+        });
+      }
+
+      if (current.includeLearned) {
+        deck.words.forEach((word) => {
+          if (!word.hidden && isLearned(word.level)) allowed.add(word.id);
+        });
+      }
+
+      const currentWordId = current.queue[current.index];
+      const queue = current.queue.filter((wordId) => allowed.has(wordId));
+      const index =
+        currentWordId && allowed.has(currentWordId)
+          ? queue.indexOf(currentWordId)
+          : Math.min(current.index, Math.max(queue.length - 1, 0));
+
+      return {
+        ...current,
+        includeAll: false,
+        queue,
+        index: Math.max(index, 0),
+        reviewedIds: current.reviewedIds.filter((wordId) => allowed.has(wordId)),
+      };
+    });
+  }
+
   function goToAdjacentWord(offset: -1 | 1, onNavigate?: () => void) {
     if (!deck || !session) return;
 
@@ -225,6 +282,7 @@ export function useStudySession() {
     toggleCurrentWordHidden,
     toggleHiddenCards,
     toggleLearnedCards,
+    toggleAllCards,
     goToPreviousWord,
     goToNextWord,
     repeatStudy,
