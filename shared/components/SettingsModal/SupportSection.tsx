@@ -2,12 +2,11 @@
 
 import { AUTHOR_SUPPORT_URLS, type AuthorSupportMethod } from '@/lib/constants';
 import { useI18n } from '@/shared/i18n';
-import styles from './LanguageSettingsModal.module.scss';
+import styles from './SettingsModal.module.scss';
 
 export function SupportSection() {
   const { locale, t } = useI18n();
-  const methods: AuthorSupportMethod[] =
-    locale === 'uk' ? ['koFi', 'monobank'] : ['koFi'];
+  const methods: AuthorSupportMethod[] = locale === 'uk' ? ['koFi', 'monobank'] : ['koFi'];
 
   const labels: Record<AuthorSupportMethod, string> = {
     koFi: t('settings.supportKoFi'),

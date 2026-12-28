@@ -1,0 +1,75 @@
+@use '@/styles/variables' as v;
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.section + .section {
+  padding-top: 18px;
+  border-top: 1px solid v.$line-soft;
+}
+
+.sectionTitle {
+  margin: 0 0 6px;
+  color: v.$ink;
+  font-size: 15px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  margin: 0;
+  color: v.$ink-secondary;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.filterList {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filterItem {
+  padding: 9px 11px;
+  border: 1px solid v.$line-soft;
+  border-radius: v.$radius;
+  background: v.$surface-soft;
+}
+
+.filterName {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: v.$ink;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.filterName svg {
+  flex: none;
+  color: v.$ink-muted;
+}
+
+.filterText {
+  margin: 2px 0 0;
+  color: v.$ink-secondary;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.note {
+  margin: 12px 0 0;
+  color: v.$ink-secondary;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.note + .note {
+  margin-top: 7px;
+}

@@ -71,7 +71,7 @@ export function FormSelect({
         <Icon name='chevronDown' size={16} />
       </AriaButton>
 
-      <Popover className={styles.selectPopover} offset={4}>
+      <Popover className={styles.selectPopover} offset={4} shouldFlip>
         {searchable ? (
           <Autocomplete filter={contains}>
             <SearchField aria-label={searchPlaceholder} className={styles.selectSearch}>

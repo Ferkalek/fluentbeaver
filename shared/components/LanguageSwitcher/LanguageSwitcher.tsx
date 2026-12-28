@@ -3,9 +3,9 @@
 import { UI_LOCALES, UI_LOCALE_LABELS } from '@/lib/i18n';
 import { useI18n } from '@/shared/i18n';
 import { useLocaleRouter } from '@/shared/navigation';
-import styles from './LanguageSelector.module.scss';
+import styles from './LanguageSwitcher.module.scss';
 
-export function LanguageSelector() {
+export function LanguageSwitcher() {
   const { locale, t } = useI18n();
   const { switchLocale } = useLocaleRouter();
 

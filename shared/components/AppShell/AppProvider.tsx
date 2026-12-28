@@ -12,7 +12,16 @@ import {
   type SetStateAction,
 } from 'react';
 import { SHELL_CACHE_NAME } from '@/lib/constants';
-import { startStudy } from '@/lib/study';
+import {
+  DEFAULT_STUDY_MODE,
+  DEFAULT_STUDY_SELECTION,
+  EMPTY_STUDY_SESSION_STATS,
+  startStudy,
+  type StudyFilter,
+  type StudyMode,
+  type StudySelection,
+  type StudySessionStats,
+} from '@/lib/study';
 import { loadDecks, saveDecks } from '@/lib/storage';
 import {
   DEFAULT_LANGUAGE_SETTINGS,
@@ -30,9 +39,9 @@ export type StudySession = {
   queue: string[];
   index: number;
   reviewedIds: string[];
-  includeHidden: boolean;
-  includeLearned: boolean;
-  includeAll: boolean;
+  filters: StudyFilter[];
+  mode: StudyMode;
+  stats: StudySessionStats;
 };
 
 export type CreateDeckOptions = {
@@ -61,7 +70,7 @@ type AppContextValue = {
   closeCreateDeck: () => void;
   studySession: StudySession | null;
   setStudySession: Dispatch<SetStateAction<StudySession | null>>;
-  beginStudy: (deckId: string) => boolean;
+  beginStudy: (deckId: string, selection?: StudySelection, mode?: StudyMode) => boolean;
   languageSettings: LanguageSettings;
   setLanguageSettings: Dispatch<SetStateAction<LanguageSettings>>;
   enableLanguage: (code: string) => void;
@@ -262,19 +271,22 @@ export function AppProvider({ children, locale }: { children: ReactNode; locale:
     }
   }, [languageSettings, ready]);
 
-  function beginStudy(deckId: string) {
+  function beginStudy(
+    deckId: string,
+    selection: StudySelection = DEFAULT_STUDY_SELECTION,
+    mode: StudyMode = DEFAULT_STUDY_MODE,
+  ) {
     const deck = decks.find((item) => item.id === deckId);
     if (!deck?.words.length) return false;
-    const { queue, words } = startStudy(deck.words, Date.now());
-    if (!queue.length) return false;
+    const { queue, words } = startStudy(deck.words, Date.now(), selection);
     setStudySession({
       deckId: deck.id,
       queue,
       index: 0,
       reviewedIds: [],
-      includeHidden: false,
-      includeLearned: false,
-      includeAll: false,
+      filters: selection.filters,
+      mode,
+      stats: EMPTY_STUDY_SESSION_STATS,
     });
     setDecks((current) => current.map((item) => (item.id === deck.id ? { ...item, words } : item)));
     return true;

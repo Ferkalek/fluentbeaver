@@ -2,7 +2,7 @@
 @use '@/styles/mixins' as m;
 
 .button {
-  height: 44px;
+  height: 42px;
   min-width: fit-content;
   padding: 0 16px;
   display: inline-flex;
@@ -23,8 +23,6 @@
   white-space: nowrap;
 
   @include m.mobile {
-    height: 32px;
-    min-height: 32px;
     padding: 0 8px;
   }
 }

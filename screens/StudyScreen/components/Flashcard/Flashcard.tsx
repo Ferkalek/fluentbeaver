@@ -1,9 +1,13 @@
-import type { KeyboardEvent } from 'react';
+import type { AnimationEvent, KeyboardEvent } from 'react';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { PronunciationButton } from '@/shared/components/PronunciationButton/PronunciationButton';
+import { StatusIndicator } from '@/shared/components/StatusIndicator/StatusIndicator';
 import type { Word } from '@/lib/types';
+import { getWordStatus } from '@/lib/word-table';
+import { StudyDirection } from '@/lib/constants';
 import { resolveWordLanguage } from '@/lib/languages';
 import { useI18n } from '@/shared/i18n';
+import { useCardSwipe } from '../../hooks/useCardSwipe';
 import styles from '../../StudyScreen.module.scss';
 
 type FlashcardProps = {
@@ -11,8 +15,13 @@ type FlashcardProps = {
   frontLanguage?: string;
   backLanguage?: string;
   revealed: boolean;
+  direction: StudyDirection;
   onToggle: () => void;
   onToggleHidden: () => void;
+  onSwipePrevious?: () => void;
+  onSwipeNext?: () => void;
+  enterFrom?: 'left' | 'right' | null;
+  onEnterAnimationEnd?: () => void;
 };
 
 const Flashcard = ({
@@ -20,15 +29,41 @@ const Flashcard = ({
   frontLanguage,
   backLanguage,
   revealed,
+  direction,
   onToggle,
   onToggleHidden,
+  onSwipePrevious,
+  onSwipeNext,
+  enterFrom = null,
+  onEnterAnimationEnd,
 }: FlashcardProps) => {
   const { t } = useI18n();
+  const swipe = useCardSwipe({ onPrevious: onSwipePrevious, onNext: onSwipeNext });
   const hidden = word.hidden === true;
+  const status = getWordStatus(word);
   const wordFrontLanguage = resolveWordLanguage(word.frontLanguage, frontLanguage);
   const wordBackLanguage = resolveWordLanguage(word.backLanguage, backLanguage);
-  const shownText = revealed ? word.back : word.front;
-  const shownLanguage = revealed ? wordBackLanguage : wordFrontLanguage;
+  const reversed = direction === StudyDirection.BackToFront;
+  const promptText = reversed ? word.back : word.front;
+  const promptLanguage = reversed ? wordBackLanguage : wordFrontLanguage;
+  const answerText = reversed ? word.front : word.back;
+  const answerLanguage = reversed ? wordFrontLanguage : wordBackLanguage;
+  const shownText = revealed ? answerText : promptText;
+  const shownLanguage = revealed ? answerLanguage : promptLanguage;
+  const label = reversed
+    ? revealed
+      ? t('flashcard.labelWord')
+      : t('flashcard.labelGuessWord')
+    : revealed
+      ? t('flashcard.labelTranslation')
+      : t('flashcard.labelGuess');
+  const ariaLabel = reversed
+    ? revealed
+      ? t('flashcard.hideWordAria')
+      : t('flashcard.showWordAria')
+    : revealed
+      ? t('flashcard.hideTranslationAria')
+      : t('flashcard.showTranslationAria');
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -37,46 +72,82 @@ const Flashcard = ({
     }
   }
 
+  function handleCardClick() {
+    if (swipe.consumeSuppressedClick()) return;
+    onToggle();
+  }
+
+  function handleEnterAnimationEnd(event: AnimationEvent<HTMLDivElement>) {
+    if (event.target !== event.currentTarget) return;
+    onEnterAnimationEnd?.();
+  }
+
+  const wrapClassName = [
+    styles.flashcardWrap,
+    swipe.dragging ? styles.isDragging : '',
+    swipe.exiting ? styles.isExiting : '',
+    enterFrom === 'left' ? styles.enterFromLeft : '',
+    enterFrom === 'right' ? styles.enterFromRight : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div className={styles.flashcardWrap}>
+    <div
+      className={wrapClassName}
+      style={{
+        transform: `translate3d(${swipe.offsetX}px, 0, 0)`,
+        opacity: swipe.opacity,
+      }}
+      onTransitionEnd={swipe.onTransitionEnd}
+      {...swipe.handlers}
+    >
       <div
         role='button'
         tabIndex={0}
         className={`${styles.flashcard} ${revealed ? styles.isRevealed : ''}`}
-        onClick={onToggle}
+        onClick={handleCardClick}
         onKeyDown={handleKeyDown}
-        aria-label={
-          revealed
-            ? t('flashcard.hideTranslationAria')
-            : t('flashcard.showTranslationAria')
-        }
+        onAnimationEnd={handleEnterAnimationEnd}
+        aria-label={ariaLabel}
       >
-        <span className={styles.flashcardLabel}>{revealed ? t('flashcard.labelTranslation') : t('flashcard.labelGuess')}</span>
+        <div className={styles.flashcardHeader}>
+          <StatusIndicator status={status} className={styles.flashcardStatus} />
+          <button
+            type='button'
+            className={'icon-button'}
+            onClick={(event) => {
+              event.stopPropagation();
+              onToggleHidden();
+            }}
+            aria-label={
+              hidden
+                ? t('flashcard.showWord', { word: word.front })
+                : t('flashcard.hideWord', { word: word.front })
+            }
+            aria-pressed={hidden}
+            title={hidden ? t('word.showTitle') : t('word.hideTitle')}
+          >
+            <Icon name={hidden ? 'eyeOff' : 'eye'} size={18} />
+          </button>
+        </div>
 
         <div className={styles.flashcardBody}>
+          <span className={styles.flashcardLabel}>{label}</span>
           <div className={styles.flashcardWordLine}>
             <strong className={styles.flashcardContent}>{shownText}</strong>
-            <PronunciationButton
-              text={shownText}
-              language={shownLanguage}
-              size={18}
-              className={styles.flashcardSound}
-            />
+            <PronunciationButton text={shownText} language={shownLanguage} size={18} />
           </div>
+
           {revealed && (
             <div className={styles.flashcardOriginalLine}>
-              <span className={styles.flashcardOriginal}>{word.front}</span>
-              <PronunciationButton
-                text={word.front}
-                language={wordFrontLanguage}
-                size={15}
-                className={styles.flashcardSoundSmall}
-              />
+              <span className={styles.flashcardOriginal}>{promptText}</span>
+              <PronunciationButton text={promptText} language={promptLanguage} size={15} />
             </div>
           )}
         </div>
 
-        <div className={styles.flashcardActions}>
+        <div className={styles.flashcardFooter}>
           {!revealed && (
             <span className={styles.flashcardTip}>
               {t('flashcard.tapTip')} <span>↗</span>
@@ -84,21 +155,6 @@ const Flashcard = ({
           )}
         </div>
       </div>
-
-      <button
-        type='button'
-        className={styles.flashcardHide}
-        onClick={onToggleHidden}
-        aria-label={
-          hidden
-            ? t('flashcard.showWord', { word: word.front })
-            : t('flashcard.hideWord', { word: word.front })
-        }
-        aria-pressed={hidden}
-        title={hidden ? t('word.showTitle') : t('word.hideTitle')}
-      >
-        <Icon name={hidden ? 'eyeOff' : 'eye'} size={18} />
-      </button>
     </div>
   );
 };

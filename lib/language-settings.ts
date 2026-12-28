@@ -79,45 +79,6 @@ export function addEnabledLanguage(
   return { ...settings, enabledLanguages: [...settings.enabledLanguages, normalized] };
 }
 
-export function removeEnabledLanguage(
-  settings: LanguageSettings,
-  code: string,
-): LanguageSettings {
-  const enabledLanguages = settings.enabledLanguages.filter((item) => item !== code);
-  const translationLanguage =
-    settings.translationLanguage === code ? enabledLanguages[0] ?? null : settings.translationLanguage;
-  return { ...settings, enabledLanguages, translationLanguage };
-}
-
-export function setTranslationLanguage(
-  settings: LanguageSettings,
-  code: string | null,
-): LanguageSettings {
-  if (code === null) return { ...settings, translationLanguage: null };
-  if (!isLanguageCode(code)) return settings;
-  return {
-    ...settings,
-    translationLanguage: code,
-    enabledLanguages: settings.enabledLanguages.includes(code)
-      ? settings.enabledLanguages
-      : [...settings.enabledLanguages, code],
-  };
-}
-
-export type SystemLanguageInfo = {
-  raw: string;
-  code: string | null;
-};
-
-export function getSystemLanguage(languages: readonly string[]): SystemLanguageInfo {
-  const raw = languages.find((language) => language.trim()) ?? 'uk';
-  const normalized = normalizeLanguageCode(raw);
-  return {
-    raw,
-    code: isLanguageCode(normalized) ? normalized : null,
-  };
-}
-
 const DEVICE_LANGUAGE_FALLBACKS = ['uk', 'en'];
 
 export function detectDeviceLanguages(languages: readonly string[]): string[] {

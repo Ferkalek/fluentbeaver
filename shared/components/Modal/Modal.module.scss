@@ -27,9 +27,9 @@
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   border: 1px solid #e2e9e2;
-  border-radius: 20px;
+  border-radius: v.$radius-lg;
   background: v.$surface;
-  padding: 25px 27px 22px;
+  padding: 24px;
   box-shadow: 0 24px 80px rgba(18, 47, 26, 0.17);
   animation: modal-in 0.16s ease-out;
 }
@@ -50,11 +50,11 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .modalHeading h2 {
-  font-size: 23px;
+  font-size: 22px;
   line-height: 1.2;
   letter-spacing: -0.04em;
   margin: 0;
@@ -75,8 +75,8 @@
     width: 100%;
     max-height: 92vh;
     max-height: 92dvh;
-    border-radius: 20px 20px 0 0;
-    padding: 24px 19px calc(17px + env(safe-area-inset-bottom));
+    border-radius: v.$radius-lg 20px 0 0;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
     animation: sheet-in 0.18s ease-out;
   }
 

@@ -19,6 +19,25 @@
   justify-content: safe center;
 }
 
+.studyDeckHeader {
+  margin-bottom: 18px;
+  text-align: center;
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    font-weight: 640;
+    overflow-wrap: anywhere;
+  }
+
+  .studyDeckLanguages {
+    margin-top: 5px;
+    color: v.$ink-muted;
+  }
+}
+
 .studyProgress {
   position: relative;
   display: grid;
@@ -30,18 +49,18 @@
   font-size: 9px;
   font-weight: 650;
   letter-spacing: 0.1em;
-}
 
-.studyProgress > span:nth-child(2) {
-  font-size: 10px;
-  color: v.$ink-secondary;
-  letter-spacing: 0;
-}
+  & > span:nth-child(2) {
+    font-size: 10px;
+    color: v.$ink-secondary;
+    letter-spacing: 0;
+  }
 
-.studyProgress > span:nth-child(2) i {
-  font-style: normal;
-  color: v.$level-dot-muted;
-  margin: 0 4px;
+  & > span:nth-child(2) i {
+    font-style: normal;
+    color: v.$level-dot-muted;
+    margin: 0 4px;
+  }
 }
 
 .studyClose.studyClose {
@@ -51,11 +70,11 @@
   height: 32px;
   margin: -8px -4px -8px 0;
   color: v.$red;
-}
 
-.studyClose.studyClose:hover {
-  background: v.$red-background;
-  color: v.$red;
+  &:hover {
+    background: v.$red-background;
+    color: v.$red;
+  }
 }
 
 @media (hover: none) {
@@ -78,52 +97,145 @@
   border-radius: 99px;
   background: v.$line-soft;
   overflow: hidden;
+
+  span {
+    height: 100%;
+    display: block;
+    background: v.$green-bright;
+    border-radius: 99px;
+    transition: width 0.2s;
+  }
 }
 
-.studyProgressTrack span {
-  height: 100%;
-  display: block;
-  background: v.$green-bright;
-  border-radius: 99px;
-  transition: width 0.2s;
-}
-
-.studyToggles {
+.studyToolbar {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   margin: -8px 0 12px;
 }
 
-.hiddenToggle {
-  display: inline-flex;
+.studyToolbarLeft {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 0 11px;
-  border: 1px solid v.$line;
-  border-radius: 999px;
-  background: v.$surface;
-  color: v.$ink-secondary;
-  font-size: 10px;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background 0.15s,
-    border-color 0.15s,
-    color 0.15s;
+  gap: 4px;
+
+  .filterButton,
+  .shuffleButton,
+  .infoButton {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+    border: 1px solid v.$line;
+    background: v.$surface;
+    color: v.$ink-muted;
+
+    &:hover,
+    &:hover,
+    &:hover {
+      border-color: #c8d8ca;
+      background: v.$surface-soft;
+      color: v.$ink;
+    }
+
+    .shuffleButton:disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+
+      &:hover {
+        border-color: v.$line;
+        background: v.$surface;
+        color: v.$ink-muted;
+      }
+    }
+  }
 }
 
-.hiddenToggle:hover {
-  background: v.$surface-soft;
-  border-color: #c8d8ca;
-  color: v.$ink;
+.filterControl {
+  position: relative;
+  display: inline-flex;
+}
+
+.filterClearBadge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  z-index: 3;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid v.$surface;
+  border-radius: 50%;
+  background: v.$red;
+  color: v.$surface;
+  cursor: pointer;
+
+  &:hover {
+    background: v.$red;
+  }
 }
 
 .flashcardWrap {
   position: relative;
   margin-bottom: 20px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+
+.flashcardWrap.isDragging {
+  transition: none;
+  will-change: transform, opacity;
+}
+
+.flashcardWrap.isDragging .flashcard {
+  cursor: grabbing;
+}
+
+.flashcardWrap.isExiting {
+  pointer-events: none;
+  transition:
+    transform 0.2s cubic-bezier(0.4, 0, 1, 1),
+    opacity 0.18s ease;
+  will-change: transform, opacity;
+}
+
+.enterFromLeft .flashcard {
+  animation: study-card-enter-left 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.enterFromRight .flashcard {
+  animation: study-card-enter-right 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes study-card-enter-left {
+  from {
+    opacity: 0.35;
+    transform: translate3d(-48px, 0, 0) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes study-card-enter-right {
+  from {
+    opacity: 0.35;
+    transform: translate3d(48px, 0, 0) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .flashcard {
@@ -131,7 +243,7 @@
   border: 1px solid v.$line;
   border-radius: v.$radius-lg;
   background: v.$surface;
-  padding: 30px;
+  padding: 8px 24px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -142,46 +254,19 @@
     background 0.2s,
     border-color 0.2s;
   width: 100%;
+
+  &:hover {
+    border-color: #b9d1be;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$focus;
+    outline-offset: 3px;
+  }
 }
 
-.flashcardHide {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 2;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border: none;
-  border-radius: 50%;
-  background: v.$surface;
-  color: v.$ink-muted;
-  cursor: pointer;
-  transition:
-    background 0.15s,
-    border-color 0.15s,
-    color 0.15s;
-}
-
-.flashcardHide:hover {
-  background: v.$surface-soft;
-  border-color: #c8d8ca;
-  color: v.$ink;
-}
-
-.flashcard:hover {
-  border-color: #b9d1be;
-}
-
-.flashcard:focus-visible {
-  outline: 2px solid v.$focus;
-  outline-offset: 3px;
-}
-
-.flashcard.isRevealed {
-  background: v.$surface;
-  border-color: #c9dfcc;
+.flashcardStatus {
+  cursor: auto;
 }
 
 .flashcardLabel {
@@ -189,6 +274,14 @@
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.16em;
+}
+
+.flashcardHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
 }
 
 .flashcardBody {
@@ -211,18 +304,6 @@
 
 .flashcardWordLine strong {
   min-width: 0;
-}
-
-.flashcardSound {
-  width: 38px;
-  height: 38px;
-  flex: none;
-}
-
-.flashcardSoundSmall {
-  width: 28px;
-  height: 28px;
-  flex: none;
 }
 
 .flashcardOriginalLine {
@@ -248,12 +329,12 @@
 .flashcardTip {
   color: #839087;
   font-size: 11px;
-}
 
-.flashcardTip span {
-  color: v.$green;
-  font-size: 16px;
-  margin-left: 5px;
+  span {
+    color: v.$green;
+    font-size: 16px;
+    margin-left: 5px;
+  }
 }
 
 .flashcardOriginal {
@@ -261,6 +342,53 @@
   font-size: 13px;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.studyTimer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -10px 0 16px;
+}
+
+.studyTimerTrack {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: v.$line-soft;
+  overflow: hidden;
+}
+
+.studyTimerFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: v.$green-bright;
+  transform-origin: left center;
+  animation-name: study-timer-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.studyTimerLabel {
+  flex: none;
+  min-width: 30px;
+  text-align: right;
+  color: v.$ink-muted;
+  font-size: 10px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes study-timer-fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .studyControls {
@@ -276,23 +404,11 @@
   justify-content: center;
 }
 
-.revealButton {
-  align-self: center;
-  margin: 0 auto;
-}
-
 .navButton {
   width: 46px;
   min-height: 46px;
   padding: 0;
   border-radius: v.$radius;
-}
-
-.ratingTip {
-  margin-top: 0;
-  text-align: center;
-  font-size: 12px;
-  color: v.$ink-secondary;
 }
 
 .ratingArea {
@@ -307,7 +423,7 @@
 }
 
 .ratingButton {
-  height: 44px;
+  height: 42px;
   border: 1px solid v.$line;
   border-radius: v.$radius;
   background: v.$surface;
@@ -320,43 +436,43 @@
   transition:
     background 0.15s,
     border-color 0.15s;
-}
 
-.ratingButton span {
-  font-size: 12px;
-  font-weight: 650;
-}
+  span {
+    font-size: 12px;
+    font-weight: 650;
+  }
 
-.ratingButton small {
-  font-size: 9px;
-  color: v.$ink-subtle;
+  small {
+    font-size: 9px;
+    color: v.$ink-subtle;
+  }
 }
 
 .ratingAgain {
   color: v.$red;
+
+  &:hover {
+    background: v.$red-background;
+    border-color: rgba(v.$red, 0.3);
+  }
 }
 
 .ratingHard {
   color: v.$orange;
+
+  &:hover {
+    background: rgba(v.$orange, 0.1);
+    border-color: rgba(v.$orange, 0.35);
+  }
 }
 
 .ratingGood {
   color: v.$green;
-}
 
-.ratingAgain:hover {
-  background: v.$red-background;
-  border-color: rgba(v.$red, 0.3);
-}
-
-.ratingHard:hover {
-  background: rgba(v.$orange, 0.1);
-  border-color: rgba(v.$orange, 0.35);
-}
-
-.ratingGood:hover {
-  background: v.$surface-soft;
-  border-color: rgba(v.$green, 0.3);
+  &:hover {
+    background: v.$surface-soft;
+    border-color: rgba(v.$green, 0.3);
+  }
 }
 
 .studyFinished {
@@ -365,11 +481,24 @@
   display: flex;
   align-items: center;
   flex-direction: column;
+
+  h1 {
+    font-size: 34px;
+    letter-spacing: -0.05em;
+    line-height: 1.2;
+    margin: 5px 0 7px;
+  }
+
+  & > p:not(:global(.eyebrow)) {
+    max-width: 370px;
+    color: v.$ink-secondary;
+    font-size: 13px;
+  }
 }
 
 .finishedMark {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 999px;
   display: grid;
   place-items: center;
@@ -378,17 +507,98 @@
   margin-bottom: 20px;
 }
 
-.studyFinished h1 {
-  font-size: 34px;
-  letter-spacing: -0.05em;
-  line-height: 1.2;
-  margin: 5px 0 7px;
+.studyEmpty h1 {
+  margin-top: 0;
 }
 
-.studyFinished > p:not(:global(.eyebrow)) {
-  max-width: 370px;
+.emptyMark {
+  background: v.$surface-muted;
+  color: v.$ink-muted;
+}
+
+.finishedStats {
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.finishedSentence {
+  margin: 0;
   color: v.$ink-secondary;
   font-size: 13px;
+  font-weight: 550;
+}
+
+.finishedStatList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.finishedStat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border: 1px solid v.$line-soft;
+  border-radius: 999px;
+  background: v.$surface-muted;
+  color: v.$ink-secondary;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  strong {
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  svg {
+    flex: none;
+  }
+}
+
+.finishedStatAgain {
+  color: v.$red;
+  background: v.$red-background;
+
+  svg,
+  strong {
+    color: v.$red;
+  }
+}
+
+.finishedStatHard {
+  color: v.$orange;
+
+  svg,
+  strong {
+    color: v.$orange;
+  }
+}
+
+.finishedStatGood {
+  color: v.$green;
+
+  svg,
+  strong {
+    color: v.$green;
+  }
+}
+
+.finishedStatLearned {
+  color: v.$green-dark;
+  background: v.$green-pale;
+
+  svg,
+  strong {
+    color: v.$green;
+  }
 }
 
 .finishedActions {
@@ -402,18 +612,30 @@
     padding: 0;
   }
 
+  .studyDeckHeader h1 {
+    font-size: 21px;
+  }
+
+  .modeTrigger {
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
   .flashcardWrap {
     margin-bottom: 20px;
   }
 
   .flashcard {
     min-height: min(45vh, 340px);
-    padding: 16px;
+    padding: 8px 16px 16px;
   }
 
-  .flashcardHide {
-    top: 5px;
-    right: 10px;
+  .flashcardLabel {
+    margin-top: 22px;
+  }
+
+  .studyToolbar {
+    margin-top: 0;
   }
 
   .flashcardTip {
@@ -427,12 +649,6 @@
   .navButton {
     width: 40px;
     min-height: 44px;
-  }
-
-  .revealButton {
-    min-height: 44px;
-    padding: 0 16px;
-    font-size: 12px;
   }
 
   .ratingButtons {

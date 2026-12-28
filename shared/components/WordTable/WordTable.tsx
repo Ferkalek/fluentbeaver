@@ -21,13 +21,17 @@ import {
   useDragAndDrop,
   type DropTarget,
   type DroppableCollectionReorderEvent,
+  type Key,
   type SortDescriptor,
 } from 'react-aria-components';
-import type { MessageKey } from '@/lib/i18n';
 import { resolveWordLanguage } from '@/lib/languages';
 import type { Word } from '@/lib/types';
 import {
   filterWords,
+  formatDueDateTime,
+  formatRelativeDueTime,
+  getWordDueAt,
+  getWordRepeatStatus,
   getWordStatus,
   parseWordSortColumn,
   reorderWordIds,
@@ -37,6 +41,7 @@ import {
 import EmptyWords from '@/shared/components/EmptyWords/EmptyWords';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { PronunciationButton } from '@/shared/components/PronunciationButton/PronunciationButton';
+import { StatusIndicator } from '@/shared/components/StatusIndicator/StatusIndicator';
 import { useOutsideClickDismiss } from '@/shared/hooks/useOutsideClickDismiss';
 import { useI18n } from '@/shared/i18n';
 import styles from './WordTable.module.scss';
@@ -56,91 +61,85 @@ export type WordTableProps = {
   onAddWord?: () => void;
 };
 
-const statusLabelKey: Record<ReturnType<typeof getWordStatus>, MessageKey> = {
-  again: 'word.level.again',
-  inProgress: 'word.level.inProgress',
-  learned: 'word.level.learned',
-  seen: 'word.level.seen',
-  new: 'word.level.new',
-};
-
-function statusClass(word: Word) {
-  if (word.level) return styles[`level${word.level}`];
-  return styles.levelNew;
-}
-
-const wordStatuses: WordStatus[] = ['new', 'again', 'inProgress', 'learned'];
-
-function statusDotClass(status: WordStatus) {
-  if (status === 'seen') return styles.statusDotSeen;
-  if (status === 'again') return styles.statusDotAgain;
-  if (status === 'inProgress') return styles.statusDotInProgress;
-  if (status === 'learned') return styles.statusDotLearned;
-  return styles.statusDotNew;
-}
-
-type WordStatusMenuProps = {
+type WordActionsMenuProps = {
   word: Word;
-  onChange: (word: Word, status: WordStatus) => void;
+  onEdit?: (word: Word) => void;
+  onToggleHidden?: (word: Word) => void;
+  onDelete?: (word: Word) => void;
 };
 
-function WordStatusMenu({ word, onChange }: WordStatusMenuProps) {
+function WordActionsMenu({ word, onEdit, onToggleHidden, onDelete }: WordActionsMenuProps) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
-  const status = getWordStatus(word);
+  const actionsLabel = t('word.actionsAria', { word: word.front });
 
   useOutsideClickDismiss(open, () => setOpen(false), triggerRef, popoverRef);
 
-  return (
-    <MenuTrigger isOpen={open} onOpenChange={setOpen}>
-      <AriaButton
-        ref={triggerRef}
-        className={`${styles.levelPill} ${statusClass(word)} ${styles.levelPillButton}`}
-        aria-label={t('word.statusAria', { word: word.front })}
-      >
-        <i />
-        {t(statusLabelKey[status])}
-        <Icon name='chevronDown' size={11} />
-      </AriaButton>
+  function handleAction(key: Key) {
+    setOpen(false);
 
-      <Popover
-        ref={popoverRef}
-        placement='bottom start'
-        offset={4}
-        isNonModal
-        className={styles.statusPopover}
-      >
-        <Menu
-          aria-label={t('word.statusAria', { word: word.front })}
-          className={styles.statusMenu}
-          onAction={(key) => {
-            const nextStatus = wordStatuses.find((item) => item === key);
-            if (!nextStatus) return;
-            setOpen(false);
-            onChange(word, nextStatus);
-          }}
+    if (key === 'edit') onEdit?.(word);
+    else if (key === 'toggleHidden') onToggleHidden?.(word);
+    else if (key === 'delete') onDelete?.(word);
+  }
+
+  return (
+    <div className={styles.wordActionsMenu}>
+      <MenuTrigger isOpen={open} onOpenChange={setOpen}>
+        <AriaButton
+          ref={triggerRef}
+          className={`icon-button ${styles.wordActionsMenuButton}`}
+          aria-label={actionsLabel}
         >
-          {wordStatuses.map((item) => (
-            <MenuItem
-              key={item}
-              id={item}
-              textValue={t(statusLabelKey[item])}
-              className={styles.statusMenuItem}
-            >
-              <span className={`${styles.statusDot} ${statusDotClass(item)}`} aria-hidden='true' />
-              <span className={styles.statusMenuItemLabel}>{t(statusLabelKey[item])}</span>
-              {status === item && (
-                <span className={styles.statusCheck} aria-hidden='true'>
-                  <Icon name='check' size={14} />
-                </span>
-              )}
-            </MenuItem>
-          ))}
-        </Menu>
-      </Popover>
-    </MenuTrigger>
+          <Icon name='more' size={18} />
+        </AriaButton>
+
+        <Popover
+          ref={popoverRef}
+          className={styles.actionsPopover}
+          placement='bottom end'
+          offset={4}
+          isNonModal
+        >
+          <Menu aria-label={actionsLabel} className={styles.actionsMenu} onAction={handleAction}>
+            {onEdit && (
+              <MenuItem
+                id='edit'
+                textValue={t('word.editTitle')}
+                className={styles.actionsMenuItem}
+              >
+                <Icon name='pencil' size={15} />
+                {t('word.editTitle')}
+              </MenuItem>
+            )}
+
+            {onToggleHidden && (
+              <MenuItem
+                id='toggleHidden'
+                textValue={t(word.hidden ? 'word.showTitle' : 'word.hideTitle')}
+                className={styles.actionsMenuItem}
+              >
+                <Icon name={word.hidden ? 'eyeOff' : 'eye'} size={15} />
+                {t(word.hidden ? 'word.showTitle' : 'word.hideTitle')}
+              </MenuItem>
+            )}
+
+            {onDelete && (
+              <MenuItem
+                id='delete'
+                textValue={t('word.deleteTitle')}
+                className={`${styles.actionsMenuItem} ${styles.actionsMenuDelete}`}
+              >
+                <Icon name='trash' size={15} />
+                {t('word.deleteTitle')}
+              </MenuItem>
+            )}
+          </Menu>
+        </Popover>
+      </MenuTrigger>
+    </div>
   );
 }
 
@@ -161,10 +160,14 @@ const WordTable = ({
   const { t, intlLocale } = useI18n();
   const [query, setQuery] = useState('');
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor | null>(null);
+  const [now] = useState(() => Date.now());
   const canDrag = draggable && Boolean(onReorder);
   const hasActions = Boolean(onEdit || onDelete || onToggleHidden);
   const hasQuery = searchable && Boolean(query.trim());
   const noResults = hasQuery && words.length > 0;
+  // Deck language changes do not mutate word objects, so remount the rows to
+  // refresh pronunciation buttons that depend on the deck-level languages.
+  const languageKey = `${frontLanguage ?? ''}:${backLanguage ?? ''}`;
 
   const displayWords = useMemo(() => {
     const filtered = searchable ? filterWords(words, query, intlLocale) : words;
@@ -179,8 +182,9 @@ const WordTable = ({
         direction: sortDescriptor.direction === 'descending' ? 'descending' : 'ascending',
       },
       intlLocale,
+      now,
     );
-  }, [intlLocale, query, searchable, sortDescriptor, sortable, words]);
+  }, [intlLocale, now, query, searchable, sortDescriptor, sortable, words]);
 
   function handleReorder(event: DroppableCollectionReorderEvent) {
     if (!onReorder || event.target.type !== 'item') return;
@@ -264,7 +268,7 @@ const WordTable = ({
                 {t('wordList.col.word')}
                 {sortable && (
                   <span className={styles.sortIcon}>
-                    <Icon name='chevronDown' size={12} />
+                    <Icon name='chevronDown' size={14} />
                   </span>
                 )}
               </span>
@@ -282,7 +286,7 @@ const WordTable = ({
                 {t('wordList.col.translation')}
                 {sortable && (
                   <span className={styles.sortIcon}>
-                    <Icon name='chevronDown' size={12} />
+                    <Icon name='chevronDown' size={14} />
                   </span>
                 )}
               </span>
@@ -300,7 +304,25 @@ const WordTable = ({
                 {t('wordList.col.knowledge')}
                 {sortable && (
                   <span className={styles.sortIcon}>
-                    <Icon name='chevronDown' size={12} />
+                    <Icon name='chevronDown' size={14} />
+                  </span>
+                )}
+              </span>
+              <ColumnResizer className={styles.resizer} aria-label={t('wordList.resizeAria')} />
+            </Column>
+
+            <Column
+              id='repeat'
+              allowsSorting={sortable}
+              defaultWidth='1fr'
+              minWidth={118}
+              className={styles.column}
+            >
+              <span className={styles.columnLabel}>
+                {t('wordList.col.repeat')}
+                {sortable && (
+                  <span className={styles.sortIcon}>
+                    <Icon name='chevronDown' size={14} />
                   </span>
                 )}
               </span>
@@ -315,12 +337,12 @@ const WordTable = ({
                 className={`${styles.column} ${styles.actionsColumn}`}
               >
                 <span className={styles.columnLabel}>{t('wordList.col.actions')}</span>
-                <ColumnResizer className={styles.resizer} aria-label={t('wordList.resizeAria')} />
               </Column>
             )}
           </TableHeader>
 
           <TableBody
+            key={languageKey}
             items={displayWords}
             className={styles.tbody}
             renderEmptyState={() =>
@@ -342,6 +364,16 @@ const WordTable = ({
           >
             {(word) => {
               const status = getWordStatus(word);
+              const repeatStatus = getWordRepeatStatus(word, now);
+              const dueAt = getWordDueAt(word);
+              const repeatLabel =
+                repeatStatus === 'now'
+                  ? t('word.repeat.now')
+                  : formatRelativeDueTime(dueAt ?? now, now, intlLocale);
+              const repeatTitle =
+                repeatStatus === 'now' || dueAt === null
+                  ? repeatLabel
+                  : t('word.repeat.dueAt', { date: formatDueDateTime(dueAt, intlLocale) });
               const wordFrontLanguage = resolveWordLanguage(word.frontLanguage, frontLanguage);
               const wordBackLanguage = resolveWordLanguage(word.backLanguage, backLanguage);
 
@@ -375,14 +407,39 @@ const WordTable = ({
                   </Cell>
 
                   <Cell>
-                    {onStatusChange ? (
-                      <WordStatusMenu word={word} onChange={onStatusChange} />
-                    ) : (
-                      <span className={`${styles.levelPill} ${statusClass(word)}`}>
-                        <i />
-                        {t(statusLabelKey[status])}
-                      </span>
-                    )}
+                    <StatusIndicator
+                      status={status}
+                      editable={Boolean(onStatusChange)}
+                      onChange={
+                        onStatusChange
+                          ? (nextStatus) => onStatusChange(word, nextStatus)
+                          : undefined
+                      }
+                      ariaLabel={
+                        onStatusChange ? t('word.statusAria', { word: word.front }) : undefined
+                      }
+                    />
+                  </Cell>
+
+                  <Cell>
+                    <span className={styles.repeatCell}>
+                      {word.hidden && (
+                        <span
+                          className={styles.hiddenIndicator}
+                          title={t('study.filter.hidden')}
+                          aria-hidden='true'
+                        >
+                          <Icon name='eyeClosed' size={17} />
+                        </span>
+                      )}
+                      <StatusIndicator
+                        status={repeatStatus}
+                        dot={false}
+                        label={repeatLabel}
+                        title={repeatTitle}
+                        className={styles.repeatIndicator}
+                      />
+                    </span>
                   </Cell>
 
                   {hasActions && (
@@ -428,6 +485,13 @@ const WordTable = ({
                           </button>
                         )}
                       </div>
+
+                      <WordActionsMenu
+                        word={word}
+                        onEdit={onEdit}
+                        onToggleHidden={onToggleHidden}
+                        onDelete={onDelete}
+                      />
                     </Cell>
                   )}
                 </Row>

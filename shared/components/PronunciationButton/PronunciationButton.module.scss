@@ -1,8 +1,6 @@
 @use '@/styles/variables' as v;
 
 .pronunciation.pronunciation {
-  width: 30px;
-  height: 30px;
   color: v.$green;
   transition:
     background 0.15s,
@@ -20,7 +18,7 @@
 }
 
 .unavailable:focus-visible {
-  outline: 2px solid v.$focus;
+  outline: 1px solid v.$focus;
   outline-offset: 2px;
 }
 
@@ -54,7 +52,7 @@
   padding: 7px 9px;
   border-radius: 8px;
   background: #1c3124;
-  color: #fff;
+  color: v.$surface;
   font-size: 11px;
   line-height: 1.45;
   box-shadow: 0 8px 24px rgba(18, 47, 26, 0.22);

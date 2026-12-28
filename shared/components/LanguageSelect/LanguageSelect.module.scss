@@ -8,14 +8,6 @@
   min-width: 0;
 }
 
-.heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 7px;
-}
-
 .label {
   display: block;
   width: 100%;
@@ -23,17 +15,6 @@
   font-weight: 620;
   color: v.$ink;
   margin-bottom: 7px;
-}
-
-.heading .label {
-  width: auto;
-  flex: 1;
-  margin-bottom: 0;
-}
-
-.count {
-  color: v.$ink-muted;
-  font-size: 10px;
 }
 
 .combo {
@@ -46,7 +27,7 @@
 .group {
   display: flex;
   align-items: center;
-  height: 46px;
+  height: 42px;
   border: 1px solid v.$input-border;
   border-radius: 9px;
   background: v.$surface;
@@ -113,6 +94,8 @@
 
 .popover {
   z-index: 30;
+  display: flex;
+  flex-direction: column;
   width: var(--trigger-width);
   min-width: 220px;
   max-width: min(420px, calc(100vw - 32px));
@@ -124,6 +107,8 @@
 }
 
 .listBox {
+  flex: 1 1 auto;
+  min-height: 0;
   max-height: 230px;
   overflow-y: auto;
   padding: 4px;
@@ -252,10 +237,6 @@
 }
 
 @include m.mobile {
-  .group {
-    height: 32px;
-  }
-
   .toggle {
     width: 28px;
     height: 28px;

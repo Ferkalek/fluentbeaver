@@ -11,7 +11,7 @@ import { BackupSection } from './BackupSection';
 import { ImportBackupModal } from './ImportBackupModal';
 import { SupportSection } from './SupportSection';
 
-export function LanguageSettingsModal() {
+export function SettingsModal() {
   const titleId = useId();
   const { t } = useI18n();
   const { closeSettings, setDecks, setLanguageSettings } = useApp();

@@ -1,12 +1,6 @@
 @use '@/styles/variables' as v;
 @use '@/styles/mixins' as m;
 
-.deckDetail {
-  padding: 34px 0 50px;
-  max-width: 850px;
-  margin: 0 auto;
-}
-
 .detailHeading {
   display: flex;
   align-items: flex-end;
@@ -95,10 +89,6 @@
 }
 
 @include m.mobile {
-  .deckDetail {
-    padding: 24px 0 36px;
-  }
-
   .detailHeading {
     display: block;
     padding: 20px 0;
@@ -131,5 +121,45 @@
     background: transparent;
     color: v.$red;
     opacity: 0.6;
+  }
+}
+
+.deckToolbar {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.deckToolbar .deckLanguageBar {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  flex-wrap: nowrap;
+}
+
+.statsButton {
+  width: 42px;
+  height: auto;
+  min-height: 42px;
+  flex: none;
+  padding: 0;
+  border: 1px solid v.$line;
+  border-radius: v.$radius;
+  background: v.$surface;
+  color: v.$ink-muted;
+}
+
+.statsButton:hover {
+  border-color: rgba(v.$ink-muted, 0.25);
+  background: v.$green-pale;
+  color: v.$green;
+}
+
+@media (hover: none) {
+  .statsButton:hover {
+    border-color: v.$line;
+    background: v.$surface;
+    color: v.$ink-muted;
   }
 }

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useApp } from '@/shared/components/AppShell/AppProvider';
-import { isLearned } from '@/lib/study';
+import { computeVocabularyStats } from '@/lib/statistics';
 
 import { useDeckActions } from './hooks/useDeckActions';
 
@@ -16,6 +16,7 @@ const HomeScreen = () => {
 
   const [query, setQuery] = useState('');
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+  const [now] = useState(() => Date.now());
 
   const { openDeck, removeDeck, renameDeck, reorderDecks } = useDeckActions();
   const pendingDeleteDeck = decks.find((deck) => deck.id === pendingDeleteId) ?? null;
@@ -25,16 +26,15 @@ const HomeScreen = () => {
     [decks, query],
   );
 
-  const totalWords = decks.reduce((sum, deck) => sum + deck.words.length, 0);
-
-  const allWords = decks.flatMap((deck) => deck.words);
-
-  const learnedCount = allWords.filter((word) => isLearned(word.level)).length;
+  const vocabularyStats = useMemo(() => {
+    const allWords = decks.flatMap((deck) => deck.words);
+    return computeVocabularyStats(allWords, now);
+  }, [decks, now]);
 
   return (
     <>
       <HomeHero onCreateDeck={() => openCreateDeck({ mode: 'new' })} />
-      <LearningStats totalWords={totalWords} learnedCount={learnedCount} />
+      <LearningStats stats={vocabularyStats} />
       <DeckLibrary
         decks={filteredDecks}
         query={query}

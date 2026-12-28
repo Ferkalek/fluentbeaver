@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
   applyWordStatus,
   filterWords,
+  formatRelativeDueTime,
+  getWordDueAt,
+  getWordRepeatStatus,
   getWordStatus,
+  isWordDue,
   parseWordSortColumn,
   reorderWordIds,
   setWordStatus,
@@ -81,6 +85,7 @@ describe('parseWordSortColumn', () => {
     expect(parseWordSortColumn('word')).toBe('word');
     expect(parseWordSortColumn('translation')).toBe('translation');
     expect(parseWordSortColumn('status')).toBe('status');
+    expect(parseWordSortColumn('repeat')).toBe('repeat');
     expect(parseWordSortColumn('actions')).toBeNull();
     expect(parseWordSortColumn(1)).toBeNull();
   });
@@ -140,6 +145,68 @@ describe('sortWords', () => {
         (item) => item.id,
       ),
     ).toEqual(['a', 'b', 'c']);
+  });
+});
+
+describe('word repeat status', () => {
+  const now = Date.UTC(2026, 5, 15, 12, 0, 0);
+  const iso = new Date(now).toISOString();
+
+  it('shows Now for due words and Later for words still waiting', () => {
+    expect(getWordRepeatStatus(word('new'), now)).toBe('now');
+    expect(getWordRepeatStatus(word('again', { level: 1, lastSeen: iso }), now)).toBe('now');
+    expect(getWordRepeatStatus(word('waiting', { level: 2, lastSeen: iso }), now)).toBe('later');
+    expect(
+      getWordRepeatStatus(
+        word('learned-waiting', { level: 3, lastSeen: iso }),
+        now,
+      ),
+    ).toBe('later');
+    expect(
+      getWordRepeatStatus(
+        word('learned-due', { level: 3, lastSeen: new Date(now - 3 * 86400000).toISOString() }),
+        now,
+      ),
+    ).toBe('now');
+  });
+
+  it('uses the same due rule as the trainer', () => {
+    const waiting = word('waiting', { level: 2, lastSeen: iso });
+    expect(isWordDue(waiting, now)).toBe(false);
+    expect(getWordRepeatStatus(waiting, now)).toBe('later');
+  });
+
+  it('sorts repeat column with due words first', () => {
+    const words = [
+      word('later', { front: 'b', level: 2, lastSeen: iso }),
+      word('now', { front: 'c', level: 1, lastSeen: iso }),
+      word('another-later', { front: 'a', level: 3, lastSeen: iso }),
+    ];
+    expect(
+      sortWords(words, { column: 'repeat', direction: 'ascending' }, 'en', now).map(
+        (item) => item.id,
+      ),
+    ).toEqual(['now', 'another-later', 'later']);
+  });
+});
+
+describe('word due time', () => {
+  const now = Date.UTC(2026, 5, 15, 12, 0, 0);
+  const iso = new Date(now).toISOString();
+
+  it('calculates the exact due time from lastSeen and level', () => {
+    expect(getWordDueAt(word('new'))).toBeNull();
+    expect(getWordDueAt(word('again', { level: 1, lastSeen: iso }))).toBe(now);
+    expect(getWordDueAt(word('progress', { level: 2, lastSeen: iso }))).toBe(now + 86400000);
+    expect(getWordDueAt(word('learned', { level: 3, lastSeen: iso }))).toBe(now + 3 * 86400000);
+  });
+
+  it('formats a relative time for not-due words', () => {
+    expect(formatRelativeDueTime(now + 30 * 60000, now, 'en-GB')).toBe('In 30 minutes');
+    expect(formatRelativeDueTime(now + (4 * 60 + 20) * 60000, now, 'en-GB')).toBe('In 4 hours');
+    expect(formatRelativeDueTime(now + 2 * 86400000, now, 'en-GB')).toBe('In 2 days');
+    expect(formatRelativeDueTime(now + 30 * 1000, now, 'uk-UA')).toBe('Через 1 хвилину');
+    expect(formatRelativeDueTime(now + 2 * 86400000, now, 'pl-PL')).toBe('Za 2 dni');
   });
 });
 

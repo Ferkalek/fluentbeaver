@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 
 import { useApp } from '@/shared/components/AppShell/AppProvider';
@@ -97,19 +97,6 @@ export function useWordModal({ deck }: UseWordModalParams) {
     setWordErrors({});
   }
 
-  useEffect(() => {
-    if (!modal) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        closeModal();
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [modal]);
 
   function openAddWord() {
     setEditingWordId(null);

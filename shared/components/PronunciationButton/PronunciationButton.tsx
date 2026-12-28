@@ -3,10 +3,7 @@
 import { useMemo, useState, useSyncExternalStore, type MouseEvent } from 'react';
 import { Button as AriaButton, Tooltip, TooltipTrigger } from 'react-aria-components';
 import { useI18n } from '@/shared/i18n';
-import {
-  detectLanguage,
-  normalizeDetectedLanguage,
-} from '@/lib/language-detection';
+import { detectLanguage, normalizeDetectedLanguage } from '@/lib/language-detection';
 import { getBrowserVoices, hasVoiceForLanguage, speakText, type SpeechVoice } from '@/lib/speech';
 import { Icon } from '@/shared/components/Icon/Icon';
 import styles from './PronunciationButton.module.scss';
@@ -70,24 +67,13 @@ export function PronunciationButton({
   className,
 }: PronunciationButtonProps) {
   const { t, languageLabel } = useI18n();
-  const apiAvailable = useSyncExternalStore(
-    subscribeNothing,
-    getApiSnapshot,
-    getServerApiSnapshot,
-  );
-  const voices = useSyncExternalStore(
-    subscribeVoices,
-    getVoicesSnapshot,
-    getServerVoicesSnapshot,
-  );
+  const apiAvailable = useSyncExternalStore(subscribeNothing, getApiSnapshot, getServerApiSnapshot);
+  const voices = useSyncExternalStore(subscribeVoices, getVoicesSnapshot, getServerVoicesSnapshot);
   const [speaking, setSpeaking] = useState(false);
 
   const languageCode = language ? normalizeDetectedLanguage(language) : null;
   const detectedLanguage = useMemo(
-    () =>
-      languageCode
-        ? normalizeDetectedLanguage(detectLanguage([text], [languageCode]))
-        : null,
+    () => (languageCode ? normalizeDetectedLanguage(detectLanguage([text], [languageCode])) : null),
     [text, languageCode],
   );
 

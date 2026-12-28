@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { useI18n } from '@/shared/i18n';
 import { useLocaleRouter } from '@/shared/navigation';
 import { useApp } from '@/shared/components/AppShell/AppProvider';
@@ -31,15 +31,6 @@ export function TrainerModal({ onClose }: TrainerModalProps) {
   const selectedDeck =
     decksWithWords.find((deck) => deck.id === selectedDeckId) ?? decksWithWords[0] ?? null;
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
 
   function startTraining(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

@@ -4,9 +4,7 @@ import {
   getLanguage,
   isLanguageCode,
   languageFlag,
-  languageMatchesQuery,
   languageName,
-  languageOptionLabel,
   languagePairsDiffer,
   normalizeLanguageCode,
   resolveWordLanguage,
@@ -43,18 +41,8 @@ describe('languages', () => {
     expect(getLanguage('xx')).toBeNull();
     expect(languageName('uk')).toBe('Українська');
     expect(languageName(null)).toBe('Мова не вказана');
-    expect(languageOptionLabel('en')).toContain('English');
     expect(languageFlag('uk')).toBe('\u{1F1FA}\u{1F1E6}');
     expect(languageFlag('xx')).toBe('');
-  });
-
-  it('matches languages by Ukrainian name, native name, and code', () => {
-    expect(languageMatchesQuery('pl', 'polski')).toBe(true);
-    expect(languageMatchesQuery('pl', 'польськ')).toBe(true);
-    expect(languageMatchesQuery('pl', 'pl')).toBe(true);
-    expect(languageMatchesQuery('pl', '')).toBe(true);
-    expect(languageMatchesQuery('pl', 'deutsch')).toBe(false);
-    expect(languageMatchesQuery('xx', 'polski')).toBe(false);
   });
 
   it('gives every language a distinct two-letter country code', () => {

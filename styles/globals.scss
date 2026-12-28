@@ -3,23 +3,7 @@
 
 :root {
   --canvas: #{v.$canvas};
-  --surface: #{v.$surface};
-  --surface-soft: #{v.$surface-soft};
-  --surface-muted: #{v.$surface-muted};
   --ink: #{v.$ink};
-  --ink-secondary: #{v.$ink-secondary};
-  --ink-muted: #{v.$ink-muted};
-  --line: #{v.$line};
-  --line-soft: #{v.$line-soft};
-  --green: #{v.$green};
-  --green-dark: #{v.$green-dark};
-  --green-bright: #{v.$green-bright};
-  --green-pale: #{v.$green-pale};
-  --orange: #{v.$orange};
-  --radius: #{v.$radius};
-  --radius-lg: #{v.$radius-lg};
-  --content: #{v.$content};
-  --font: #{v.$font};
 }
 
 * {
@@ -83,8 +67,8 @@ button:disabled {
 }
 
 .icon-button {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border: 0;
   border-radius: 50%;
   background: transparent;

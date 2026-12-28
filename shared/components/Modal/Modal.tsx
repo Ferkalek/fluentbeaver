@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, type ReactNode } from 'react';
-import { Icon } from '@/shared/components/Icon/Icon';
+import { IconButton } from '@/shared/components/IconButton/IconButton';
 import { useI18n } from '@/shared/i18n';
 import styles from './Modal.module.scss';
 
@@ -16,6 +16,16 @@ type ModalProps = {
 
 export function Modal({ titleId, eyebrow, title, titleMeta, onClose, children }: ModalProps) {
   const { t } = useI18n();
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -50,13 +60,13 @@ export function Modal({ titleId, eyebrow, title, titleMeta, onClose, children }:
             <h2 id={titleId}>{title}</h2>
             {titleMeta}
           </div>
-          <button
-            className={`icon-button ${styles.modalClose}`}
+          <IconButton
+            className={styles.modalClose}
+            icon='close'
+            size={20}
+            label={t('common.close')}
             onClick={onClose}
-            aria-label={t('common.close')}
-          >
-            <Icon name='close' size={20} />
-          </button>
+          />
         </div>
         {children}
       </section>

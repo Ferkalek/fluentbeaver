@@ -25,6 +25,8 @@
 .sectionActions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
   gap: 8px;
   margin-top: 13px;
 }
@@ -34,7 +36,7 @@
 }
 
 .supportLink {
-  height: 44px;
+  height: 42px;
   padding: 0 16px;
   display: inline-flex;
   align-items: center;
@@ -58,32 +60,8 @@
   border-color: #c8d8ca;
 }
 
-.confirmText {
-  margin: 0;
-  color: v.$ink-secondary;
-  font-size: 13px;
-  line-height: 1.55;
-}
-
-.confirmButton {
-  color: v.$red;
-  border-color: rgba(v.$red, 0.3);
-}
-
-.confirmButton:hover {
-  background: v.$red-background;
-  border-color: rgba(v.$red, 0.45);
-  color: v.$red;
-}
-
 @include m.mobile {
   .sectionActions {
     gap: 6px;
-  }
-
-  .supportLink {
-    height: 32px;
-    min-height: 32px;
-    padding: 0 8px;
   }
 }

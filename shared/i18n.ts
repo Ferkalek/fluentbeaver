@@ -4,12 +4,12 @@ import { useCallback } from 'react';
 import { useApp } from '@/shared/components/AppShell/AppProvider';
 import {
   INTL_LOCALES,
+  formatCardCount,
   formatWordCount,
   languageNameIn,
   translate,
   type MessageKey,
 } from '@/lib/i18n';
-import { languageFlag } from '@/lib/languages';
 
 export function useI18n() {
   const { locale } = useApp();
@@ -26,16 +26,17 @@ export function useI18n() {
   );
 
   const languageLabel = useCallback(
-    (code: string | null | undefined) => {
-      const flag = languageFlag(code);
-      const name = languageNameIn(locale, code);
-      return flag ? `${flag} ${name}` : name;
-    },
+    (code: string | null | undefined) => languageNameIn(locale, code),
     [locale],
   );
 
   const wordsCount = useCallback(
     (count: number) => formatWordCount(locale, count),
+    [locale],
+  );
+
+  const cardsCount = useCallback(
+    (count: number) => formatCardCount(locale, count),
     [locale],
   );
 
@@ -46,5 +47,6 @@ export function useI18n() {
     languageName,
     languageLabel,
     wordsCount,
+    cardsCount,
   };
 }

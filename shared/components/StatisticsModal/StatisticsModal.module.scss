@@ -1,0 +1,236 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section {
+  padding: 12px;
+  border: 1px solid v.$line;
+  border-radius: v.$radius;
+  background: v.$surface;
+}
+
+.section h3 {
+  margin: 0 0 9px;
+  color: v.$ink-secondary;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sectionHead h3 {
+  margin: 0;
+}
+
+.percent {
+  color: v.$green;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.progress {
+  height: 7px;
+}
+
+.caption {
+  margin: 8px 0 0;
+  color: v.$ink-muted;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.statusGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.statusItem {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px;
+  border: 1px solid v.$line-soft;
+  border-radius: 8px;
+  background: v.$surface-muted;
+}
+
+.statusLabel {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  color: v.$ink-muted;
+  font-size: 9px;
+  font-weight: 650;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.statusIcon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: v.$surface;
+  color: v.$ink-muted;
+}
+
+.statusNumbers {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.statusNumbers strong {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.statusNumbers span {
+  color: v.$ink-muted;
+  font-size: 10px;
+  font-weight: 550;
+}
+
+.statusItem[data-status='new'] .statusIcon {
+  background: v.$blue-light;
+  color: #416b94;
+}
+
+.statusItem[data-status='new'] .statusNumbers strong {
+  color: #416b94;
+}
+
+.statusItem[data-status='again'] .statusIcon {
+  background: v.$red-background;
+  color: v.$red;
+}
+
+.statusItem[data-status='again'] .statusNumbers strong {
+  color: v.$red;
+}
+
+.statusItem[data-status='inProgress'] .statusIcon {
+  background: rgba(v.$orange, 0.12);
+  color: v.$orange;
+}
+
+.statusItem[data-status='inProgress'] .statusNumbers strong {
+  color: v.$orange;
+}
+
+.statusItem[data-status='learned'] .statusIcon {
+  background: v.$green-pale;
+  color: v.$green;
+}
+
+.statusItem[data-status='learned'] .statusNumbers strong {
+  color: v.$green;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.metricList {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: v.$surface-muted;
+}
+
+.metricLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: v.$ink-secondary;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.metric strong {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.metric[data-tone='due'] .metricLabel svg,
+.metric[data-tone='due'] strong {
+  color: v.$green;
+}
+
+.metric[data-tone='waiting'] .metricLabel svg,
+.metric[data-tone='waiting'] strong {
+  color: v.$orange;
+}
+
+.metric[data-tone='visible'] .metricLabel svg {
+  color: v.$green;
+}
+
+.metric[data-tone='hidden'] .metricLabel svg {
+  color: v.$ink-muted;
+}
+
+@include m.mobile {
+  .stats {
+    gap: 10px;
+  }
+
+  .section {
+    padding: 10px;
+  }
+
+  .statusGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .columns {
+    gap: 10px;
+  }
+
+  .metric {
+    padding: 6px 8px;
+  }
+
+  .metricLabel {
+    font-size: 10px;
+  }
+
+  .metric strong {
+    font-size: 14px;
+  }
+}

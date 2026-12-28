@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { useApp } from '@/shared/components/AppShell/AppProvider';
 import { useI18n } from '@/shared/i18n';
 import { useLocaleRouter } from '@/shared/navigation';
@@ -9,7 +9,7 @@ import { Icon } from '@/shared/components/Icon/Icon';
 import { Modal } from '@/shared/components/Modal/Modal';
 import { newId } from '@/lib/ids';
 import { LanguageLabel } from '@/shared/components/LanguageLabel/LanguageLabel';
-import { LanguageSelect } from '@/shared/components/LanguageSettingsModal/LanguageControls';
+import { LanguageSelect } from '@/shared/components/LanguageSelect/LanguageSelect';
 import { detectLanguagePair, normalizeDetectedLanguage } from '@/lib/language-detection';
 import { fillMissingDeckLanguages } from '@/lib/decks';
 import { languagePairsDiffer } from '@/lib/languages';
@@ -32,14 +32,8 @@ type DestinationMode = 'existing' | 'new';
 export function CreateDeckModal() {
   const router = useLocaleRouter();
   const { t, wordsCount } = useI18n();
-  const {
-    decks,
-    setDecks,
-    createDeckTargetId,
-    createDeckMode,
-    closeCreateDeck,
-    languageSettings,
-  } = useApp();
+  const { decks, setDecks, createDeckTargetId, createDeckMode, closeCreateDeck, languageSettings } =
+    useApp();
 
   const titleId = useId();
   const deckSelectId = useId();
@@ -92,15 +86,6 @@ export function CreateDeckModal() {
       { front: frontLanguage, back: backLanguage },
     );
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeCreateDeck();
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [closeCreateDeck]);
 
   async function detectAndApplyLanguages(words: Word[]) {
     const detected = detectLanguagePair(
@@ -202,8 +187,11 @@ export function CreateDeckModal() {
       eyebrow={addingToExisting ? t('create.eyebrowAdd') : t('create.eyebrowNew')}
       title={addingToExisting ? t('create.titleAdd') : t('create.titleNew')}
       titleMeta={
-        addingToExisting && selectedDeck && (selectedDeck.frontLanguage || selectedDeck.backLanguage) ? (
+        addingToExisting &&
+        selectedDeck &&
+        (selectedDeck.frontLanguage || selectedDeck.backLanguage) ? (
           <div className={styles.titleLanguages}>
+            <Icon name='language' size={14} />
             {selectedDeck.frontLanguage && <LanguageLabel code={selectedDeck.frontLanguage} />}
             {selectedDeck.frontLanguage && selectedDeck.backLanguage && (
               <span aria-hidden='true'>→</span>
@@ -387,9 +375,7 @@ export function CreateDeckModal() {
           <>
             <FormDivider
               text={
-                addingToExisting
-                  ? t('create.detectedLanguages')
-                  : t('create.dividerDeckLanguages')
+                addingToExisting ? t('create.detectedLanguages') : t('create.dividerDeckLanguages')
               }
             />
             <div className={styles.languageRow}>

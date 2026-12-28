@@ -5,7 +5,7 @@ import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
 import styles from './Header.module.scss';
 import { useApp } from '../AppShell/AppProvider';
-import { LanguageSelector } from '../LanguageSelector/LanguageSelector';
+import { LanguageSwitcher } from '../LanguageSwitcher/LanguageSwitcher';
 import { useI18n } from '@/shared/i18n';
 import { useLocaleRouter } from '@/shared/navigation';
 
@@ -89,7 +89,7 @@ const Header = () => {
           </button>
 
           <div className={styles.topbarActions}>
-            <LanguageSelector />
+            <LanguageSwitcher />
           </div>
         </div>
       </header>

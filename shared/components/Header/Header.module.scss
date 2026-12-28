@@ -61,17 +61,6 @@
   gap: 10px;
 }
 
-.settingsButton {
-  width: 34px;
-  height: 34px;
-  color: v.$ink-muted;
-}
-
-.settingsButton:hover {
-  background: v.$green-pale;
-  color: v.$green;
-}
-
 @include m.tablet {
   .topbarInner {
     padding: 0 20px;

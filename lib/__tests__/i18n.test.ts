@@ -79,7 +79,7 @@ describe('translations', () => {
       'Hello Ann, 2 items',
     );
     expect(formatMessage('Keep {unknown}', { name: 'Ann' })).toBe('Keep {unknown}');
-    expect(translate('en', 'study.showHidden', { count: 3 })).toBe('Show hidden (3)');
+    expect(translate('en', 'study.filter.learned')).toBe('Learned');
   });
 
   it('formats word counts with plural rules', () => {

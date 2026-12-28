@@ -138,62 +138,151 @@
   transform: rotate(15deg);
 }
 
-.statsStrip {
-  padding: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.vocabularyStats {
+  padding: 16px 0 18px;
   border-bottom: 1px solid v.$line;
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.statItem {
+.vocabularyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vocabularyTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vocabularyTitle h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+}
+
+.vocabularyIcon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: v.$radius;
+  background: v.$green-pale;
+  color: v.$green;
+}
+
+.vocabularyWords {
+  flex: none;
+  color: v.$ink-muted;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vocabularyProgressRow {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.statIcon {
-  display: grid;
-  place-items: center;
-  height: 32px;
-  width: 32px;
-  background: v.$surface-muted;
-  border-radius: v.$radius;
-  color: v.$ink-secondary;
+.vocabularyProgress {
+  flex: 1;
+  height: 7px;
 }
 
-.statIconGreen {
+.vocabularyPercent {
+  flex: none;
+  color: v.$green;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.vocabularyStatuses {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vocabularyStatus {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border: 1px solid v.$line-soft;
+  border-radius: 8px;
+  background: v.$surface;
+}
+
+.vocabularyStatusIcon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: v.$surface-muted;
+  color: v.$ink-muted;
+}
+
+.vocabularyStatus strong {
+  flex: none;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.vocabularyStatus > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  color: v.$ink-muted;
+  font-size: 10px;
+  font-weight: 550;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.vocabularyStatus[data-status='new'] .vocabularyStatusIcon {
+  background: v.$blue-light;
+  color: #416b94;
+}
+
+.vocabularyStatus[data-status='new'] strong {
+  color: #416b94;
+}
+
+.vocabularyStatus[data-status='again'] .vocabularyStatusIcon {
+  background: v.$red-background;
+  color: v.$red;
+}
+
+.vocabularyStatus[data-status='again'] strong {
+  color: v.$red;
+}
+
+.vocabularyStatus[data-status='inProgress'] .vocabularyStatusIcon {
+  background: rgba(v.$orange, 0.12);
+  color: v.$orange;
+}
+
+.vocabularyStatus[data-status='inProgress'] strong {
+  color: v.$orange;
+}
+
+.vocabularyStatus[data-status='learned'] .vocabularyStatusIcon {
   background: v.$green-pale;
   color: v.$green;
 }
 
-.statNumber {
-  font-size: 18px;
-  font-weight: 650;
-  letter-spacing: -0.04em;
-}
-
-.statLabel {
-  color: v.$ink-secondary;
-  font-size: 12px;
-}
-
-.statSeparator {
-  height: 30px;
-  border-left: 1px solid v.$line;
-}
-
-.statNote {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: v.$ink-muted;
-  font-size: 12px;
-}
-
-.statNote svg {
-  color: v.$green-bright;
+.vocabularyStatus[data-status='learned'] strong {
+  color: v.$green;
 }
 
 .librarySection {
@@ -252,11 +341,16 @@
   background: v.$surface;
   border-radius: 999px;
   color: v.$ink-muted;
-  transition: flex-grow 0.24s ease;
+  transition:
+    flex-grow 0.24s ease,
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 
 .searchBox:focus-within {
   flex-grow: 1;
+  border-color: v.$focus;
+  box-shadow: 0 0 0 3px v.$focus-ring;
 }
 
 .searchBox input {
@@ -418,20 +512,6 @@
   background: rgba(v.$red, 0.1);
 }
 
-.coverIcon {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  width: 37px;
-  height: 37px;
-  border: 1px solid rgba(24, 78, 40, 0.12);
-  background: rgba(255, 255, 255, 0.52);
-  border-radius: v.$radius;
-  display: grid;
-  place-items: center;
-  color: v.$green;
-}
-
 .coverDecoration {
   position: absolute;
   right: 20px;
@@ -447,8 +527,8 @@
   position: absolute;
   left: 10px;
   top: 10px;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -534,8 +614,6 @@
 .cardMenuButton,
 .doneButton,
 .closeButton {
-  width: 31px;
-  height: 31px;
   opacity: 0.6;
 }
 
@@ -553,59 +631,6 @@
   background: v.$red-background;
   color: v.$red;
   opacity: 1;
-}
-
-.deckMenuPopover {
-  z-index: 30;
-  min-width: 170px;
-  padding: 4px;
-  border: 1px solid v.$line;
-  border-radius: v.$radius;
-  background: v.$surface;
-  box-shadow: 0 14px 40px rgba(18, 47, 26, 0.16);
-  outline: none;
-}
-
-.deckMenu {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  outline: none;
-}
-
-.deckMenuItem {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  padding: 0 10px;
-  border-radius: 8px;
-  color: v.$ink-secondary;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  outline: none;
-}
-
-.deckMenuItem[data-focused],
-.deckMenuItem[data-hovered] {
-  background: v.$surface-soft;
-  color: v.$ink;
-}
-
-.deckMenuItem[data-focus-visible] {
-  outline: 2px solid v.$focus;
-  outline-offset: -2px;
-}
-
-.deckMenuDelete {
-  color: v.$red;
-}
-
-.deckMenuDelete[data-focused],
-.deckMenuDelete[data-hovered] {
-  background: v.$red-background;
-  color: v.$red;
 }
 
 .deckMeta {
@@ -683,7 +708,7 @@
 }
 
 .addDeckButton {
-  min-width: 32px;
+  min-width: 44px;
   padding: 0;
 }
 
@@ -702,10 +727,6 @@
 
   .deckGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .statNote {
-    font-size: 10px;
   }
 }
 
@@ -739,39 +760,26 @@
     display: none;
   }
 
-  .statsStrip {
-    justify-content: space-between;
+  .vocabularyStats {
+    padding: 12px 0 14px;
+    gap: 10px;
   }
 
-  .statItem {
-    gap: 6px;
-    flex-wrap: wrap;
-    max-width: 48%;
-  }
-
-  .statIcon {
-    width: 28px;
-    height: 28px;
-    border-radius: v.$radius;
-  }
-
-  .statNumber {
+  .vocabularyTitle h2 {
     font-size: 16px;
   }
 
-  .statLabel {
-    flex-basis: 100%;
-    font-size: 10px;
-    padding-left: 34px;
-    margin-top: -7px;
+  .vocabularyIcon {
+    width: 28px;
+    height: 28px;
   }
 
-  .statSeparator:has(+ .statNote) {
-    display: none;
+  .vocabularyStatuses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .statNote {
-    display: none;
+  .vocabularyStatus {
+    padding: 6px 8px;
   }
 
   .librarySection {
@@ -900,13 +908,4 @@
     opacity: 1;
   }
 
-  .deckMenuItem[data-hovered] {
-    background: transparent;
-    color: inherit;
-  }
-
-  .deckMenuDelete[data-hovered] {
-    background: transparent;
-    color: v.$red;
-  }
 }

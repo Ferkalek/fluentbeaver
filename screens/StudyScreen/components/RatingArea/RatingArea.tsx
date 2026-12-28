@@ -1,11 +1,10 @@
+import { StudyRating } from '@/lib/constants';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { useI18n } from '@/shared/i18n';
 import styles from '../../StudyScreen.module.scss';
 
-type RatingLevel = 1 | 2 | 3;
-
 type RatingAreaProps = {
-  onRate: (level: RatingLevel) => void;
+  onRate: (level: StudyRating) => void;
 };
 
 const RatingArea = ({ onRate }: RatingAreaProps) => {
@@ -16,7 +15,7 @@ const RatingArea = ({ onRate }: RatingAreaProps) => {
         <button
           type='button'
           className={`${styles.ratingButton} ${styles.ratingAgain}`}
-          onClick={() => onRate(1)}
+          onClick={() => onRate(StudyRating.Again)}
           aria-label={t('rating.again')}
           title={t('rating.again')}
         >
@@ -26,7 +25,7 @@ const RatingArea = ({ onRate }: RatingAreaProps) => {
         <button
           type='button'
           className={`${styles.ratingButton} ${styles.ratingHard}`}
-          onClick={() => onRate(2)}
+          onClick={() => onRate(StudyRating.Hard)}
           aria-label={t('rating.hard')}
           title={t('rating.hard')}
         >
@@ -36,7 +35,7 @@ const RatingArea = ({ onRate }: RatingAreaProps) => {
         <button
           type='button'
           className={`${styles.ratingButton} ${styles.ratingGood}`}
-          onClick={() => onRate(3)}
+          onClick={() => onRate(StudyRating.Good)}
           aria-label={t('rating.good')}
           title={t('rating.good')}
         >

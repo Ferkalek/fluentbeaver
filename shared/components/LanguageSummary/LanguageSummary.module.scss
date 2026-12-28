@@ -1,0 +1,16 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.languageSummary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: v.$ink-secondary;
+
+  svg {
+    color: v.$green;
+    flex: none;
+  }
+}

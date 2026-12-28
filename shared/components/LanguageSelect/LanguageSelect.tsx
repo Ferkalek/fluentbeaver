@@ -15,11 +15,11 @@ import {
   TagList,
 } from 'react-aria-components';
 import type { Key } from 'react-aria-components';
-import { LANGUAGES, getLanguage, type Language } from '@/lib/languages';
+import { LANGUAGES, getLanguage, languageFlag, type Language } from '@/lib/languages';
 import { useI18n } from '@/shared/i18n';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { LanguageLabel } from '@/shared/components/LanguageLabel/LanguageLabel';
-import styles from './LanguageControls.module.scss';
+import styles from './LanguageSelect.module.scss';
 
 type LanguageSelectProps =
   | {
@@ -51,7 +51,11 @@ export function LanguageSelect(props: LanguageSelectProps) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
 
-  const selectedLabel = multiple ? '' : props.value ? languageLabel(props.value) : '';
+  const selectedLabel = multiple
+    ? ''
+    : props.value
+      ? [languageFlag(props.value), languageLabel(props.value)].filter(Boolean).join(' ')
+      : '';
 
   const inputValue = open ? search : selectedLabel;
   const resolvedPlaceholder = placeholder ?? t('languageControls.search');
@@ -144,7 +148,7 @@ export function LanguageSelect(props: LanguageSelectProps) {
             <Icon name='chevronDown' size={16} />
           </AriaButton>
         </Group>
-        <Popover className={styles.popover} offset={4}>
+        <Popover className={styles.popover} offset={4} shouldFlip>
           <ListBox
             className={styles.listBox}
             renderEmptyState={() => (
@@ -159,7 +163,7 @@ export function LanguageSelect(props: LanguageSelectProps) {
                 className={styles.option}
               >
                 <span className={styles.optionText}>
-                  <LanguageLabel code={language.code} />
+                  <LanguageLabel code={language.code} showFlag />
                   <small>{language.nativeName}</small>
                 </span>
                 <span className={styles.check} aria-hidden='true'>
@@ -173,7 +177,7 @@ export function LanguageSelect(props: LanguageSelectProps) {
 
       {!multiple && showSelectedHint && props.value && (
         <span className={styles.selectedHint}>
-          {t('languageControls.selected')} <LanguageLabel code={props.value} />
+          {t('languageControls.selected')} <LanguageLabel code={props.value} showFlag />
         </span>
       )}
 
@@ -191,7 +195,7 @@ export function LanguageSelect(props: LanguageSelectProps) {
                 textValue={languageName(language.code)}
                 className={styles.tag}
               >
-                <LanguageLabel code={language.code} />
+                <LanguageLabel code={language.code} showFlag />
                 <AriaButton
                   slot='remove'
                   className={styles.tagRemove}

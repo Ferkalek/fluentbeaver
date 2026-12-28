@@ -1,0 +1,16 @@
+@use '@/styles/variables' as v;
+
+.progressBar {
+  height: 6px;
+  border-radius: 99px;
+  background: v.$line-soft;
+  overflow: hidden;
+
+  > span {
+    height: 100%;
+    display: block;
+    border-radius: 99px;
+    background: v.$green-bright;
+    transition: width 0.2s ease;
+  }
+}

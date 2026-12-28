@@ -4,32 +4,23 @@ import { languageFlag } from '@/lib/languages';
 import { useI18n } from '@/shared/i18n';
 import styles from './LanguageLabel.module.scss';
 
-type LanguageFlagProps = {
-  code: string | null | undefined;
-  className?: string;
-};
-
-export function LanguageFlag({ code, className }: LanguageFlagProps) {
-  const flag = languageFlag(code);
-  if (!flag) return null;
-  return (
-    <span className={`${styles.flag} ${className ?? ''}`} aria-hidden='true'>
-      {flag}
-    </span>
-  );
-}
-
 type LanguageLabelProps = {
   code: string | null | undefined;
+  showFlag?: boolean;
   className?: string;
 };
 
-export function LanguageLabel({ code, className }: LanguageLabelProps) {
+export function LanguageLabel({ code, showFlag = false, className }: LanguageLabelProps) {
   const { languageName } = useI18n();
+  const flag = showFlag ? languageFlag(code) : '';
 
   return (
     <span className={`${styles.label} ${className ?? ''}`}>
-      <LanguageFlag code={code} />
+      {flag && (
+        <span className={styles.flag} aria-hidden='true'>
+          {flag}
+        </span>
+      )}
       <span>{languageName(code)}</span>
     </span>
   );

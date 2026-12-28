@@ -17,7 +17,7 @@ const StudyProgress = ({ current, total, onClose }: StudyProgressProps) => {
       <span>{t('studyProgress.label')}</span>
 
       <span>
-        {Math.min(current + 1, total)} <i>/</i> {total}
+        {total > 0 ? Math.min(current + 1, total) : 0} <i>/</i> {total}
       </span>
 
       <button

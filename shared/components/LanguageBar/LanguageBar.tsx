@@ -1,25 +1,17 @@
 'use client';
 
-import { useId, useRef, useState, type FormEvent } from 'react';
-import {
-  Button as AriaButton,
-  Menu,
-  MenuItem,
-  MenuTrigger,
-  Popover,
-  type Key,
-} from 'react-aria-components';
+import { useId, useState, type FormEvent } from 'react';
 import { detectLanguagePair, normalizeDetectedLanguage } from '@/lib/language-detection';
 import { useApp } from '@/shared/components/AppShell/AppProvider';
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
-import { LanguageLabel } from '@/shared/components/LanguageLabel/LanguageLabel';
-import { LanguageSelect } from '@/shared/components/LanguageSettingsModal/LanguageControls';
+import { LanguageSelect } from '@/shared/components/LanguageSelect/LanguageSelect';
 import { Modal } from '@/shared/components/Modal/Modal';
 import { FormActions } from '@/shared/components/form/FormActions/FormActions';
-import { useOutsideClickDismiss } from '@/shared/hooks/useOutsideClickDismiss';
 import { useI18n } from '@/shared/i18n';
 import styles from './LanguageBar.module.scss';
+import { ActionMenu } from '../ActionMenu/ActionMenu';
+import { LanguageSummary } from '../LanguageSummary/LanguageSummary';
 
 type LanguageModalProps = {
   titleId: string;
@@ -87,6 +79,7 @@ type LanguageBarProps = {
   words?: readonly { front: string; back: string }[];
   onSave: (frontLanguage: string | null, backLanguage: string | null) => void;
   detectionWords?: readonly { front: string; back: string }[];
+  className?: string;
 };
 
 type ModalMode = 'edit' | 'auto';
@@ -97,6 +90,7 @@ export function LanguageBar({
   words,
   onSave,
   detectionWords,
+  className,
 }: LanguageBarProps) {
   const { languageSettings } = useApp();
   const { t } = useI18n();
@@ -105,12 +99,6 @@ export function LanguageBar({
   const [modalMode, setModalMode] = useState<ModalMode | null>(null);
   const [draftFront, setDraftFront] = useState(frontLanguage ?? '');
   const [draftBack, setDraftBack] = useState(backLanguage ?? '');
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuTriggerRef = useRef<HTMLButtonElement>(null);
-  const menuPopoverRef = useRef<HTMLDivElement>(null);
-
-  useOutsideClickDismiss(menuOpen, () => setMenuOpen(false), menuTriggerRef, menuPopoverRef);
-
   function startEditing() {
     setDraftFront(frontLanguage ?? '');
     setDraftBack(backLanguage ?? '');
@@ -136,7 +124,7 @@ export function LanguageBar({
     setModalMode(null);
   }
 
-  function handleLanguageAction(key: Key) {
+  function handleLanguageAction(key: string) {
     if (key === 'edit') {
       startEditing();
       return;
@@ -164,64 +152,26 @@ export function LanguageBar({
 
   return (
     <>
-      <div className={styles.languageBar}>
-        {missingMetadata ? (
-          <span className={styles.languageSummary}>
-            <Icon name='language' size={16} />
-            {t('deck.lang.missing')}
-          </span>
-        ) : (
-          <span className={styles.languageSummary}>
-            <LanguageLabel code={frontLanguage} />
-            <span aria-hidden='true'>→</span>
-            <LanguageLabel code={backLanguage} />
-          </span>
-        )}
+      <div className={`${styles.languageBar} ${className ?? ''}`}>
+        <LanguageSummary frontLanguage={frontLanguage} backLanguage={backLanguage} />
 
         <div className={styles.languageActions}>
-          <MenuTrigger isOpen={menuOpen} onOpenChange={setMenuOpen}>
-            <AriaButton
-              ref={menuTriggerRef}
-              className={`icon-button ${styles.languageIconButton}`}
-              aria-label={actionsAriaLabel}
-            >
-              <Icon name='more' size={16} />
-            </AriaButton>
-
-            <Popover
-              ref={menuPopoverRef}
-              className={styles.languageMenuPopover}
-              placement='bottom end'
-              offset={4}
-              isNonModal
-            >
-              <Menu
-                aria-label={actionsAriaLabel}
-                className={styles.languageMenu}
-                onAction={handleLanguageAction}
-              >
-                <MenuItem id='edit' className={styles.languageMenuItem}>
-                  <Icon name='pencil' size={15} />
-                  {editTitle}
-                </MenuItem>
-
-                <MenuItem id='auto' className={styles.languageMenuItem}>
-                  <Icon name='spark' size={15} />
-                  {t('deck.lang.auto')}
-                </MenuItem>
-
-                {!missingMetadata && (
-                  <MenuItem
-                    id='clear'
-                    className={`${styles.languageMenuItem} ${styles.languageMenuDelete}`}
-                  >
-                    <Icon name='erase' size={15} />
-                    {t('deck.lang.clear')}
-                  </MenuItem>
-                )}
-              </Menu>
-            </Popover>
-          </MenuTrigger>
+          <ActionMenu
+            ariaLabel={actionsAriaLabel}
+            trigger={<Icon name='more' size={16} />}
+            triggerClassName={`icon-button ${styles.languageIconButton}`}
+            placement='bottom end'
+            minWidth={190}
+            hoverNoneItems
+            items={[
+              { id: 'edit', label: editTitle, icon: 'pencil' },
+              { id: 'auto', label: t('deck.lang.auto'), icon: 'spark' },
+              ...(missingMetadata
+                ? []
+                : [{ id: 'clear', label: t('deck.lang.clear'), icon: 'erase' as const, danger: true }]),
+            ]}
+            onAction={handleLanguageAction}
+          />
         </div>
       </div>
 

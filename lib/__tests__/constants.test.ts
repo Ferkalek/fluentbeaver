@@ -6,6 +6,7 @@ import {
   REVIEW_WAIT_DAYS,
   SHEET_HOSTS,
   SHELL_CACHE_NAME,
+  STUDY_TIMER_SECONDS,
   STORAGE_KEY,
   LANGUAGE_SETTINGS_KEY,
 } from '../constants';
@@ -19,6 +20,7 @@ describe('constants', () => {
     expect(REVIEW_WAIT_DAYS).toEqual({ 1: 0, 2: 1, 3: 3 });
     expect(DAY_MS).toBe(86400000);
     expect(FETCH_TIMEOUT_MS).toBe(12000);
+    expect(STUDY_TIMER_SECONDS).toBe(3);
     expect(SHEET_HOSTS).toEqual(['docs.google.com', 'drive.google.com']);
   });
 });

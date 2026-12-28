@@ -57,6 +57,8 @@ const uk = {
   'home.stats.wordsInLibrary': 'слів у бібліотеці',
   'home.stats.confident': 'впевнено знаю',
   'home.stats.saved': 'Прогрес зберігається на цьому пристрої',
+  'home.stats.title': 'Мій словник',
+  'home.stats.learnedPercent': '{percent}% вивчено',
 
   'home.library.eyebrow': 'ТВОЯ БІБЛІОТЕКА',
   'home.library.title': 'Мої колоди',
@@ -105,10 +107,28 @@ const uk = {
   'deck.deleteConfirmText':
     'Колоду «{name}» буде видалено разом з усіма словами та прогресом. Цю дію не можна скасувати.',
   'deck.deleteConfirmAction': 'Видалити',
+  'deck.stats.openAria': 'Відкрити статистику колоди',
+
+  'stats.eyebrow': 'СТАТИСТИКА',
+  'stats.title': 'Статистика колоди',
+  'stats.vocabularyProgress': 'Прогрес словника',
+  'stats.learnedOfTotal': 'Вивчено · {learned} з {total}',
+  'stats.learningStatus': 'Статус навчання',
+  'stats.status.new': 'Нові',
+  'stats.status.again': 'Повторити',
+  'stats.status.inProgress': 'Сумніваюсь',
+  'stats.status.learned': 'Засвоєні',
+  'stats.reviewSchedule': 'Розклад повторень',
+  'stats.due': 'Заплановані',
+  'stats.notDue': 'Очікують',
+  'stats.visibility': 'Видимість',
+  'stats.visible': 'Видимі',
+  'stats.hidden': 'Приховані',
 
   'wordList.col.word': 'СЛОВО / ФРАЗА',
   'wordList.col.translation': 'ПЕРЕКЛАД',
   'wordList.col.knowledge': 'CТАТУС',
+  'wordList.col.repeat': 'ПОВТОР',
   'wordList.col.lastReview': 'ОСТАННІЙ ПОВТОР',
   'wordList.col.actions': 'ДІЇ',
   'wordList.tableAria': 'Список слів',
@@ -119,10 +139,13 @@ const uk = {
   'wordList.clearSearch': 'Очистити пошук',
   'wordList.resizeAria': 'Змінити ширину стовпця',
   'word.level.again': 'Не знаю',
-  'word.level.inProgress': 'Не впевнений',
+  'word.level.inProgress': 'Сумніваюсь',
   'word.level.learned': 'Знаю',
   'word.level.seen': 'Нове',
   'word.level.new': 'Нове',
+  'word.repeat.now': 'Час повторювати',
+  'word.repeat.later': 'Пізніше',
+  'word.repeat.dueAt': 'Повторення: {date}',
   'word.editAria': 'Редагувати слово {word}',
   'word.editTitle': 'Редагувати слово',
   'word.statusAria': 'Змінити статус слова {word}',
@@ -132,6 +155,7 @@ const uk = {
   'word.hideTitle': 'Приховати',
   'word.deleteAria': 'Видалити слово {word}',
   'word.deleteTitle': 'Видалити слово',
+  'word.actionsAria': 'Дії зі словом {word}',
   'word.deleteConfirmEyebrow': 'ВИДАЛЕННЯ СЛОВА',
   'word.deleteConfirmTitle': 'Видалити слово?',
   'word.deleteConfirmText': 'Слово «{word}» буде видалено з колоди. Цю дію не можна скасувати.',
@@ -142,13 +166,68 @@ const uk = {
   'emptyWords.add': 'Додати словa',
 
   'study.deck': 'Колода',
-  'study.hideHidden': 'Сховати приховані',
-  'study.showHidden': 'Показати приховані ({count})',
-  'study.hideLearned': 'Сховати засвоєні',
-  'study.showLearned': 'Показати засвоєні ({count})',
-  'study.showAll': 'Показати всі ({count})',
-  'study.showScheduled': 'Лише заплановані',
-  'study.ratingTip': 'Наскільки добре згадав?',
+  'study.filterLabel': 'Фільтр',
+  'study.clearFilters': 'Очистити фільтри',
+  'study.modeLabel': 'Режим навчання',
+  'study.shuffleAria': 'Перемішати картки',
+  'study.mode.normal': 'Звичайний',
+  'study.mode.reverse': 'Зворотний',
+  'study.mode.timed': 'З таймером',
+  'study.timerAria': 'Час на відповідь: {seconds} с',
+  'study.timerSeconds': '{seconds} с',
+  'studyHelp.eyebrow': 'ДОВІДКА',
+  'studyHelp.title': 'Як працює тренажер',
+  'studyHelp.openAria': 'Як працює тренажер',
+  'studyHelp.intro':
+    'Тренажер показує слова з вибраної колоди по одному. Прогрес зберігається на цьому пристрої.',
+  'studyHelp.stackTitle': 'Звичайний стек',
+  'studyHelp.stackText':
+    'Без вибраних фільтрів тренажер показує нові слова, переглянуті, позначені «Не знаю», а також «Не впевнений» і «Засвоєні», час повторення яких уже настав. Приховані слова до стеку не потрапляють.',
+  'studyHelp.modesTitle': 'Режими',
+  'studyHelp.modesIntro':
+    'Режим вибирається у спадному списку справа вгорі. Він зберігається під час повторного проходження.',
+  'studyHelp.modeNormal': 'Звичайний — поточна логіка фільтрів і черги.',
+  'studyHelp.modeReverse':
+    'Зворотний — показує переклад замість слова, перевіряє вихідне слово й міняє місцями позначки мов.',
+  'studyHelp.modeTimed':
+    'З таймером — на кожну картку є {seconds} с. Коли час вичерпано, тренажер переходить до наступної картки без зміни статусу.',
+  'studyHelp.shuffleNote':
+    'Кнопка зі стрілками поруч із фільтром перемішує решту карток поточної черги щоразу по-новому.',
+  'studyHelp.filtersTitle': 'Фільтри',
+  'studyHelp.filtersIntro':
+    'Натисни значок фільтра над карткою. Можна вибрати кілька фільтрів одночасно — тренажер покаже всі слова, що підходять хоча б під один із них.',
+  'studyHelp.filterAll':
+    'Усі слова колоди, включно з прихованими та тими, час повторення яких ще не настав.',
+  'studyHelp.filterHidden': 'Лише приховані слова.',
+  'studyHelp.filterNew': 'Усі видимі нові слова та переглянуті слова без оцінки.',
+  'studyHelp.filterLearned': 'Усі видимі засвоєні слова незалежно від дати повторення.',
+  'studyHelp.filterScheduled':
+    'Усі видимі слова, час повторення яких настав: «Не впевнений» і «Засвоєні».',
+  'studyHelp.filterWaiting': 'Усі видимі слова, час повторення яких ще не настав.',
+  'studyHelp.filterAgain': 'Усі видимі слова зі статусом «Не знаю».',
+  'studyHelp.filterInProgress':
+    'Усі видимі слова зі статусом «Не впевнений» незалежно від дати повторення.',
+  'studyHelp.filtersNote':
+    '«Усі» очищає інші вибрані фільтри. Приховані слова показуються у фільтрах статусів лише тоді, коли також увімкнено «Приховані». Якщо зняти всі фільтри, тренажер повернеться до звичайного стеку.',
+  'studyHelp.badgeNote':
+    'Коли фільтри активні, на значку фільтра з’являється червоний бейдж. Натисни на нього, щоб очистити фільтри.',
+  'studyHelp.ratingTitle': 'Картка й оцінка',
+  'studyHelp.ratingText':
+    'Натисни на картку, щоб побачити відповідь. Після цього обери оцінку: «Не знаю» — слово повториться одразу, «Не впевнений» — через 1 день, «Знаю» — через 3 дні.',
+  'studyHelp.hideTitle': 'Приховування слів',
+  'studyHelp.hideText':
+    'Значок ока на картці приховує слово зі звичайного стеку. Побачити приховані слова можна через фільтр «Приховані» або «Усі».',
+  'studyHelp.navigationTitle': 'Навігація',
+  'studyHelp.navigationText':
+    'Стрілки ліворуч і праворуч або свайп картки вліво чи вправо переходять до попереднього чи наступного слова. На фінальному екрані можна повторити навчання з тими самими фільтрами.',
+  'study.filter.all': 'Усі',
+  'study.filter.hidden': 'Приховані',
+  'study.filter.new': 'Нові',
+  'study.filter.learned': 'Засвоєні',
+  'study.filter.scheduled': 'Заплановані',
+  'study.filter.waiting': 'Очікують',
+  'study.filter.again': 'Не знаю',
+  'study.filter.inProgress': 'Сумніваюсь',
   'study.closeTrainer': 'Закрити тренажер',
   'study.prevAria': 'Попереднє слово',
   'study.nextAria': 'Наступне слово',
@@ -157,18 +236,26 @@ const uk = {
   'flashcard.showTranslationAria': 'Показати переклад',
   'flashcard.labelTranslation': 'ПЕРЕКЛАД',
   'flashcard.labelGuess': 'ЗГАДАЙ ПЕРЕКЛАД',
+  'flashcard.labelWord': 'СЛОВО',
+  'flashcard.labelGuessWord': 'ЗГАДАЙ СЛОВО',
+  'flashcard.showWordAria': 'Показати слово',
+  'flashcard.hideWordAria': 'Сховати слово',
   'flashcard.tapTip': 'Торкнись картки, щоб побачити відповідь',
   'flashcard.showWord': 'Показати {word}',
   'flashcard.hideWord': 'Приховати {word}',
   'rating.again': 'Не пам’ятаю',
-  'rating.hard': 'Не впевнений',
+  'rating.hard': 'Сумніваюсь',
   'rating.good': 'Знаю',
   'studyProgress.label': 'ПОВТОРЕННЯ',
   'studyFinished.eyebrow': 'ЧУДОВА РОБОТА',
   'studyFinished.title': 'На сьогодні досить.',
-  'studyFinished.text': 'Ти повторив {words}. Прогрес уже збережено на цьому пристрої.',
+  'studyFinished.text': 'Ти повторив {cards}.',
   'studyFinished.back': 'До колоди',
   'studyFinished.repeat': 'Повторити ще',
+  'studyFinished.newlyLearned': '+{count} вивчено',
+  'studyEmpty.title': 'Немає карток для навчання',
+  'studyEmpty.text':
+    'Немає карток для поточного вибору. Зміни фільтри або повернися пізніше.',
 
   'wordModal.eyebrowEdit': 'РЕДАГУВАТИ У КОЛОДІ',
   'wordModal.eyebrowAdd': 'ДОДАТИ ДО КОЛОДИ',
@@ -321,6 +408,9 @@ const uk = {
   'sheets.errorPrivate':
     'Таблиця приватна або посилання не працює. Відкрийте доступ «Усі, хто має посилання — читач».',
 
+  'cards.one': 'картка',
+  'cards.few': 'картки',
+  'cards.many': 'карток',
   'words.one': 'слово',
   'words.few': 'слова',
   'words.many': 'слів',
@@ -367,6 +457,8 @@ const en: Record<MessageKey, string> = {
   'home.stats.wordsInLibrary': 'words in your library',
   'home.stats.confident': 'confidently know',
   'home.stats.saved': 'Progress is saved on this device',
+  'home.stats.title': 'My vocabulary',
+  'home.stats.learnedPercent': '{percent}% learned',
 
   'home.library.eyebrow': 'YOUR LIBRARY',
   'home.library.title': 'My decks',
@@ -415,10 +507,28 @@ const en: Record<MessageKey, string> = {
   'deck.deleteConfirmText':
     'The deck “{name}” and all its words and progress will be deleted. This action cannot be undone.',
   'deck.deleteConfirmAction': 'Delete',
+  'deck.stats.openAria': 'Open deck statistics',
+
+  'stats.eyebrow': 'STATISTICS',
+  'stats.title': 'Deck stats',
+  'stats.vocabularyProgress': 'Vocabulary progress',
+  'stats.learnedOfTotal': 'Learned · {learned} of {total}',
+  'stats.learningStatus': 'Learning status',
+  'stats.status.new': 'New',
+  'stats.status.again': 'Again',
+  'stats.status.inProgress': 'Not sure',
+  'stats.status.learned': 'Learned',
+  'stats.reviewSchedule': 'Review schedule',
+  'stats.due': 'Scheduled',
+  'stats.notDue': 'Waiting',
+  'stats.visibility': 'Visibility',
+  'stats.visible': 'Visible',
+  'stats.hidden': 'Hidden',
 
   'wordList.col.word': 'WORD / PHRASE',
   'wordList.col.translation': 'TRANSLATION',
   'wordList.col.knowledge': 'KNOWLEDGE',
+  'wordList.col.repeat': 'REPEAT',
   'wordList.col.lastReview': 'LAST REVIEW',
   'wordList.col.actions': 'ACTIONS',
   'wordList.tableAria': 'Words list',
@@ -433,6 +543,9 @@ const en: Record<MessageKey, string> = {
   'word.level.learned': 'Know it',
   'word.level.seen': 'New',
   'word.level.new': 'New',
+  'word.repeat.now': 'Due now',
+  'word.repeat.later': 'Later',
+  'word.repeat.dueAt': 'Due {date}',
   'word.editAria': 'Edit word {word}',
   'word.editTitle': 'Edit word',
   'word.statusAria': 'Change status of {word}',
@@ -442,6 +555,7 @@ const en: Record<MessageKey, string> = {
   'word.hideTitle': 'Hide',
   'word.deleteAria': 'Delete word {word}',
   'word.deleteTitle': 'Delete word',
+  'word.actionsAria': 'Actions for {word}',
   'word.deleteConfirmEyebrow': 'DELETE WORD',
   'word.deleteConfirmTitle': 'Delete word?',
   'word.deleteConfirmText':
@@ -453,13 +567,66 @@ const en: Record<MessageKey, string> = {
   'emptyWords.add': 'Add words',
 
   'study.deck': 'Deck',
-  'study.hideHidden': 'Hide hidden',
-  'study.showHidden': 'Show hidden ({count})',
-  'study.hideLearned': 'Hide learned',
-  'study.showLearned': 'Show learned ({count})',
-  'study.showAll': 'Show all ({count})',
-  'study.showScheduled': 'Scheduled only',
-  'study.ratingTip': 'How well did you remember?',
+  'study.filterLabel': 'Filter',
+  'study.clearFilters': 'Clear filters',
+  'study.modeLabel': 'Study mode',
+  'study.shuffleAria': 'Shuffle cards',
+  'study.mode.normal': 'Normal',
+  'study.mode.reverse': 'Reverse',
+  'study.mode.timed': 'Timed',
+  'study.timerAria': 'Time to answer: {seconds} s',
+  'study.timerSeconds': '{seconds} s',
+  'studyHelp.eyebrow': 'GUIDE',
+  'studyHelp.title': 'How the trainer works',
+  'studyHelp.openAria': 'How the trainer works',
+  'studyHelp.intro':
+    'The trainer shows words from the selected deck one by one. Progress is saved on this device.',
+  'studyHelp.stackTitle': 'Default stack',
+  'studyHelp.stackText':
+    'With no filters selected, the trainer shows new words, seen words, “Don’t know” cards, and “Not sure” or “Learned” cards whose review date has arrived. Hidden words are not included in the stack.',
+  'studyHelp.modesTitle': 'Modes',
+  'studyHelp.modesIntro':
+    'Choose a mode from the dropdown at the top right. It is kept when you repeat the session.',
+  'studyHelp.modeNormal': 'Normal — the current filter and queue logic.',
+  'studyHelp.modeReverse':
+    'Reverse — shows the translation instead of the word, checks the original word, and swaps the language labels.',
+  'studyHelp.modeTimed':
+    'Timed — each card gets {seconds} s. When time runs out, the trainer moves to the next card without changing its status.',
+  'studyHelp.shuffleNote':
+    'The shuffle button next to the filter shuffles the remaining cards of the current queue differently on every click.',
+  'studyHelp.filtersTitle': 'Filters',
+  'studyHelp.filtersIntro':
+    'Tap the filter icon above the card. You can select several filters at once — the trainer will show every word that matches at least one of them.',
+  'studyHelp.filterAll': 'Every word in the deck, including hidden words and cards not yet due.',
+  'studyHelp.filterHidden': 'Hidden words only.',
+  'studyHelp.filterNew': 'All visible new words and seen words without a rating.',
+  'studyHelp.filterLearned': 'All visible learned cards, regardless of review date.',
+  'studyHelp.filterScheduled':
+    'All visible cards that are due for review: “Not sure” and “Learned”.',
+  'studyHelp.filterWaiting': 'All visible cards whose review date has not arrived yet.',
+  'studyHelp.filterAgain': 'All visible cards marked “Don’t know”.',
+  'studyHelp.filterInProgress': 'All visible cards marked “Not sure”, regardless of review date.',
+  'studyHelp.filtersNote':
+    '“All” clears the other selected filters. Hidden words appear in status filters only when “Hidden” is also enabled. Clearing all filters returns to the default stack.',
+  'studyHelp.badgeNote':
+    'When filters are active, a red badge appears on the filter icon. Tap it to clear the filters.',
+  'studyHelp.ratingTitle': 'Card and rating',
+  'studyHelp.ratingText':
+    'Tap the card to see the answer. Then rate it: “Don’t know” repeats the word immediately, “Not sure” in 1 day, and “Know” in 3 days.',
+  'studyHelp.hideTitle': 'Hiding words',
+  'studyHelp.hideText':
+    'The eye icon on a card hides the word from the default stack. You can see hidden words with the “Hidden” or “All” filter.',
+  'studyHelp.navigationTitle': 'Navigation',
+  'studyHelp.navigationText':
+    'The left and right arrows or swiping the card left or right move to the previous or next word. On the finished screen you can repeat the session with the same filters.',
+  'study.filter.all': 'All',
+  'study.filter.hidden': 'Hidden',
+  'study.filter.new': 'New',
+  'study.filter.learned': 'Learned',
+  'study.filter.scheduled': 'Scheduled',
+  'study.filter.waiting': 'Waiting',
+  'study.filter.again': "Don't know",
+  'study.filter.inProgress': 'Not sure',
   'study.closeTrainer': 'Close trainer',
   'study.prevAria': 'Previous word',
   'study.nextAria': 'Next word',
@@ -468,6 +635,10 @@ const en: Record<MessageKey, string> = {
   'flashcard.showTranslationAria': 'Show translation',
   'flashcard.labelTranslation': 'TRANSLATION',
   'flashcard.labelGuess': 'GUESS THE TRANSLATION',
+  'flashcard.labelWord': 'WORD',
+  'flashcard.labelGuessWord': 'GUESS THE WORD',
+  'flashcard.showWordAria': 'Show word',
+  'flashcard.hideWordAria': 'Hide word',
   'flashcard.tapTip': 'Tap the card to see the answer',
   'flashcard.showWord': 'Show {word}',
   'flashcard.hideWord': 'Hide {word}',
@@ -477,9 +648,12 @@ const en: Record<MessageKey, string> = {
   'studyProgress.label': 'REVIEW',
   'studyFinished.eyebrow': 'GREAT WORK',
   'studyFinished.title': 'That is enough for today.',
-  'studyFinished.text': 'You reviewed {words}. Progress is already saved on this device.',
+  'studyFinished.text': 'You reviewed {cards}.',
   'studyFinished.back': 'Back to deck',
   'studyFinished.repeat': 'Study again',
+  'studyFinished.newlyLearned': '+{count} learned',
+  'studyEmpty.title': 'No cards to study',
+  'studyEmpty.text': 'No cards match the current selection. Change the filters or come back later.',
 
   'wordModal.eyebrowEdit': 'EDIT IN DECK',
   'wordModal.eyebrowAdd': 'ADD TO DECK',
@@ -632,6 +806,9 @@ const en: Record<MessageKey, string> = {
   'sheets.errorPrivate':
     'The sheet is private or the link does not work. Set access to “Anyone with the link — Viewer”.',
 
+  'cards.one': 'card',
+  'cards.few': 'cards',
+  'cards.many': 'cards',
   'words.one': 'word',
   'words.few': 'words',
   'words.many': 'words',
@@ -675,6 +852,8 @@ const pl: Record<MessageKey, string> = {
   'home.stats.wordsInLibrary': 'słów w bibliotece',
   'home.stats.confident': 'znam na pewno',
   'home.stats.saved': 'Postęp jest zapisywany na tym urządzeniu',
+  'home.stats.title': 'Moje słownictwo',
+  'home.stats.learnedPercent': '{percent}% nauczone',
 
   'home.library.eyebrow': 'TWOJA BIBLIOTEKA',
   'home.library.title': 'Moje talie',
@@ -723,10 +902,28 @@ const pl: Record<MessageKey, string> = {
   'deck.deleteConfirmText':
     'Talia „{name}” zostanie usunięta wraz ze wszystkimi słowami i postępem. Tej operacji nie można cofnąć.',
   'deck.deleteConfirmAction': 'Usuń',
+  'deck.stats.openAria': 'Otwórz statystyki talii',
+
+  'stats.eyebrow': 'STATYSTYKI',
+  'stats.title': 'Statystyki talii',
+  'stats.vocabularyProgress': 'Postęp słownictwa',
+  'stats.learnedOfTotal': 'Nauczone · {learned} z {total}',
+  'stats.learningStatus': 'Status nauki',
+  'stats.status.new': 'Nowe',
+  'stats.status.again': 'Powtórz',
+  'stats.status.inProgress': 'Niepewnie',
+  'stats.status.learned': 'Opanowane',
+  'stats.reviewSchedule': 'Harmonogram powtórek',
+  'stats.due': 'Zaplanowane',
+  'stats.notDue': 'Oczekujące',
+  'stats.visibility': 'Widoczność',
+  'stats.visible': 'Widoczne',
+  'stats.hidden': 'Ukryte',
 
   'wordList.col.word': 'SŁOWO / FRAZA',
   'wordList.col.translation': 'TŁUMACZENIE',
   'wordList.col.knowledge': 'WIEDZA',
+  'wordList.col.repeat': 'POWTÓRKA',
   'wordList.col.lastReview': 'OSTATNIA POWTÓRKA',
   'wordList.col.actions': 'AKCJE',
   'wordList.tableAria': 'Lista słów',
@@ -741,6 +938,9 @@ const pl: Record<MessageKey, string> = {
   'word.level.learned': 'Znam',
   'word.level.seen': 'Nowe',
   'word.level.new': 'Nowe',
+  'word.repeat.now': 'Czas powtórzyć',
+  'word.repeat.later': 'Później',
+  'word.repeat.dueAt': 'Powtórka: {date}',
   'word.editAria': 'Edytuj słowo {word}',
   'word.editTitle': 'Edytuj słowo',
   'word.statusAria': 'Zmień status słowa {word}',
@@ -750,6 +950,7 @@ const pl: Record<MessageKey, string> = {
   'word.hideTitle': 'Ukryj',
   'word.deleteAria': 'Usuń słowo {word}',
   'word.deleteTitle': 'Usuń słowo',
+  'word.actionsAria': 'Działania dla słowa {word}',
   'word.deleteConfirmEyebrow': 'USUWANIE SŁOWA',
   'word.deleteConfirmTitle': 'Usunąć słowo?',
   'word.deleteConfirmText':
@@ -761,13 +962,69 @@ const pl: Record<MessageKey, string> = {
   'emptyWords.add': 'Dodaj słowa',
 
   'study.deck': 'Talia',
-  'study.hideHidden': 'Ukryj ukryte',
-  'study.showHidden': 'Pokaż ukryte ({count})',
-  'study.hideLearned': 'Ukryj opanowane',
-  'study.showLearned': 'Pokaż opanowane ({count})',
-  'study.showAll': 'Pokaż wszystkie ({count})',
-  'study.showScheduled': 'Tylko zaplanowane',
-  'study.ratingTip': 'Jak dobrze pamiętałeś?',
+  'study.filterLabel': 'Filtr',
+  'study.clearFilters': 'Wyczyść filtry',
+  'study.modeLabel': 'Tryb nauki',
+  'study.shuffleAria': 'Przetasuj karty',
+  'study.mode.normal': 'Normalny',
+  'study.mode.reverse': 'Odwrotny',
+  'study.mode.timed': 'Na czas',
+  'study.timerAria': 'Czas na odpowiedź: {seconds} s',
+  'study.timerSeconds': '{seconds} s',
+  'studyHelp.eyebrow': 'POMOC',
+  'studyHelp.title': 'Jak działa trener',
+  'studyHelp.openAria': 'Jak działa trener',
+  'studyHelp.intro':
+    'Trener pokazuje słowa z wybranej talii po jednym. Postęp jest zapisywany na tym urządzeniu.',
+  'studyHelp.stackTitle': 'Domyślny stos',
+  'studyHelp.stackText':
+    'Gdy nie wybrano filtrów, trener pokazuje nowe słowa, obejrzane, oznaczone „Nie wiem” oraz „Niepewnie” i „Opanowane”, których termin powtórki już nadszedł. Ukryte słowa nie trafiają do stosu.',
+  'studyHelp.modesTitle': 'Tryby',
+  'studyHelp.modesIntro':
+    'Tryb wybiera się z listy rozwijanej w prawym górnym rogu. Jest zachowywany przy powtarzaniu sesji.',
+  'studyHelp.modeNormal': 'Normalny — dotychczasowa logika filtrów i kolejki.',
+  'studyHelp.modeReverse':
+    'Odwrotny — pokazuje tłumaczenie zamiast słowa, sprawdza słowo źródłowe i zamienia oznaczenia języków.',
+  'studyHelp.modeTimed':
+    'Na czas — każda karta ma {seconds} s. Gdy czas się skończy, trener przechodzi do następnej karty bez zmiany jej statusu.',
+  'studyHelp.shuffleNote':
+    'Przycisk tasowania obok filtra za każdym razem miesza pozostałe karty bieżącej kolejki w innej kolejności.',
+  'studyHelp.filtersTitle': 'Filtry',
+  'studyHelp.filtersIntro':
+    'Dotknij ikony filtra nad kartą. Możesz wybrać kilka filtrów jednocześnie — trener pokaże wszystkie słowa pasujące do co najmniej jednego z nich.',
+  'studyHelp.filterAll':
+    'Wszystkie słowa talii, w tym ukryte i te, których termin powtórki jeszcze nie nadszedł.',
+  'studyHelp.filterHidden': 'Tylko ukryte słowa.',
+  'studyHelp.filterNew': 'Wszystkie widoczne nowe słowa oraz obejrzane słowa bez oceny.',
+  'studyHelp.filterLearned': 'Wszystkie widoczne opanowane słowa, niezależnie od daty powtórki.',
+  'studyHelp.filterScheduled':
+    'Wszystkie widoczne słowa, których termin powtórki nadszedł: „Niepewnie” i „Opanowane”.',
+  'studyHelp.filterWaiting':
+    'Wszystkie widoczne słowa, których termin powtórki jeszcze nie nadszedł.',
+  'studyHelp.filterAgain': 'Wszystkie widoczne słowa oznaczone jako „Nie wiem”.',
+  'studyHelp.filterInProgress':
+    'Wszystkie widoczne słowa oznaczone jako „Niepewnie”, niezależnie od daty powtórki.',
+  'studyHelp.filtersNote':
+    '„Wszystkie” czyści pozostałe wybrane filtry. Ukryte słowa pojawiają się w filtrach statusów tylko wtedy, gdy włączono też „Ukryte”. Wyczyszczenie wszystkich filtrów przywraca domyślny stos.',
+  'studyHelp.badgeNote':
+    'Gdy filtry są aktywne, na ikonie filtra pojawia się czerwona plakietka. Dotknij jej, aby wyczyścić filtry.',
+  'studyHelp.ratingTitle': 'Karta i ocena',
+  'studyHelp.ratingText':
+    'Dotknij karty, aby zobaczyć odpowiedź. Potem wybierz ocenę: „Nie wiem” powtarza słowo od razu, „Niepewnie” po 1 dniu, a „Znam” po 3 dniach.',
+  'studyHelp.hideTitle': 'Ukrywanie słów',
+  'studyHelp.hideText':
+    'Ikona oka na karcie ukrywa słowo z domyślnego stosu. Ukryte słowa zobaczysz po włączeniu filtra „Ukryte” lub „Wszystkie”.',
+  'studyHelp.navigationTitle': 'Nawigacja',
+  'studyHelp.navigationText':
+    'Strzałki w lewo i w prawo lub przesunięcie karty w lewo lub w prawo przechodzą do poprzedniego lub następnego słowa. Na ekranie końcowym możesz powtórzyć naukę z tymi samymi filtrami.',
+  'study.filter.all': 'Wszystkie',
+  'study.filter.hidden': 'Ukryte',
+  'study.filter.new': 'Nowe',
+  'study.filter.learned': 'Opanowane',
+  'study.filter.scheduled': 'Zaplanowane',
+  'study.filter.waiting': 'Oczekujące',
+  'study.filter.again': 'Nie wiem',
+  'study.filter.inProgress': 'Niepewnie',
   'study.closeTrainer': 'Zamknij trener',
   'study.prevAria': 'Poprzednie słowo',
   'study.nextAria': 'Następne słowo',
@@ -776,6 +1033,10 @@ const pl: Record<MessageKey, string> = {
   'flashcard.showTranslationAria': 'Pokaż tłumaczenie',
   'flashcard.labelTranslation': 'TŁUMACZENIE',
   'flashcard.labelGuess': 'ODGADNIJ TŁUMACZENIE',
+  'flashcard.labelWord': 'SŁOWO',
+  'flashcard.labelGuessWord': 'ODGADNIJ SŁOWO',
+  'flashcard.showWordAria': 'Pokaż słowo',
+  'flashcard.hideWordAria': 'Ukryj słowo',
   'flashcard.tapTip': 'Dotknij karty, aby zobaczyć odpowiedź',
   'flashcard.showWord': 'Pokaż {word}',
   'flashcard.hideWord': 'Ukryj {word}',
@@ -785,9 +1046,13 @@ const pl: Record<MessageKey, string> = {
   'studyProgress.label': 'POWTÓRKA',
   'studyFinished.eyebrow': 'ŚWIETNA PRACA',
   'studyFinished.title': 'Na dziś wystarczy.',
-  'studyFinished.text': 'Powtórzyłeś {words}. Postęp jest już zapisany na tym urządzeniu.',
+  'studyFinished.text': 'Powtórzyłeś {cards}.',
   'studyFinished.back': 'Do talii',
   'studyFinished.repeat': 'Powtórz jeszcze',
+  'studyFinished.newlyLearned': '+{count} nauczone',
+  'studyEmpty.title': 'Brak kart do nauki',
+  'studyEmpty.text':
+    'Żadna karta nie pasuje do obecnego wyboru. Zmień filtry lub wróć później.',
 
   'wordModal.eyebrowEdit': 'EDYTUJ W TALII',
   'wordModal.eyebrowAdd': 'DODAJ DO TALII',
@@ -940,6 +1205,9 @@ const pl: Record<MessageKey, string> = {
   'sheets.errorPrivate':
     'Arkusz jest prywatny lub link nie działa. Ustaw dostęp „Wszyscy z linkiem — czytelnik”.',
 
+  'cards.one': 'karta',
+  'cards.few': 'karty',
+  'cards.many': 'kart',
   'words.one': 'słowo',
   'words.few': 'słowa',
   'words.many': 'słów',
@@ -1096,14 +1364,17 @@ export function stripLocaleFromPath(pathname: string): string {
   return pathname || '/';
 }
 
-export function localeFromPath(pathname: string): UiLocale | null {
-  const parts = pathname.split('/');
-  return isUiLocale(parts[1]) ? parts[1] : null;
-}
-
-export function formatWordCount(locale: UiLocale, count: number): string {
+function formatUnitCount(locale: UiLocale, count: number, unit: 'words' | 'cards'): string {
   const rules = new Intl.PluralRules(INTL_LOCALES[locale]);
   const category = rules.select(count);
   const form = category === 'one' ? 'one' : category === 'few' ? 'few' : 'many';
-  return `${count} ${translate(locale, `words.${form}` as MessageKey)}`;
+  return `${count} ${translate(locale, `${unit}.${form}` as MessageKey)}`;
+}
+
+export function formatWordCount(locale: UiLocale, count: number): string {
+  return formatUnitCount(locale, count, 'words');
+}
+
+export function formatCardCount(locale: UiLocale, count: number): string {
+  return formatUnitCount(locale, count, 'cards');
 }

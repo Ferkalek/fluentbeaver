@@ -7,7 +7,7 @@ import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { useI18n } from '@/shared/i18n';
 import { FormError } from '../form/FormError/FormError';
-import styles from './LanguageSettingsModal.module.scss';
+import styles from './SettingsModal.module.scss';
 
 type BackupSectionProps = {
   onImport: (backup: BackupData) => void;
@@ -117,11 +117,7 @@ export function BackupSection({ onImport }: BackupSectionProps) {
           {t('settings.backupExport')}
         </Button>
 
-        <Button
-          type='button'
-          variant='outline'
-          onClick={() => fileInputRef.current?.click()}
-        >
+        <Button type='button' variant='outline' onClick={() => fileInputRef.current?.click()}>
           <Icon name='upload' size={16} />
           {t('settings.backupImport')}
         </Button>

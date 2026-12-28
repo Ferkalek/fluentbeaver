@@ -46,7 +46,7 @@
 
 .formInput {
   width: 100%;
-  height: 44px;
+  height: 42px;
   border: 1px solid v.$input-border;
   border-radius: v.$radius;
   padding: 0 10px;
@@ -77,63 +77,6 @@
     opacity: 1;
     -webkit-text-fill-color: v.$disabled-ink;
   }
-}
-
-.selectWrap {
-  position: relative;
-  display: block;
-  width: 100%;
-}
-
-.formSelect {
-  width: 100%;
-  height: 44px;
-  border: 1px solid v.$input-border;
-  border-radius: v.$radius;
-  padding: 0 40px 0 12px;
-  background: v.$surface;
-  color: v.$ink;
-  font-size: 12px;
-  font-family: inherit;
-  appearance: none;
-  cursor: pointer;
-  transition: border-color 0.15s;
-  -webkit-tap-highlight-color: transparent;
-
-  &:focus,
-  &:focus-visible,
-  &:active {
-    border-color: v.$focus;
-    outline: 1px solid v.$focus-ring !important;
-    outline-offset: 0;
-    background-color: v.$surface;
-    box-shadow: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  &[aria-invalid='true'] {
-    border-color: v.$red-border;
-  }
-
-  &:disabled {
-    border-color: v.$disabled-border;
-    background: v.$disabled-background;
-    color: v.$disabled-ink;
-    cursor: not-allowed;
-    opacity: 1;
-    -webkit-text-fill-color: v.$disabled-ink;
-  }
-}
-
-.selectChevron {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: v.$ink-muted;
-  pointer-events: none;
-  display: grid;
-  place-items: center;
 }
 
 .formLabel {
@@ -238,8 +181,8 @@
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  height: 46px;
-  padding: 0 12px 0 13px;
+  height: 42px;
+  padding: 0 10px 0 10px;
   border: 1px solid v.$input-border;
   border-radius: v.$radius;
   background: v.$surface;
@@ -297,6 +240,7 @@
 }
 
 .selectSearch {
+  flex: none;
   padding: 8px;
   border-bottom: 1px solid v.$line-soft;
 }
@@ -325,6 +269,8 @@
 }
 
 .selectListBox {
+  flex: 1 1 auto;
+  min-height: 0;
   max-height: 230px;
   overflow-y: auto;
   padding: 4px;
@@ -385,19 +331,7 @@
     margin: 22px 0 18px;
   }
 
-  .tab {
-    min-height: 32px;
-  }
-
-  .formInput,
-  .formSelect,
-  .selectTrigger,
-  .selectSearchInput {
-    height: 32px;
-  }
-
   .selectOption {
-    min-height: 32px;
     padding: 4px 9px;
   }
 
@@ -406,8 +340,6 @@
 
     button {
       flex: 1;
-      height: 32px;
-      min-height: 32px;
     }
   }
 

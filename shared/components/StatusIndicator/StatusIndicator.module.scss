@@ -1,0 +1,205 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.statusIndicator {
+  width: max-content;
+  min-width: 0;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid v.$line;
+  border-radius: 999px;
+  background: transparent;
+  color: v.$ink-muted;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: v.$level-dot-muted;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statusIndicator[data-status='new'],
+.statusIndicator[data-status='seen'] {
+  color: #416b94;
+  border-color: rgba(#416b94, 0.25);
+  background: v.$blue-light;
+}
+
+.dot[data-status='new'],
+.dot[data-status='seen'] {
+  background: #5b84ad;
+}
+
+.statusIndicator[data-status='again'] {
+  color: v.$red;
+  border-color: rgba(v.$red, 0.25);
+  background: rgba(v.$red, 0.1);
+}
+
+.dot[data-status='again'] {
+  background: rgba(v.$red, 0.5);
+}
+
+.statusIndicator[data-status='inProgress'],
+.statusIndicator[data-status='later'] {
+  color: v.$orange;
+  border-color: rgba(v.$orange, 0.25);
+  background: rgba(v.$orange, 0.1);
+}
+
+.dot[data-status='inProgress'] {
+  background: rgba(v.$orange, 0.6);
+}
+
+.statusIndicator[data-status='learned'],
+.statusIndicator[data-status='now'] {
+  color: v.$green;
+  border-color: rgba(v.$green, 0.25);
+  background: v.$surface-soft;
+}
+
+.dot[data-status='learned'] {
+  background: rgba(v.$green, 0.6);
+}
+
+.editable {
+  min-height: 28px;
+  padding: 0 9px;
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.editable svg {
+  flex: none;
+  opacity: 0.6;
+}
+
+.editable:hover {
+  box-shadow: 0 0 0 3px v.$focus-ring;
+}
+
+.editable:focus-visible {
+  outline: 2px solid v.$focus;
+  outline-offset: 2px;
+}
+
+.statusPopover {
+  z-index: 30;
+  min-width: 176px;
+  padding: 4px;
+  border: 1px solid v.$line;
+  border-radius: v.$radius;
+  background: v.$surface;
+  box-shadow: 0 14px 40px rgba(18, 47, 26, 0.16);
+  outline: none;
+}
+
+.statusMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  outline: none;
+}
+
+.statusMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: v.$ink-secondary;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.statusMenuItem[data-focused],
+.statusMenuItem[data-hovered] {
+  background: v.$surface-soft;
+  color: v.$ink;
+}
+
+.statusMenuItem[data-focus-visible] {
+  outline: 2px solid v.$focus;
+  outline-offset: -2px;
+}
+
+.statusMenuItemLabel {
+  flex: 1;
+}
+
+.statusCheck {
+  display: grid;
+  place-items: center;
+  color: v.$green;
+}
+
+@include m.mobile {
+  .statusIndicator {
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+
+  .statusIndicator[data-status='now'],
+  .statusIndicator[data-status='later'] {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    justify-content: center;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .statusIndicator[data-status='now'] .label,
+  .statusIndicator[data-status='later'] .label {
+    display: none;
+  }
+
+  .editable {
+    min-height: 32px;
+    padding: 0 8px;
+  }
+
+  .statusMenuItem {
+    min-height: 32px;
+  }
+}
+
+@media (hover: none) {
+  .editable:hover {
+    box-shadow: none;
+  }
+
+  .statusMenuItem[data-hovered] {
+    background: transparent;
+    color: inherit;
+  }
+}

@@ -9,16 +9,11 @@ import CreateDeckModal from '../CreateDeckModal/CreateDeckModal';
 import Footer from '../Footer/Footer';
 import Header from '../Header/Header';
 import { InstallInstructionsModal } from '../InstallInstructionsModal/InstallInstructionsModal';
-import { LanguageSettingsModal } from '../LanguageSettingsModal/LanguageSettingsModal';
+import { SettingsModal } from '../SettingsModal/SettingsModal';
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const {
-    ready,
-    createDeckOpen,
-    installInstructionsOpen,
-    closeInstallInstructions,
-    settingsOpen,
-  } = useApp();
+  const { ready, createDeckOpen, installInstructionsOpen, closeInstallInstructions, settingsOpen } =
+    useApp();
   const { t } = useI18n();
 
   if (!ready) {
@@ -40,10 +35,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Footer />
 
       {createDeckOpen && <CreateDeckModal />}
-      {installInstructionsOpen && (
-        <InstallInstructionsModal onClose={closeInstallInstructions} />
-      )}
-      {settingsOpen && <LanguageSettingsModal />}
+      {installInstructionsOpen && <InstallInstructionsModal onClose={closeInstallInstructions} />}
+      {settingsOpen && <SettingsModal />}
     </div>
   );
 }

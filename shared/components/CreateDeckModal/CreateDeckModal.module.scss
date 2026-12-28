@@ -39,6 +39,11 @@
   font-weight: 600;
 }
 
+.titleLanguages > svg {
+  color: v.$green;
+  flex: none;
+}
+
 .titleLanguages > span[aria-hidden='true'] {
   color: v.$ink-muted;
 }

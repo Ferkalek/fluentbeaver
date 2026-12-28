@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { useId, useState } from 'react';
 import { getInstallPlatform, type InstallPlatform } from '@/lib/install';
 import { useI18n } from '@/shared/i18n';
 import { Button } from '@/shared/components/Button/Button';
@@ -29,15 +29,6 @@ export function InstallInstructionsModal({ onClose }: InstallInstructionsModalPr
     }),
   );
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
 
   return (
     <Modal titleId={titleId} eyebrow={t('install.eyebrow')} title={t('install.title')} onClose={onClose}>

@@ -1,0 +1,132 @@
+@use '@/styles/variables' as v;
+
+.trigger {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 10px;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 11;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+
+  &.bordered {
+    border: 1px solid v.$line;
+    border-radius: 999px;
+    background: v.$surface;
+    color: v.$ink-secondary;
+  }
+
+  &.noPadding {
+    padding: 0;
+  }
+
+  &:hover {
+    border-color: #c8d8ca;
+    background: v.$surface-soft;
+    color: v.$ink;
+  }
+
+  &:focus-visible {
+    outline: 1px solid v.$focus;
+    outline-offset: 2px;
+  }
+}
+
+.popover {
+  z-index: 30;
+  min-width: 190px;
+  padding: 4px;
+  border: 1px solid v.$line;
+  border-radius: v.$radius;
+  background: v.$surface;
+  box-shadow: 0 14px 40px rgba(18, 47, 26, 0.16);
+  outline: none;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  outline: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: v.$radius;
+  color: v.$ink-secondary;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+
+  &[data-focused],
+  &[data-hovered] {
+    background: v.$surface-soft;
+    color: v.$ink;
+  }
+
+  &[data-focus-visible] {
+    outline: 2px solid v.$focus;
+    outline-offset: -2px;
+  }
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid v.$line;
+  border-radius: 4px;
+  background: v.$surface;
+  color: v.$surface;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.checkboxChecked {
+  border-color: v.$green;
+  background: v.$green;
+}
+
+.single {
+  .item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .item > svg:first-child {
+    color: v.$ink-muted;
+  }
+
+  .item[data-focused] > svg:first-child,
+  .item[data-hovered] > svg:first-child {
+    color: v.$ink-secondary;
+  }
+
+  .item[data-selected] {
+    background: v.$green-pale;
+    color: v.$ink;
+  }
+}
+
+.multiple {
+  .item > svg {
+    flex: none;
+    color: v.$ink-muted;
+  }
+}

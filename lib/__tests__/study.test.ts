@@ -1,14 +1,27 @@
 import { describe, expect, it } from 'vitest';
 import {
+  DEFAULT_STUDY_MODE,
+  DEFAULT_STUDY_SELECTION,
+  EMPTY_STUDY_SESSION_STATS,
+  STUDY_MODE_CONFIG,
+  StudyFilter,
+  StudyRating,
   applyRating,
   getReviewWaitDays,
   isLearned,
+  isStudyMode,
   isWordDue,
   isWordHidden,
   markWordSeen,
+  matchesStudyFilter,
+  matchesStudySelection,
+  recordStudyRating,
   selectStudyQueue,
   setWordHidden,
+  shuffleIds,
+  shuffleIdsDifferently,
   startStudy,
+  type StudySelection,
 } from '../study';
 import type { ReviewLevel, Word } from '../types';
 
@@ -21,6 +34,10 @@ function word(id: string, overrides: Partial<Word> = {}): Word {
 
 function at(offsetMs: number) {
   return new Date(NOW + offsetMs).toISOString();
+}
+
+function selection(overrides: Partial<StudySelection> = {}): StudySelection {
+  return { ...DEFAULT_STUDY_SELECTION, ...overrides };
 }
 
 describe('getReviewWaitDays', () => {
@@ -45,89 +62,194 @@ describe('isLearned', () => {
   });
 });
 
-describe('selectStudyQueue', () => {
-  it('returns all words for a fresh deck in original order', () => {
-    const words = [word('a'), word('b'), word('c')];
-    expect(selectStudyQueue(words, NOW)).toEqual(['a', 'b', 'c']);
+describe('study filters', () => {
+  const words = [
+    word('new'),
+    word('seen', { lastSeen: at(-DAY_MS) }),
+    word('again', { level: 1, lastSeen: at(-DAY_MS) }),
+    word('progress-due', { level: 2, lastSeen: at(-DAY_MS) }),
+    word('progress-not-due', { level: 2, lastSeen: at(-1) }),
+    word('learned-due', { level: 3, lastSeen: at(-3 * DAY_MS) }),
+    word('learned-not-due', { level: 3, lastSeen: at(-DAY_MS) }),
+    word('hidden', { hidden: true }),
+    word('hidden-learned', { level: 3, lastSeen: at(-3 * DAY_MS), hidden: true }),
+  ];
+
+  it('uses stack mode by default: new, seen, again and due in progress/learned', () => {
+    expect(selectStudyQueue(words, NOW)).toEqual([
+      'new',
+      'seen',
+      'again',
+      'progress-due',
+      'learned-due',
+    ]);
   });
 
-  it.each<[string, Partial<Word>, number]>([
-    ['level 3 before 3 days', { level: 3, lastSeen: at(-3 * DAY_MS + 1) }, 0],
-    ['level 3 exactly at 3 days', { level: 3, lastSeen: at(-3 * DAY_MS) }, 1],
-    ['level 3 after 3 days', { level: 3, lastSeen: at(-4 * DAY_MS) }, 1],
-    ['level 2 before 1 day', { level: 2, lastSeen: at(-DAY_MS + 1) }, 0],
-    ['level 2 exactly at 1 day', { level: 2, lastSeen: at(-DAY_MS) }, 1],
-    ['level 2 after 1 day', { level: 2, lastSeen: at(-2 * DAY_MS) }, 1],
-    ['level 1 with no wait', { level: 1, lastSeen: at(0) }, 1],
-    ['level 1 in the future is not due', { level: 1, lastSeen: at(1) }, 0],
-    ['unknown level with no wait', { level: null, lastSeen: at(-1) }, 1],
-    ['unknown level in the future is not due', { level: null, lastSeen: at(1) }, 0],
-  ])('handles %s', (_name, overrides, dueCount) => {
-    const words = [
-      word('control', { level: 3, lastSeen: at(-DAY_MS) }),
-      word('target', overrides),
+  it('excludes hidden cards from stack mode', () => {
+    const onlyHidden = [word('hidden', { hidden: true }), word('visible')];
+    expect(selectStudyQueue(onlyHidden, NOW)).toEqual(['visible']);
+  });
+
+  it('keeps deck order without automatic sorting', () => {
+    const mixed = [
+      word('learned-due-last', { level: 3, lastSeen: at(-3 * DAY_MS) }),
+      word('new-first'),
+      word('again', { level: 1, lastSeen: at(0) }),
     ];
-    const expected = dueCount ? ['target'] : ['control', 'target'];
-    expect(selectStudyQueue(words, NOW)).toEqual(expected);
+    expect(selectStudyQueue(mixed, NOW)).toEqual([
+      'learned-due-last',
+      'new-first',
+      'again',
+    ]);
   });
 
-  it('filters out words that are not due while preserving order', () => {
-    const words = [
-      word('not-due-3', { level: 3, lastSeen: at(-2 * DAY_MS) }),
-      word('due-fresh'),
-      word('not-due-2', { level: 2, lastSeen: at(-DAY_MS + 1000) }),
-      word('due-2', { level: 2, lastSeen: at(-DAY_MS) }),
-      word('due-3', { level: 3, lastSeen: at(-3 * DAY_MS) }),
-    ];
-    expect(selectStudyQueue(words, NOW)).toEqual(['due-fresh', 'due-2', 'due-3']);
+  it('shows every card in All, including hidden and not-due learned', () => {
+    expect(selectStudyQueue(words, NOW, selection({ filters: [StudyFilter.All] }))).toEqual(
+      words.map((item) => item.id),
+    );
   });
 
-  it('falls back to all words when none are due', () => {
-    const words = [
-      word('a', { level: 3, lastSeen: at(-DAY_MS) }),
-      word('b', { level: 2, lastSeen: at(-1) }),
-      word('c', { level: 1, lastSeen: at(1) }),
-    ];
-    expect(selectStudyQueue(words, NOW)).toEqual(['a', 'b', 'c']);
+  it('shows only hidden cards in Hidden', () => {
+    expect(selectStudyQueue(words, NOW, selection({ filters: [StudyFilter.Hidden] }))).toEqual([
+      'hidden',
+      'hidden-learned',
+    ]);
   });
 
-  it('includes all due words', () => {
-    const words = Array.from({ length: 25 }, (_, index) => word(`w${index}`));
-    const queue = selectStudyQueue(words, NOW);
-    expect(queue).toEqual(words.map(item => item.id));
+  it('shows all visible learned cards in Learned regardless of due date', () => {
+    expect(selectStudyQueue(words, NOW, selection({ filters: [StudyFilter.Learned] }))).toEqual([
+      'learned-due',
+      'learned-not-due',
+    ]);
   });
 
-  it('includes all words in the fallback queue', () => {
-    const words = Array.from({ length: 25 }, (_, index) =>
-      word(`w${index}`, { level: 3, lastSeen: at(-DAY_MS) }));
-    const queue = selectStudyQueue(words, NOW);
-    expect(queue).toEqual(words.map(item => item.id));
+  it('shows all visible due in progress and due learned cards in Scheduled', () => {
+    expect(selectStudyQueue(words, NOW, selection({ filters: [StudyFilter.Scheduled] }))).toEqual([
+      'progress-due',
+      'learned-due',
+    ]);
   });
 
-  it('excludes hidden words from due and fallback queues', () => {
-    const words = [
-      word('hidden-due', { hidden: true }),
-      word('visible-due'),
-      word('hidden-fallback', { hidden: true, level: 3, lastSeen: at(-DAY_MS) }),
-      word('visible-fallback', { level: 3, lastSeen: at(-DAY_MS) }),
-    ];
-    expect(selectStudyQueue(words, NOW)).toEqual(['visible-due']);
-
-    const noDue = words.map(item => ({ ...item, level: 3 as const, lastSeen: at(-DAY_MS) }));
-    expect(selectStudyQueue(noDue, NOW)).toEqual(['visible-due', 'visible-fallback']);
+  it('shows all level 1 cards in Don\'t know', () => {
+    expect(
+      selectStudyQueue(
+        [...words, word('again-future', { level: 1, lastSeen: at(DAY_MS) })],
+        NOW,
+        selection({ filters: [StudyFilter.Again] }),
+      ),
+    ).toEqual(['again', 'again-future']);
   });
 
-  it('returns no queue when every word is hidden', () => {
-    const words = [word('a', { hidden: true }), word('b', { hidden: true })];
-    expect(selectStudyQueue(words, NOW)).toEqual([]);
+  it('shows all visible level 2 cards in Not sure regardless of due date', () => {
+    expect(selectStudyQueue(words, NOW, selection({ filters: [StudyFilter.InProgress] }))).toEqual([
+      'progress-due',
+      'progress-not-due',
+    ]);
+  });
+
+  it('hides hidden in-progress cards unless Hidden filter is also selected', () => {
+    const hiddenProgress = word('hidden-progress', {
+      level: 2,
+      lastSeen: at(-DAY_MS),
+      hidden: true,
+    });
+    const allWords = [...words, hiddenProgress];
+
+    expect(selectStudyQueue(allWords, NOW, selection({ filters: [StudyFilter.InProgress] }))).toEqual([
+      'progress-due',
+      'progress-not-due',
+    ]);
+    expect(
+      selectStudyQueue(allWords, NOW, selection({ filters: [StudyFilter.InProgress, StudyFilter.Hidden] })),
+    ).toContain('hidden-progress');
+  });
+
+  it('hides hidden cards in Scheduled and Don\'t know unless Hidden filter is also selected', () => {
+    const hiddenAgain = word('hidden-again', {
+      level: 1,
+      lastSeen: at(-DAY_MS),
+      hidden: true,
+    });
+    const hiddenProgressDue = word('hidden-progress-due', {
+      level: 2,
+      lastSeen: at(-DAY_MS),
+      hidden: true,
+    });
+    const allWords = [...words, hiddenAgain, hiddenProgressDue];
+
+    expect(selectStudyQueue(allWords, NOW, selection({ filters: [StudyFilter.Scheduled] }))).toEqual([
+      'progress-due',
+      'learned-due',
+    ]);
+    expect(selectStudyQueue(allWords, NOW, selection({ filters: [StudyFilter.Again] }))).toEqual([
+      'again',
+    ]);
+    expect(
+      selectStudyQueue(allWords, NOW, selection({ filters: [StudyFilter.Scheduled, StudyFilter.Hidden] })),
+    ).toContain('hidden-progress-due');
+    expect(
+      selectStudyQueue(allWords, NOW, selection({ filters: [StudyFilter.Again, StudyFilter.Hidden] })),
+    ).toContain('hidden-again');
+  });
+
+  it('shows visible new and seen cards in New', () => {
+    expect(selectStudyQueue(words, NOW, selection({ filters: [StudyFilter.New] }))).toEqual([
+      'new',
+      'seen',
+    ]);
+  });
+
+  it('shows visible not-due cards in Waiting', () => {
+    expect(selectStudyQueue(words, NOW, selection({ filters: [StudyFilter.Waiting] }))).toEqual([
+      'progress-not-due',
+      'learned-not-due',
+    ]);
+  });
+
+  it('shows the union of several selected filters', () => {
+    expect(
+      selectStudyQueue(words, NOW, selection({ filters: [StudyFilter.Learned, StudyFilter.InProgress] })),
+    ).toEqual([
+      'progress-due',
+      'progress-not-due',
+      'learned-due',
+      'learned-not-due',
+    ]);
+    expect(
+      selectStudyQueue(words, NOW, selection({ filters: [StudyFilter.Hidden, StudyFilter.Again] })),
+    ).toEqual(['again', 'hidden', 'hidden-learned']);
+  });
+
+  it('returns an empty queue when nothing matches', () => {
+    expect(selectStudyQueue([word(StudyFilter.New)], NOW, selection({ filters: [StudyFilter.Hidden] }))).toEqual([]);
+  });
+
+  it('matches a single word with the same rules', () => {
+    expect(matchesStudySelection(word('new'), NOW)).toBe(true);
+    expect(
+      matchesStudySelection(word('learned-due', { level: 3, lastSeen: at(-3 * DAY_MS) }), NOW),
+    ).toBe(true);
+    expect(
+      matchesStudySelection(word('learned-fresh', { level: 3, lastSeen: at(-DAY_MS) }), NOW),
+    ).toBe(false);
+    expect(
+      matchesStudySelection(word('hidden', { hidden: true }), NOW),
+    ).toBe(false);
+    expect(
+      matchesStudyFilter(
+        word('learned-fresh', { level: 3, lastSeen: at(-DAY_MS) }),
+        NOW,
+        StudyFilter.Learned,
+      ),
+    ).toBe(true);
   });
 });
 
 describe('isWordDue', () => {
-  it('treats unseen words as due and hidden words as never due', () => {
+  it('treats unseen words as due regardless of hidden flag', () => {
     expect(isWordDue(word('fresh'), NOW)).toBe(true);
     expect(isWordDue(word('progress', { level: 2 }), NOW)).toBe(true);
-    expect(isWordDue(word('hidden', { hidden: true }), NOW)).toBe(false);
+    expect(isWordDue(word('hidden', { hidden: true }), NOW)).toBe(true);
   });
 
   it('uses the review interval for seen words', () => {
@@ -158,9 +280,9 @@ describe('hidden words', () => {
 });
 
 describe('startStudy', () => {
-  it('queues due words without changing any word', () => {
+  it('queues the default selection without changing the words', () => {
     const words = [
-      word('skipped', { level: 3, lastSeen: at(-DAY_MS) }),
+      word('learned-not-due', { level: 3, lastSeen: at(-DAY_MS) }),
       word('first'),
       word('second'),
     ];
@@ -172,14 +294,13 @@ describe('startStudy', () => {
     expect(words).toEqual(snapshot);
   });
 
-  it('falls back to all words without changing them', () => {
+  it('uses a supplied selection', () => {
     const words = [
-      word('a', { level: 3, lastSeen: at(-DAY_MS) }),
-      word('b', { level: 2, lastSeen: at(-1) }),
+      word('learned-not-due', { level: 3, lastSeen: at(-DAY_MS) }),
+      word('first'),
     ];
-    const result = startStudy(words, NOW);
-    expect(result.queue).toEqual(['a', 'b']);
-    expect(result.words).toBe(words);
+    const result = startStudy(words, NOW, selection({ filters: [StudyFilter.Learned] }));
+    expect(result.queue).toEqual(['learned-not-due']);
   });
 
   it('copes with an empty word list', () => {
@@ -255,5 +376,69 @@ describe('applyRating', () => {
     expect(result).toEqual(words);
     expect(result[0]).toBe(words[0]);
     expect(result[1]).toBe(words[1]);
+  });
+});
+
+describe('study modes', () => {
+  const words = [word('first'), word('second'), word('third')];
+
+  it('defines mode configuration for direction and timer', () => {
+    expect(DEFAULT_STUDY_MODE).toBe('normal');
+    expect(STUDY_MODE_CONFIG.normal).toEqual({
+      direction: 'frontToBack',
+      timerSeconds: null,
+    });
+    expect(STUDY_MODE_CONFIG.reverse).toEqual({
+      direction: 'backToFront',
+      timerSeconds: null,
+    });
+    expect(STUDY_MODE_CONFIG.timed).toEqual({
+      direction: 'frontToBack',
+      timerSeconds: 3,
+    });
+  });
+
+  it('accepts only known study modes', () => {
+    expect(isStudyMode('normal')).toBe(true);
+    expect(isStudyMode('reverse')).toBe(true);
+    expect(isStudyMode('timed')).toBe(true);
+    expect(isStudyMode('repeatMistakes')).toBe(false);
+    expect(isStudyMode('shuffle')).toBe(false);
+    expect(isStudyMode('unknown')).toBe(false);
+    expect(isStudyMode(null)).toBe(false);
+  });
+
+  it('shuffles a copy of the ids without touching the source array', () => {
+    const source = ['a', 'b', 'c'];
+    expect(shuffleIds(source, () => 0.5)).toEqual(['a', 'c', 'b']);
+    expect(source).toEqual(['a', 'b', 'c']);
+  });
+
+  it('guarantees a different order when there is more than one card', () => {
+    expect(shuffleIdsDifferently(['a'], () => 0.5)).toEqual(['a']);
+    expect(shuffleIdsDifferently(['a', 'b'], () => 0.999)).toEqual(['b', 'a']);
+    expect(shuffleIdsDifferently(['a', 'b', 'c'], () => 0.5)).not.toEqual(['a', 'b', 'c']);
+  });
+
+  it('keeps the same selection queue for every mode', () => {
+    expect(selectStudyQueue(words, NOW)).toEqual(['first', 'second', 'third']);
+    expect(selectStudyQueue(words, NOW, selection({ filters: [StudyFilter.New] }))).toEqual([
+      'first',
+      'second',
+      'third',
+    ]);
+  });
+});
+
+describe('recordStudyRating', () => {
+  it('counts each rating and newly learned cards', () => {
+    const start = EMPTY_STUDY_SESSION_STATS;
+    const afterAgain = recordStudyRating(start, StudyRating.Again, false);
+    const afterHard = recordStudyRating(afterAgain, StudyRating.Hard, false);
+    const afterGood = recordStudyRating(afterHard, StudyRating.Good, false);
+    const afterLearnedAgain = recordStudyRating(afterGood, StudyRating.Good, true);
+
+    expect(start).toEqual(EMPTY_STUDY_SESSION_STATS);
+    expect(afterLearnedAgain).toEqual({ again: 1, hard: 1, good: 2, learned: 1 });
   });
 });

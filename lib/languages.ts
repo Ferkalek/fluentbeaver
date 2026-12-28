@@ -93,31 +93,10 @@ export function languageFlag(code: string | null | undefined): string {
 }
 
 export function languageLabel(code: string | null | undefined): string {
-  const flag = languageFlag(code);
-  const name = languageName(code);
-  return flag ? `${flag} ${name}` : name;
+  return languageName(code);
 }
 
-export function languageOptionLabel(code: string): string {
-  const language = getLanguage(code);
-  if (!language) return code;
-  const flag = countryFlag(language.country);
-  const label =
-    language.code === 'uk' ? language.name : `${language.name} (${language.nativeName})`;
-  return flag ? `${flag} ${label}` : label;
-}
-
-export function languageMatchesQuery(code: string, query: string): boolean {
-  const language = getLanguage(code);
-  if (!language) return false;
-  const normalized = query.trim().toLowerCase();
-  if (!normalized) return true;
-  return [language.name, language.nativeName, language.code].some((value) =>
-    value.toLowerCase().includes(normalized),
-  );
-}
-
-export type LanguagePair = {
+type LanguagePair = {
   front?: string | null;
   back?: string | null;
 };

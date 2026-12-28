@@ -5,12 +5,9 @@ import {
   addEnabledLanguage,
   createDefaultLanguageSettings,
   detectDeviceLanguages,
-  getSystemLanguage,
   loadLanguageSettings,
   parseLanguageSettings,
-  removeEnabledLanguage,
   saveLanguageSettings,
-  setTranslationLanguage,
   type LanguageSettings,
 } from '../language-settings';
 
@@ -105,18 +102,6 @@ describe('settings mutations', () => {
     expect(addEnabledLanguage(next, 'xx')).toBe(next);
   });
 
-  it('removes a language and moves translation if needed', () => {
-    const next = removeEnabledLanguage({ ...base, enabledLanguages: ['en', 'uk'] }, 'en');
-    expect(next.enabledLanguages).toEqual(['uk']);
-    expect(next.translationLanguage).toBe('uk');
-  });
-
-  it('sets translation and adds it to enabled languages', () => {
-    const next = setTranslationLanguage(base, 'uk');
-    expect(next.enabledLanguages).toEqual(['en', 'uk']);
-    expect(next.translationLanguage).toBe('uk');
-  });
-
   it('detects device languages and falls back to defaults', () => {
     expect(detectDeviceLanguages(['uk-UA', 'en-US', 'uk'])).toEqual(['uk', 'en']);
     expect(detectDeviceLanguages(['xx'])).toEqual(['uk', 'en']);
@@ -134,11 +119,5 @@ describe('settings mutations', () => {
       enabledLanguages: ['de'],
       translationLanguage: 'de',
     });
-  });
-
-  it('reports the current system/browser language', () => {
-    expect(getSystemLanguage(['uk-UA', 'en-US'])).toEqual({ raw: 'uk-UA', code: 'uk' });
-    expect(getSystemLanguage(['xx-YY'])).toEqual({ raw: 'xx-YY', code: null });
-    expect(getSystemLanguage([])).toEqual({ raw: 'uk', code: 'uk' });
   });
 });
