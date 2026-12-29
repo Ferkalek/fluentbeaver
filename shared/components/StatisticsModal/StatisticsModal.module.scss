@@ -190,6 +190,7 @@
 .metric[data-tone='due'] .metricLabel svg,
 .metric[data-tone='due'] strong {
   color: v.$green;
+  flex-shrink: 0;
 }
 
 .metric[data-tone='waiting'] .metricLabel svg,

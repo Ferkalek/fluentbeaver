@@ -129,6 +129,34 @@
   align-items: stretch;
   gap: 8px;
   margin-bottom: 16px;
+
+  .statsButton {
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    flex: 0 0 42px;
+    flex: none;
+    padding: 0;
+    border: 1px solid v.$line;
+    border-radius: v.$radius;
+    background: v.$surface;
+    color: v.$ink-muted;
+    flex-shrink: 0;
+
+    &:hover {
+      border-color: rgba(v.$ink-muted, 0.25);
+      background: v.$green-pale;
+      color: v.$green;
+    }
+
+    @media (hover: none) {
+      &:hover {
+        border-color: v.$line;
+        background: v.$surface;
+        color: v.$ink-muted;
+      }
+    }
+  }
 }
 
 .deckToolbar .deckLanguageBar {
@@ -136,31 +164,4 @@
   min-width: 0;
   margin: 0;
   flex-wrap: nowrap;
-}
-
-.statsButton {
-  width: 42px;
-  height: auto;
-  min-height: 42px;
-  flex: none;
-  padding: 0;
-  border: 1px solid v.$line;
-  border-radius: v.$radius;
-  background: v.$surface;
-  color: v.$ink-muted;
-  flex-shrink: 0;
-}
-
-.statsButton:hover {
-  border-color: rgba(v.$ink-muted, 0.25);
-  background: v.$green-pale;
-  color: v.$green;
-}
-
-@media (hover: none) {
-  .statsButton:hover {
-    border-color: v.$line;
-    background: v.$surface;
-    color: v.$ink-muted;
-  }
 }
