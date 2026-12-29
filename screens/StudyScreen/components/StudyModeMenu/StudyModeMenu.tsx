@@ -47,16 +47,16 @@ export function StudyModeMenu({ mode, onChange }: StudyModeMenuProps) {
       bordered
       trigger={
         <>
-          <Icon name={modeIcons[mode]} size={15} />
+          <Icon name={modeIcons[mode]} size={16} />
           <span>{t(`study.mode.${mode}`)}</span>
-          <Icon name='chevronDown' size={14} />
+          <Icon name='chevronDown' size={16} />
         </>
       }
       renderOption={(option, isSelected) => (
         <>
-          <Icon name={modeIcons[option.id]} size={15} />
+          <Icon name={modeIcons[option.id]} size={16} />
           <span>{option.label}</span>
-          {isSelected && <Icon name='check' size={14} />}
+          {isSelected && <Icon name='check' size={16} />}
         </>
       )}
     />

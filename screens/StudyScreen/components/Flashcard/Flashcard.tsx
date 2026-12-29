@@ -135,14 +135,18 @@ const Flashcard = ({
         <div className={styles.flashcardBody}>
           <span className={styles.flashcardLabel}>{label}</span>
           <div className={styles.flashcardWordLine}>
-            <strong className={styles.flashcardContent}>{shownText}</strong>
-            <PronunciationButton text={shownText} language={shownLanguage} size={18} />
+            <div>
+              <strong className={styles.flashcardContent}>{shownText}</strong>
+              <PronunciationButton text={shownText} language={shownLanguage} size={18} />
+            </div>
           </div>
 
           {revealed && (
             <div className={styles.flashcardOriginalLine}>
-              <span className={styles.flashcardOriginal}>{promptText}</span>
-              <PronunciationButton text={promptText} language={promptLanguage} size={15} />
+              <div>
+                <span className={styles.flashcardOriginal}>{promptText}</span>
+                <PronunciationButton text={promptText} language={promptLanguage} size={15} />
+              </div>
             </div>
           )}
         </div>

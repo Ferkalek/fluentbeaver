@@ -104,10 +104,10 @@ const DeckLibrary = ({
                 <button
                   type='button'
                   className={`icon-button ${styles.searchClear}`}
-                  aria-label={t('wordList.clearSearch')}
+                  aria-label='Clear search'
                   onClick={() => onQueryChange('')}
                 >
-                  <Icon name='close' size={14} />
+                  <Icon name='close' size={16} />
                 </button>
               )}
             </label>

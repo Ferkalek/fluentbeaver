@@ -91,12 +91,12 @@
 @include m.mobile {
   .detailHeading {
     display: block;
-    padding: 20px 0;
+    padding: 16px 0;
   }
 
   .detailHeading h1,
   .detailTitleInput {
-    font-size: 28px;
+    font-size: 22px;
   }
 
   .detailActions {
@@ -148,6 +148,7 @@
   border-radius: v.$radius;
   background: v.$surface;
   color: v.$ink-muted;
+  flex-shrink: 0;
 }
 
 .statsButton:hover {

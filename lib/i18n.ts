@@ -35,8 +35,8 @@ const uk = {
   'header.update': 'Оновити',
   'header.install': 'Встановити',
   'header.languageAria': 'Мова застосунку',
-  'header.installHint': '	Встанови застосунок для швидкого доступу й офлайн-навчання.',
-  'header.updateHint': '	Доступна нова версія застосунку.',
+  'header.installHint': 'Тренуй слова в застосунку',
+  'header.updateHint': 'Онови застосунок',
   'header.noticeCloseAria': 'Закрити сповіщення',
 
   'footer.navAria': 'Основна навігація',
@@ -136,7 +136,6 @@ const uk = {
   'wordList.searchPlaceholder': 'Знайти слово або переклад',
   'wordList.noResultsTitle': 'Нічого не знайдено',
   'wordList.noResultsText': 'Спробуй інший пошуковий запит.',
-  'wordList.clearSearch': 'Очистити пошук',
   'wordList.resizeAria': 'Змінити ширину стовпця',
   'word.level.again': 'Не знаю',
   'word.level.inProgress': 'Сумніваюсь',
@@ -254,8 +253,7 @@ const uk = {
   'studyFinished.repeat': 'Повторити ще',
   'studyFinished.newlyLearned': '+{count} вивчено',
   'studyEmpty.title': 'Немає карток для навчання',
-  'studyEmpty.text':
-    'Немає карток для поточного вибору. Зміни фільтри або повернися пізніше.',
+  'studyEmpty.text': 'Немає карток для поточного вибору. Зміни фільтри або повернися пізніше.',
 
   'wordModal.eyebrowEdit': 'РЕДАГУВАТИ У КОЛОДІ',
   'wordModal.eyebrowAdd': 'ДОДАТИ ДО КОЛОДИ',
@@ -435,8 +433,8 @@ const en: Record<MessageKey, string> = {
   'header.update': 'Update',
   'header.install': 'Install',
   'header.languageAria': 'App language',
-  'header.installHint': 'Install the app for quick access and offline learning.',
-  'header.updateHint': 'An update is available for the app.',
+  'header.installHint': 'Practice words in the app',
+  'header.updateHint': 'Update the app',
   'header.noticeCloseAria': 'Dismiss notification',
 
   'footer.navAria': 'Main navigation',
@@ -536,7 +534,6 @@ const en: Record<MessageKey, string> = {
   'wordList.searchPlaceholder': 'Find a word or translation',
   'wordList.noResultsTitle': 'Nothing found',
   'wordList.noResultsText': 'Try a different search query.',
-  'wordList.clearSearch': 'Clear search',
   'wordList.resizeAria': 'Resize column',
   'word.level.again': 'No idea',
   'word.level.inProgress': 'Not sure',
@@ -831,8 +828,8 @@ const pl: Record<MessageKey, string> = {
   'header.update': 'Zaktualizuj',
   'header.install': 'Zainstaluj',
   'header.languageAria': 'Język aplikacji',
-  'header.installHint': 'Zainstaluj aplikację dla szybkiego dostępu i nauki offline.',
-  'header.updateHint': 'Dostępna jest nowa wersja aplikacji.',
+  'header.installHint': 'Ćwicz słówka w aplikacji',
+  'header.updateHint': 'Zaktualizuj aplikację',
   'header.noticeCloseAria': 'Zamknij powiadomienie',
 
   'footer.navAria': 'Główna nawigacja',
@@ -931,7 +928,6 @@ const pl: Record<MessageKey, string> = {
   'wordList.searchPlaceholder': 'Znajdź słowo lub tłumaczenie',
   'wordList.noResultsTitle': 'Nic nie znaleziono',
   'wordList.noResultsText': 'Spróbuj innego zapytania.',
-  'wordList.clearSearch': 'Wyczyść wyszukiwanie',
   'wordList.resizeAria': 'Zmień szerokość kolumny',
   'word.level.again': 'Nie wiem',
   'word.level.inProgress': 'Niepewnie',
@@ -1051,8 +1047,7 @@ const pl: Record<MessageKey, string> = {
   'studyFinished.repeat': 'Powtórz jeszcze',
   'studyFinished.newlyLearned': '+{count} nauczone',
   'studyEmpty.title': 'Brak kart do nauki',
-  'studyEmpty.text':
-    'Żadna karta nie pasuje do obecnego wyboru. Zmień filtry lub wróć później.',
+  'studyEmpty.text': 'Żadna karta nie pasuje do obecnego wyboru. Zmień filtry lub wróć później.',
 
   'wordModal.eyebrowEdit': 'EDYTUJ W TALII',
   'wordModal.eyebrowAdd': 'DODAJ DO TALII',

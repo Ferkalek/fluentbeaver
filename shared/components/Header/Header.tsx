@@ -60,7 +60,9 @@ const Header = () => {
               className={styles.noticeButton}
             >
               <Icon name={noticeType === 'update' ? 'refresh' : 'install'} size={17} />
-              {noticeType === 'update' ? t('header.update') : t('header.install')}
+              <span className={styles.noticeLabel}>
+                {noticeType === 'update' ? t('header.update') : t('header.install')}
+              </span>
             </Button>
           </div>
 

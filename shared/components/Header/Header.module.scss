@@ -101,7 +101,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   padding: 5px v.$gutter;
   background: v.$surface;
   color: v.$green;
@@ -139,7 +139,15 @@
     padding: 8px 16px;
 
     .noticeText {
-      font-size: 10px;
+      font-size: 11px;
+    }
+
+    .noticeButton {
+      width: 42px;
+    }
+
+    .noticeLabel {
+      display: none;
     }
   }
 }

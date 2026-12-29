@@ -45,6 +45,13 @@ import { StatusIndicator } from '@/shared/components/StatusIndicator/StatusIndic
 import { useOutsideClickDismiss } from '@/shared/hooks/useOutsideClickDismiss';
 import { useI18n } from '@/shared/i18n';
 import styles from './WordTable.module.scss';
+import { FilterMenu } from '../FilterMenu/FilterMenu';
+import {
+  matchesStudySelection,
+  StudyFilter,
+  type StudyFilter as StudyFilterType,
+} from '@/lib/study';
+import { filterIcons } from '@/screens/StudyScreen/studyIcons';
 
 export type WordTableProps = {
   words: Word[];
@@ -159,19 +166,23 @@ const WordTable = ({
 }: WordTableProps) => {
   const { t, intlLocale } = useI18n();
   const [query, setQuery] = useState('');
+  const [selectedFilters, setSelectedFilters] = useState<StudyFilterType[]>([]);
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor | null>(null);
   const [now] = useState(() => Date.now());
   const canDrag = draggable && Boolean(onReorder);
   const hasActions = Boolean(onEdit || onDelete || onToggleHidden);
   const hasQuery = searchable && Boolean(query.trim());
-  const noResults = hasQuery && words.length > 0;
-  // Deck language changes do not mutate word objects, so remount the rows to
-  // refresh pronunciation buttons that depend on the deck-level languages.
-  const languageKey = `${frontLanguage ?? ''}:${backLanguage ?? ''}`;
 
   const displayWords = useMemo(() => {
-    const filtered = searchable ? filterWords(words, query, intlLocale) : words;
+    const filteredByStudy =
+      selectedFilters.length === 0
+        ? words
+        : words.filter((word) => matchesStudySelection(word, now, { filters: selectedFilters }));
+
+    const filtered = searchable ? filterWords(filteredByStudy, query, intlLocale) : filteredByStudy;
+
     if (!sortable || !sortDescriptor) return filtered;
+
     const column = parseWordSortColumn(sortDescriptor.column);
     if (!column) return filtered;
 
@@ -184,7 +195,13 @@ const WordTable = ({
       intlLocale,
       now,
     );
-  }, [intlLocale, now, query, searchable, sortDescriptor, sortable, words]);
+  }, [intlLocale, now, query, searchable, selectedFilters, sortDescriptor, sortable, words]);
+
+  const noResults =
+    displayWords.length === 0 && words.length > 0 && (hasQuery || selectedFilters.length > 0);
+  // Deck language changes do not mutate word objects, so remount the rows to
+  // refresh pronunciation buttons that depend on the deck-level languages.
+  const languageKey = `${frontLanguage ?? ''}:${backLanguage ?? ''}`;
 
   function handleReorder(event: DroppableCollectionReorderEvent) {
     if (!onReorder || event.target.type !== 'item') return;
@@ -228,21 +245,46 @@ const WordTable = ({
     <div className={styles.wordTable}>
       {searchable && (
         <div className={styles.toolbar}>
+          <FilterMenu
+            options={Object.values(StudyFilter)
+              .filter((filter) => filter !== StudyFilter.All)
+              .map((filter) => ({
+                id: filter,
+                label: t(`study.filter.${filter}`),
+                icon: filterIcons[filter],
+              }))}
+            selectedOptions={selectedFilters}
+            onChange={setSelectedFilters}
+            ariaLabel={t('study.filterLabel')}
+            clearLabel={t('study.clearFilters')}
+            trigger={<Icon name='settings2' size={18} />}
+            triggerClassName={styles.mobileFilterButton}
+            className={styles.mobileFilter}
+            renderOption={(option) => (
+              <>
+                {option.icon && <Icon name={option.icon} size={15} />}
+                <span>{option.label}</span>
+              </>
+            )}
+          />
           <SearchField
             aria-label={t('wordList.searchAria')}
             value={query}
             onChange={setQuery}
             className={styles.searchField}
           >
-            <Icon name='search' size={17} />
+            <Icon name='search' size={18} />
             <Input className={styles.searchInput} placeholder={t('wordList.searchPlaceholder')} />
-            <AriaButton
-              className={styles.searchClear}
-              aria-label={t('wordList.clearSearch')}
-              onPress={() => setQuery('')}
-            >
-              <Icon name='close' size={14} />
-            </AriaButton>
+            {query && (
+              <button
+                type='button'
+                className={`icon-button ${styles.searchClear}`}
+                aria-label='Clear search'
+                onClick={() => setQuery('')}
+              >
+                <Icon name='close' size={16} />
+              </button>
+            )}
           </SearchField>
         </div>
       )}
@@ -353,9 +395,6 @@ const WordTable = ({
                   </span>
                   <h3>{t('wordList.noResultsTitle')}</h3>
                   <p>{t('wordList.noResultsText')}</p>
-                  <AriaButton className={styles.clearResults} onPress={() => setQuery('')}>
-                    {t('wordList.clearSearch')}
-                  </AriaButton>
                 </div>
               ) : (
                 <EmptyWords onAddWord={onAddWord} />
@@ -429,7 +468,7 @@ const WordTable = ({
                           title={t('study.filter.hidden')}
                           aria-hidden='true'
                         >
-                          <Icon name='eyeClosed' size={17} />
+                          <Icon name='eyeClosed' size={18} />
                         </span>
                       )}
                       <StatusIndicator
@@ -453,7 +492,7 @@ const WordTable = ({
                             aria-label={t('word.editAria', { word: word.front })}
                             title={t('word.editTitle')}
                           >
-                            <Icon name='pencil' size={17} />
+                            <Icon name='pencil' size={18} />
                           </button>
                         )}
 
@@ -469,7 +508,7 @@ const WordTable = ({
                             }
                             title={word.hidden ? t('word.showTitle') : t('word.hideTitle')}
                           >
-                            <Icon name={word.hidden ? 'eyeOff' : 'eye'} size={17} />
+                            <Icon name={word.hidden ? 'eyeOff' : 'eye'} size={18} />
                           </button>
                         )}
 
@@ -481,7 +520,7 @@ const WordTable = ({
                             aria-label={t('word.deleteAria', { word: word.front })}
                             title={t('word.deleteTitle')}
                           >
-                            <Icon name='trash' size={17} />
+                            <Icon name='trash' size={18} />
                           </button>
                         )}
                       </div>

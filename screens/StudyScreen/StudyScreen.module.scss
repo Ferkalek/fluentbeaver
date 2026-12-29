@@ -29,7 +29,6 @@
     line-height: 1.2;
     letter-spacing: -0.04em;
     font-weight: 640;
-    overflow-wrap: anywhere;
   }
 
   .studyDeckLanguages {
@@ -131,8 +130,6 @@
     background: v.$surface;
     color: v.$ink-muted;
 
-    &:hover,
-    &:hover,
     &:hover {
       border-color: #c8d8ca;
       background: v.$surface-soft;
@@ -297,13 +294,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
   flex-wrap: nowrap;
   max-width: 100%;
-}
 
-.flashcardWordLine strong {
-  min-width: 0;
+  > div {
+    text-align: center;
+
+    button {
+      margin-left: 6px;
+    }
+  }
+
+  strong {
+    min-width: 0;
+  }
 }
 
 .flashcardOriginalLine {
@@ -311,6 +316,14 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
+
+  > div {
+    text-align: center;
+
+    button {
+      margin-left: 6px;
+    }
+  }
 }
 
 .flashcard strong {
@@ -319,7 +332,6 @@
   letter-spacing: -0.055em;
   font-weight: 600;
   text-align: center;
-  overflow-wrap: anywhere;
 }
 
 .flashcard.isRevealed strong {
@@ -341,7 +353,6 @@
   font-style: italic;
   font-size: 13px;
   min-width: 0;
-  overflow-wrap: anywhere;
 }
 
 .studyTimer {
@@ -612,8 +623,11 @@
     padding: 0;
   }
 
-  .studyDeckHeader h1 {
-    font-size: 21px;
+  .studyDeckHeader {
+    h1 {
+      font-size: 20px;
+      margin-top: 16px;
+    }
   }
 
   .modeTrigger {
@@ -628,10 +642,10 @@
   .flashcard {
     min-height: min(45vh, 340px);
     padding: 8px 16px 16px;
-  }
 
-  .flashcardLabel {
-    margin-top: 22px;
+    strong {
+      font-size: 28px;
+    }
   }
 
   .studyToolbar {

@@ -372,17 +372,22 @@
 }
 
 .searchClear {
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
   flex: none;
   display: grid;
   place-items: center;
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: v.$ink-muted;
+  color: v.$red;
   cursor: pointer;
+
+  &:hover {
+    color: v.$red;
+    background: v.$red-background;
+  }
 }
 
 .searchBox input::placeholder {
@@ -907,5 +912,4 @@
     color: inherit;
     opacity: 1;
   }
-
 }

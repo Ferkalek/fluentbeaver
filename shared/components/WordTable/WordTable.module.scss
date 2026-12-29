@@ -10,6 +10,10 @@
 .toolbar {
   display: flex;
   justify-content: flex-end;
+
+  .mobileFilter {
+    display: none;
+  }
 }
 
 .searchField {
@@ -66,21 +70,21 @@
 }
 
 .searchClear {
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   flex: none;
   display: grid;
   place-items: center;
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: v.$ink-muted;
+  color: v.$red;
   cursor: pointer;
-}
 
-.searchClear:hover {
-  background: v.$surface-muted;
-  color: v.$ink;
+  &:hover {
+    color: v.$red;
+    background: v.$red-background;
+  }
 }
 
 .searchField[data-empty] .searchClear {
@@ -227,10 +231,6 @@
 .row td:first-child {
   padding-left: 20px;
 }
-
-// .row td:last-child {
-//   padding-right: 20px;
-// }
 
 .row[data-hovered] td,
 .row:hover td {
@@ -475,10 +475,24 @@
 @include m.mobile {
   .toolbar {
     justify-content: stretch;
+    align-items: center;
+    gap: 8px;
+
+    .mobileFilter {
+      display: block;
+      flex-shrink: 0;
+
+      .mobileFilterButton {
+        width: 42px;
+        height: 42px;
+        border-radius: v.$radius;
+      }
+    }
   }
 
   .searchInput {
     font-size: 16px;
+    flex-grow: 1;
   }
 
   .tableCard {
@@ -662,10 +676,6 @@
 
   .actionsMenuItem {
     min-height: 40px;
-  }
-
-  .tbody[data-empty] {
-    display: block;
   }
 
   .tbody[data-empty] > tr > td {

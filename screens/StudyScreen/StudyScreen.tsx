@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { type Selection } from 'react-aria-components';
 import { BackLink } from '@/shared/components/BackLink/BackLink';
 import { Button } from '@/shared/components/Button/Button';
 import { Icon } from '@/shared/components/Icon/Icon';
@@ -24,7 +23,8 @@ import { filterIcons } from './studyIcons';
 
 import styles from './StudyScreen.module.scss';
 import { LanguageSummary } from '@/shared/components/LanguageSummary/LanguageSummary';
-import { SelectionMenu } from '@/shared/components/SelectionMenu/SelectionMenu';
+import { SelectionMenuOption } from '@/shared/components/SelectionMenu/SelectionMenu';
+import { FilterMenu } from '@/shared/components/FilterMenu/FilterMenu';
 
 const StudyScreen = () => {
   const { t } = useI18n();
@@ -78,27 +78,18 @@ const StudyScreen = () => {
     goToNextWord(resetCard);
   }
 
-  function handleFilterSelection(keys: Selection) {
-    if (!session) return;
+  const filterOptions = Object.values(StudyFilter).map((filter) => ({
+    id: filter,
+    label: t(`study.filter.${filter}`),
+    icon: filterIcons[filter],
+  }));
 
-    if (keys === 'all') {
-      setFilters([StudyFilter.All]);
-      return;
-    }
-
-    const selected = Object.values(StudyFilter).filter((filter) => keys.has(filter));
-
-    if (selected.includes(StudyFilter.All) && selected.length > 1) {
-      setFilters(
-        session.filters.includes(StudyFilter.All)
-          ? selected.filter((filter) => filter !== StudyFilter.All)
-          : [StudyFilter.All],
-      );
-      return;
-    }
-
-    setFilters(selected);
-  }
+  const renderFilterOption = (option: SelectionMenuOption<StudyFilter>) => (
+    <>
+      {option.icon && <Icon name={option.icon} size={16} />}
+      <span>{option.label}</span>
+    </>
+  );
 
   return (
     <div className={styles.studyPage}>
@@ -118,41 +109,17 @@ const StudyScreen = () => {
 
         <div className={styles.studyToolbar}>
           <div className={styles.studyToolbarLeft}>
-            <div className={styles.filterControl}>
-              <SelectionMenu
-                options={Object.values(StudyFilter).map((filter) => ({
-                  id: filter,
-                  label: t(`study.filter.${filter}`),
-                  icon: filterIcons[filter],
-                }))}
-                selectedKeys={new Set(session.filters)}
-                onSelectionChange={handleFilterSelection}
-                selectionMode='multiple'
-                shouldCloseOnSelect={false}
-                bordered
-                noPadding
-                ariaLabel={t('study.filterLabel')}
-                triggerClassName={styles.filterButton}
-                trigger={<Icon name='settings2' size={16} />}
-                renderOption={(option) => (
-                  <>
-                    {option.icon && <Icon name={option.icon} size={15} />}
-                    <span>{option.label}</span>
-                  </>
-                )}
-              />
-
-              {session.filters.length > 0 && (
-                <button
-                  type='button'
-                  className={styles.filterClearBadge}
-                  onClick={() => setFilters([])}
-                  aria-label={t('study.clearFilters')}
-                >
-                  <Icon name='close' size={12} />
-                </button>
-              )}
-            </div>
+            <FilterMenu
+              options={filterOptions}
+              selectedOptions={session.filters}
+              onChange={setFilters}
+              exclusiveOptionId={StudyFilter.All}
+              ariaLabel={t('study.filterLabel')}
+              clearLabel={t('study.clearFilters')}
+              trigger={<Icon name='settings2' size={18} />}
+              triggerClassName={styles.filterButton}
+              renderOption={renderFilterOption}
+            />
 
             <button
               type='button'
@@ -165,7 +132,7 @@ const StudyScreen = () => {
               aria-label={t('study.shuffleAria')}
               title={t('study.shuffleAria')}
             >
-              <Icon name='shuffle' size={16} />
+              <Icon name='shuffle' size={18} />
             </button>
 
             <button
@@ -175,7 +142,7 @@ const StudyScreen = () => {
               aria-label={t('studyHelp.openAria')}
               title={t('studyHelp.openAria')}
             >
-              <Icon name='info' size={16} />
+              <Icon name='info' size={18} />
             </button>
           </div>
 
